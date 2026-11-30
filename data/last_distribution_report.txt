@@ -1,16 +1,17 @@
-=== BAO CAO PHAN PHOI TU DONG VAO NHOM & BO SUU TAP (2026-11-27 20:38) ===
-Khong co SKU moi trong lan build nay (tong: 1250 san pham).
+=== BAO CAO PHAN PHOI TU DONG VAO NHOM & BO SUU TAP (2026-11-30 19:17) ===
+San pham moi phat hien: 1
+  + [VINYL / jazz_vocal] NN-DIANA-WHEN | Diana Krall - When I look in your eyes => Bo suu tap: dia-than-jazz-audiophile
 Thong ke 10 bo suu tap:
   - bo-suu-tap-quynh-anh-bk-production: 4 sp
   - dia-than-nhac-tet: 41 sp
-  - dia-than-ngay-le: 31 sp
+  - dia-than-ngay-le: 27 sp (-4)
   - dia-than-nhac-trinh-cong-son: 48 sp
   - dia-than-studio-ghibli: 8 sp
   - dia-than-nhac-vang-bolero: 48 sp
   - dia-than-tinh-khuc-1954-1975: 48 sp
   - dia-than-nhac-viet-tre: 48 sp
   - dia-than-instrument-hoa-tau: 36 sp
-  - dia-than-jazz-audiophile: 23 sp
+  - dia-than-jazz-audiophile: 48 sp (+25)
   - may-hat-dia-than-cho-nguoi-moi: 20 sp
   - dia-than-nhac-ha-noi-sai-gon: 48 sp
   - qua-tang-dia-than-cao-cap: 36 sp
