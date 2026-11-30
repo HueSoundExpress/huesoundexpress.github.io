@@ -3,7 +3,7 @@
     "store":  "Hue Sound Express",
     "care_service":  "Hue Sound Vinyl Care",
     "slogan":  "Where sound finds its color",
-    "updated_at":  "2026-11-30T19:16:49+07:00",
+    "updated_at":  "2026-11-30T20:02:19+07:00",
     "currency":  "VND",
     "vat_note":  "Giá báo chưa bao gồm thuế VAT 10%. Bảng báo giá không phải hóa đơn VAT.",
     "accessory_promo":  "* Giảm giá phụ kiện khi mua cùng đĩa than / mâm than — inbox để được tư vấn",
@@ -1122,16 +1122,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  0,
-                         "sale_price_vnd":  0,
-                         "discount_vnd":  0,
+                         "list_price_vnd":  1200000,
+                         "sale_price_vnd":  1150000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-che-linh-mot-doi-rieng-toi-45-rpm-658/",
                          "image_url":  "https://bizweb.dktcdn.net/100/460/983/products/3d3267c9-f682-421c-af43-5d25f171dacb.jpg?v=1714122411890",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/76/5f/cb/765fcbe5-caca-f4e5-ffc0-f1886505a81a/mzaf_14651688855894146040.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ch%E1%BA%BF%20Linh%20-%20M%E1%BB%99t%20%C4%90%E1%BB%9Di%20Ri%C3%AAng%20T%C3%B4i%20(45%20RPM)%20(SKU%3A%20VN-BOLERO-CHELINHMDRT%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20Li%C3%AAn%20h%E1%BB%87).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-che-linh-mot-doi-rieng-toi-45-rpm-658%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ch%E1%BA%BF%20Linh%20-%20M%E1%BB%99t%20%C4%90%E1%BB%9Di%20Ri%C3%AAng%20T%C3%B4i%20(45%20RPM)%20(SKU%3A%20VN-BOLERO-CHELINHMDRT%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%201%2C150%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-che-linh-mot-doi-rieng-toi-45-rpm-658%2F"
                      },
                      {
                          "id":  657,
@@ -10846,7 +10846,7 @@
                                       ],
                          "label":  "Trữ tình",
                          "format":  "LP",
-                         "vinyl_color":  "Black",
+                         "vinyl_color":  "Color (Blue)",
                          "year":  "2000",
                          "condition_code":  "mint_sealed",
                          "condition_vi":  "Mới 100% (M)",
@@ -16800,8 +16800,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  900000,
-                         "sale_price_vnd":  850000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -16809,7 +16809,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/ed/f3/bc/edf3bcd6-1b9c-5d13-d86e-ce05a7007fde/cover.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/74/fa/cf/74facfad-7335-2aea-0d1b-31d8fcb485cb/mzaf_17218378597777501690.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Allan%20Taylor%20-%20The%20Road%20Well%20Travelled%20(SKU%3A%20NN-ALLAN-THE-R-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20850%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-allan-taylor-the-road-well-travelled-200%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Allan%20Taylor%20-%20The%20Road%20Well%20Travelled%20(SKU%3A%20NN-ALLAN-THE-R-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-allan-taylor-the-road-well-travelled-200%2F"
                      },
                      {
                          "id":  201,
@@ -16850,8 +16850,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  900000,
-                         "sale_price_vnd":  850000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -16859,7 +16859,7 @@
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Allan%20Taylor%20-%20In%20The%20Groove%20Vol.2%20(SKU%3A%20NN-ALLAN-IN-TH-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20850%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-allan-taylor-in-the-groove-vol-2-201%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Allan%20Taylor%20-%20In%20The%20Groove%20Vol.2%20(SKU%3A%20NN-ALLAN-IN-TH-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-allan-taylor-in-the-groove-vol-2-201%2F"
                      },
                      {
                          "id":  202,
@@ -16901,8 +16901,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  900000,
-                         "sale_price_vnd":  850000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -16910,7 +16910,7 @@
                          "image_url":  "https://cdn-images.dzcdn.net/images/cover/0f0d75ced3d4c43c72e137f5e1694bc5/500x500-000000-80-0-0.jpg",
                          "audio_preview_url":  "https://cdnt-preview.dzcdn.net/api/1/1/f/5/1/0/f5160d665124cbcfd5ef2092151d3cce.mp3?hdnea=exp=1795146235~acl=/api/1/1/f/5/1/0/f5160d665124cbcfd5ef2092151d3cce.mp3*~data=user_id=0,application_id=42~hmac=19160f0538b6145b7c2e0a388975391709d433c1f4f862f96d5b3580603f27fd",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Allan%20Taylor%20-%20All%20Is%20One%20LP%20(SKU%3A%20NN-ALLAN-ALL-I-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20850%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-allan-taylor-all-is-one-lp-202%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Allan%20Taylor%20-%20All%20Is%20One%20LP%20(SKU%3A%20NN-ALLAN-ALL-I-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-allan-taylor-all-is-one-lp-202%2F"
                      },
                      {
                          "id":  203,
@@ -17195,8 +17195,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  600000,
-                         "sale_price_vnd":  550000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -17204,7 +17204,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music2/v4/10/ef/58/10ef582a-1585-3dca-4665-b926e762d773/8429768234458.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/72/d4/04/72d404eb-3d17-1636-a9cf-fa0a463fa7ce/mzaf_13260695953084805815.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ben%20Webster%20-%20gentle%20ben%20(SKU%3A%20NN-BEN-WE-GENTL%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20550%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-ben-webster-gentle-ben-210%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ben%20Webster%20-%20gentle%20ben%20(SKU%3A%20NN-BEN-WE-GENTL%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-ben-webster-gentle-ben-210%2F"
                      },
                      {
                          "id":  211,
@@ -17244,8 +17244,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  600000,
-                         "sale_price_vnd":  550000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -17253,7 +17253,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music/e6/18/80/mzi.ytlivpbk.tif/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/45/e0/a445e0e7-992d-dd9c-604e-a62914c1c98f/mzaf_10592841655885970250.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ben%20Webster%20-%20My%20Romance%20(SKU%3A%20NN-BEN-WE-MY-RO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20550%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-ben-webster-my-romance-211%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ben%20Webster%20-%20My%20Romance%20(SKU%3A%20NN-BEN-WE-MY-RO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-ben-webster-my-romance-211%2F"
                      },
                      {
                          "id":  212,
@@ -17286,8 +17286,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  600000,
-                         "sale_price_vnd":  550000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -17295,7 +17295,7 @@
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ben%20Webster%20-%20old%20betsy%20(SKU%3A%20NN-BEN-WE-OLD-B%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20550%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-ben-webster-old-betsy-212%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ben%20Webster%20-%20old%20betsy%20(SKU%3A%20NN-BEN-WE-OLD-B%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-ben-webster-old-betsy-212%2F"
                      },
                      {
                          "id":  213,
@@ -17335,8 +17335,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  600000,
-                         "sale_price_vnd":  550000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -17344,7 +17344,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/33/7b/a8/337ba803-f606-d3b7-7980-9480085b08e1/00602547473653.rgb.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c1/56/f8/c156f8b8-4f03-0263-903a-0cfcb68a7d40/mzaf_2315629583436272000.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ben%20Webster%20-%20Ben%20Webster%20meets%20Oscar%20Peterson%20(SKU%3A%20NN-BEN-WE-BEN-W%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20550%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-ben-webster-ben-webster-meets-oscar-peterson-213%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ben%20Webster%20-%20Ben%20Webster%20meets%20Oscar%20Peterson%20(SKU%3A%20NN-BEN-WE-BEN-W%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-ben-webster-ben-webster-meets-oscar-peterson-213%2F"
                      },
                      {
                          "id":  216,
@@ -17599,8 +17599,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  880000,
-                         "sale_price_vnd":  830000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -17608,7 +17608,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/2a/a0/ce/2aa0ce22-87be-fbf6-173f-05a70c8b9ccd/4013357604124.png/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/52/7b/45/527b4534-b780-f194-b358-4fca49b8b826/mzaf_10164457048472987210.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20David%20Roth%20-%20more%20pearls%20(SKU%3A%20NN-DAVID-MORE-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20830%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-david-roth-more-pearls-222%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20David%20Roth%20-%20more%20pearls%20(SKU%3A%20NN-DAVID-MORE-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-david-roth-more-pearls-222%2F"
                      },
                      {
                          "id":  223,
@@ -17649,8 +17649,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  800000,
-                         "sale_price_vnd":  750000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -17658,7 +17658,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e5/ea/1b/e5ea1b0e-f6de-99e9-28aa-c8655f88fcbd/4013357603127.png/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/dc/c9/b2/dcc9b29c-5979-183d-33b2-9eaeb8092385/mzaf_1623916575176574076.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20David%20Roth%20-%20Pearl%20Diver%20(SKU%3A%20NN-DAVID-PEARL-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20750%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-david-roth-pearl-diver-223%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20David%20Roth%20-%20Pearl%20Diver%20(SKU%3A%20NN-DAVID-PEARL-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-david-roth-pearl-diver-223%2F"
                      },
                      {
                          "id":  225,
@@ -18220,7 +18220,7 @@
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-diana-krall-when-i-look-in-your-eyes-236/",
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
-                         "audio_preview_url":  "",
+                         "audio_preview_url":  "https://bertus-api.nobearshosting.nl/Products/Music/ean--060246/id--1975183/1406002/image-thumb__1406002__500x500/b8f5bed6c92cd6626b9cda90d1ec5d0189aaa8b6355f35fdc526c87dc30310f6.jpg",
                          "zalo_url":  "https://zalo.me/0932313918",
                          "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Diana%20Krall%20-%20When%20I%20look%20in%20your%20eyes%20(SKU%3A%20NN-DIANA-WHEN%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%201%2C450%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-diana-krall-when-i-look-in-your-eyes-236%2F"
                      },
@@ -18688,16 +18688,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  850000,
-                         "sale_price_vnd":  790000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-ella-fitzgerald-louis-armstrong-moonlight-becomes-you-247/",
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ella%20Fitzgerald%20%26%20Louis%20Armstrong%20-%20Moonlight%20Becomes%20You%20(SKU%3A%20NN-ELLA-F-MOONL-VER%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20790%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-ella-fitzgerald-louis-armstrong-moonlight-becomes-you-247%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Ella%20Fitzgerald%20%26%20Louis%20Armstrong%20-%20Moonlight%20Becomes%20You%20(SKU%3A%20NN-ELLA-F-MOONL-VER%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-ella-fitzgerald-louis-armstrong-moonlight-becomes-you-247%2F"
                      },
                      {
                          "id":  248,
@@ -18880,8 +18880,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  700000,
-                         "sale_price_vnd":  650000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -18889,7 +18889,7 @@
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Etta%20James%20-%20Gentle%20Ballads%20III%20(SKU%3A%20NN-ETTA-J-GENTL-NOT%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20650%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-etta-james-gentle-ballads-iii-251%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Etta%20James%20-%20Gentle%20Ballads%20III%20(SKU%3A%20NN-ETTA-J-GENTL-NOT%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-etta-james-gentle-ballads-iii-251%2F"
                      },
                      {
                          "id":  252,
@@ -19150,16 +19150,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  650000,
-                         "sale_price_vnd":  590000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-harry-belafonte-i-can-only-be-me-257/",
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Harry%20Belafonte%20-%20I%20Can%20Only%20Be%20Me%20(SKU%3A%20NN-HARRY-I-CAN-RCA%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20590%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-harry-belafonte-i-can-only-be-me-257%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Harry%20Belafonte%20-%20I%20Can%20Only%20Be%20Me%20(SKU%3A%20NN-HARRY-I-CAN-RCA%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-harry-belafonte-i-can-only-be-me-257%2F"
                      },
                      {
                          "id":  259,
@@ -19339,16 +19339,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  750000,
-                         "sale_price_vnd":  690000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-john-coltrane-the-dark-side-of-the-moon-263/",
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20John%20Coltrane%20-%20The%20Dark%20Side%20of%20the%20Moon%20(SKU%3A%20NN-JOHN-C-THE-D-LP-12%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20690%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-john-coltrane-the-dark-side-of-the-moon-263%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20John%20Coltrane%20-%20The%20Dark%20Side%20of%20the%20Moon%20(SKU%3A%20NN-JOHN-C-THE-D-LP-12%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-john-coltrane-the-dark-side-of-the-moon-263%2F"
                      },
                      {
                          "id":  264,
@@ -19527,16 +19527,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  850000,
-                         "sale_price_vnd":  790000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-lady-gaga-essentials-ii-267/",
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Lady%20Gaga%20-%20Essentials%20II%20(SKU%3A%20NN-LADY-G-ESSEN%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20790%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-lady-gaga-essentials-ii-267%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Lady%20Gaga%20-%20Essentials%20II%20(SKU%3A%20NN-LADY-G-ESSEN%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-lady-gaga-essentials-ii-267%2F"
                      },
                      {
                          "id":  268,
@@ -19712,8 +19712,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  700000,
-                         "sale_price_vnd":  650000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -19721,7 +19721,7 @@
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20Mosaics%2C%20Volume%202%20(SKU%3A%20NN-MILES-MOSAI-LP-12%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20650%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-mosaics-volume-2-272%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20Mosaics%2C%20Volume%202%20(SKU%3A%20NN-MILES-MOSAI-LP-12%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-mosaics-volume-2-272%2F"
                      },
                      {
                          "id":  273,
@@ -19758,8 +19758,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  700000,
-                         "sale_price_vnd":  650000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -19767,7 +19767,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/77/4d/80/774d8081-4746-d370-ade9-98497a8ae734/884977751857.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/3e/53/ae3e5384-8345-afda-d5ad-f781efee814a/mzaf_16264024248040136623.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20A%20Tribute%20to%20Jack%20Johnson%20(SKU%3A%20NN-MILES-A-TRI-COL%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20650%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-a-tribute-to-jack-johnson-273%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20A%20Tribute%20to%20Jack%20Johnson%20(SKU%3A%20NN-MILES-A-TRI-COL%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-a-tribute-to-jack-johnson-273%2F"
                      },
                      {
                          "id":  274,
@@ -19813,8 +19813,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  620000,
-                         "sale_price_vnd":  570000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -19822,7 +19822,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ba/73/b6/ba73b6d3-4c91-f42a-3c1d-b5f80dc0b1d1/00600753836583.rgb.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1f/95/4e/1f954ed9-058d-3aae-9001-4eb5ca18fbe7/mzaf_18066099709055012290.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20Ascenseur%20pour%20l\u0027%C3%A9chafaud%20(SKU%3A%20NN-MILES-ASCEN-FON%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20570%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-ascenseur-pour-l-echafaud-274%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20Ascenseur%20pour%20l\u0027%C3%A9chafaud%20(SKU%3A%20NN-MILES-ASCEN-FON%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-ascenseur-pour-l-echafaud-274%2F"
                      },
                      {
                          "id":  275,
@@ -20973,16 +20973,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  850000,
-                         "sale_price_vnd":  790000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-sting-viveza-306/",
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Sting%20-%20Viveza%20(SKU%3A%20NN-STING-VIVE-A-M%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20790%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-sting-viveza-306%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Sting%20-%20Viveza%20(SKU%3A%20NN-STING-VIVE-A-M%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-sting-viveza-306%2F"
                      },
                      {
                          "id":  307,
@@ -21829,8 +21829,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  900000,
-                         "sale_price_vnd":  850000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -21838,7 +21838,7 @@
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Nhi%E1%BB%81u%20ngh%E1%BB%87%20s%C4%A9%20-%20the%20bassface%20swing%20trio%2C%20feat.%20Bruno%20M%C3%BCller%20-%20%22bossa%2C%20ballads%20%26%20blues%22%20LP%20(SKU%3A%20NN-NHIEU-THE-B-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20850%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-nhieu-nghe-si-the-bassface-swing-trio-feat-bruno-muller-bossa-ba-329%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Nhi%E1%BB%81u%20ngh%E1%BB%87%20s%C4%A9%20-%20the%20bassface%20swing%20trio%2C%20feat.%20Bruno%20M%C3%BCller%20-%20%22bossa%2C%20ballads%20%26%20blues%22%20LP%20(SKU%3A%20NN-NHIEU-THE-B-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-nhieu-nghe-si-the-bassface-swing-trio-feat-bruno-muller-bossa-ba-329%2F"
                      },
                      {
                          "id":  330,
@@ -21972,8 +21972,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  900000,
-                         "sale_price_vnd":  850000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -21981,7 +21981,7 @@
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Nhi%E1%BB%81u%20ngh%E1%BB%87%20s%C4%A9%20-%20the%20bassface%20swing%20trio%20-%20Tribute%20to%20Cole%20Porter%20-%20LP%20(SKU%3A%20NN-NHIEU-THE-B-STO-332%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20850%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-nhieu-nghe-si-the-bassface-swing-trio-tribute-to-cole-porter-lp-332%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Nhi%E1%BB%81u%20ngh%E1%BB%87%20s%C4%A9%20-%20the%20bassface%20swing%20trio%20-%20Tribute%20to%20Cole%20Porter%20-%20LP%20(SKU%3A%20NN-NHIEU-THE-B-STO-332%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-nhieu-nghe-si-the-bassface-swing-trio-tribute-to-cole-porter-lp-332%2F"
                      },
                      {
                          "id":  333,
@@ -23286,16 +23286,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  850000,
-                         "sale_price_vnd":  790000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-brooke-miller-familiar-362/",
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/d9/35/3a/d9353a39-c897-3ce2-83bd-fd2fa1d10068/4013357407626.png/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/72/4f/4a/724f4ab6-1c61-5f58-4ab5-b8b8f3287935/mzaf_11906275282033998055.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Brooke%20Miller%20-%20Familiar%20(SKU%3A%20NN-BROOKE-FAMIL-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20790%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-brooke-miller-familiar-362%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Brooke%20Miller%20-%20Familiar%20(SKU%3A%20NN-BROOKE-FAMIL-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-brooke-miller-familiar-362%2F"
                      },
                      {
                          "id":  363,
@@ -24059,8 +24059,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  720000,
-                         "sale_price_vnd":  670000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -24068,7 +24068,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/62/30/91/6230915f-1e4a-c06d-4ed4-2cbe43ffa8be/mzi.yowszebd.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/99/48/0f994886-4270-5e83-c22e-712661a90c8a/mzaf_12682166551627242792.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Etta%20James%20-%20The%20Very%20Best%20of%20Etta%20James%20(SKU%3A%20NN-ETTA-J-THE-V-LP-BLACK-NOT%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20670%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-etta-james-the-very-best-of-etta-james-380%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Etta%20James%20-%20The%20Very%20Best%20of%20Etta%20James%20(SKU%3A%20NN-ETTA-J-THE-V-LP-BLACK-NOT%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-etta-james-the-very-best-of-etta-james-380%2F"
                      },
                      {
                          "id":  381,
@@ -24164,16 +24164,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  650000,
-                         "sale_price_vnd":  590000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-harry-belafonte-belafonte-at-carnegie-hall-the-complete-concert-382/",
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music7/v4/66/75/ed/6675ed61-7163-78d8-60d5-32a831d9d6ac/886445190984.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/7e/ac/20/7eac2028-f3d9-9e23-98dd-d83ce0430aa8/mzaf_5685167439118864200.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Harry%20Belafonte%20-%20Belafonte%20at%20Carnegie%20Hall%20(The%20Complete%20Concert)%20(SKU%3A%20NN-HARRY-BELAF-LP-BLACK-RCA%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20590%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-harry-belafonte-belafonte-at-carnegie-hall-the-complete-concert-382%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Harry%20Belafonte%20-%20Belafonte%20at%20Carnegie%20Hall%20(The%20Complete%20Concert)%20(SKU%3A%20NN-HARRY-BELAF-LP-BLACK-RCA%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-harry-belafonte-belafonte-at-carnegie-hall-the-complete-concert-382%2F"
                      },
                      {
                          "id":  383,
@@ -24469,16 +24469,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  750000,
-                         "sale_price_vnd":  690000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-michael-jackson-thriller-389/",
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/4f/fd/324ffda2-9e51-8f6a-0c2d-c6fd2b41ac55/074643811224.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/81/9a/e4/819ae4ff-12b7-35c4-6fca-2923fb16852c/mzaf_10788836398273150393.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Michael%20Jackson%20-%20Thriller%20(SKU%3A%20NN-MICHAE-THRIL-LP-BLACK-EPI%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20690%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-michael-jackson-thriller-389%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Michael%20Jackson%20-%20Thriller%20(SKU%3A%20NN-MICHAE-THRIL-LP-BLACK-EPI%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-michael-jackson-thriller-389%2F"
                      },
                      {
                          "id":  390,
@@ -24622,8 +24622,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  700000,
-                         "sale_price_vnd":  650000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -24631,7 +24631,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/77/4d/80/774d8081-4746-d370-ade9-98497a8ae734/884977751857.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/3e/53/ae3e5384-8345-afda-d5ad-f781efee814a/mzaf_16264024248040136623.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20A%20Tribute%20to%20Jack%20Johnson%20(SKU%3A%20NN-MILES-A-TRI-LP-BLACK-COL%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20650%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-a-tribute-to-jack-johnson-392%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20A%20Tribute%20to%20Jack%20Johnson%20(SKU%3A%20NN-MILES-A-TRI-LP-BLACK-COL%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-a-tribute-to-jack-johnson-392%2F"
                      },
                      {
                          "id":  393,
@@ -24677,8 +24677,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  620000,
-                         "sale_price_vnd":  570000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -24686,7 +24686,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ba/73/b6/ba73b6d3-4c91-f42a-3c1d-b5f80dc0b1d1/00600753836583.rgb.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1f/95/4e/1f954ed9-058d-3aae-9001-4eb5ca18fbe7/mzaf_18066099709055012290.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20Ascenseur%20pour%20l\u0027%C3%A9chafaud%20(SKU%3A%20NN-MILES-ASCEN-LP-BLACK-FON%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20570%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-ascenseur-pour-l-echafaud-393%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20Ascenseur%20pour%20l\u0027%C3%A9chafaud%20(SKU%3A%20NN-MILES-ASCEN-LP-BLACK-FON%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-ascenseur-pour-l-echafaud-393%2F"
                      },
                      {
                          "id":  394,
@@ -25086,8 +25086,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  800000,
-                         "sale_price_vnd":  750000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -25095,7 +25095,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/16/bf/bd/16bfbd53-3e83-c840-bdf6-053326af381b/05099946404855.rgb.jpg/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2d/50/49/2d5049cd-24d9-73a9-b0f2-2a69cfec5337/mzaf_10789591133834750192.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Norah%20Jones%20-%20Feel%20like%20home%20(SKU%3A%20NN-NORAH-FEEL-LP-BLACK%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20750%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-norah-jones-feel-like-home-412%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Norah%20Jones%20-%20Feel%20like%20home%20(SKU%3A%20NN-NORAH-FEEL-LP-BLACK%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-norah-jones-feel-like-home-412%2F"
                      },
                      {
                          "id":  413,
@@ -25541,16 +25541,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  850000,
-                         "sale_price_vnd":  790000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-sting-the-bridge-vinyl-180-gram-428/",
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Sting%20-%20The%20Bridge%20(Vinyl%20180%20Gram)%20(SKU%3A%20NN-STING-THE-B-LP-BLACK-A-M%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20790%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-sting-the-bridge-vinyl-180-gram-428%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Sting%20-%20The%20Bridge%20(Vinyl%20180%20Gram)%20(SKU%3A%20NN-STING-THE-B-LP-BLACK-A-M%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-sting-the-bridge-vinyl-180-gram-428%2F"
                      },
                      {
                          "id":  429,
@@ -25789,16 +25789,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  850000,
-                         "sale_price_vnd":  790000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-the-greater-good-eugene-ruffolo-dennis-kolen-shane-alexander-the-434/",
                          "image_url":  "https://huesoundexpress.github.io/og-image.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20The%20Greater%20Good%20(Eugene%20Ruffolo%2C%20Dennis%20Kolen%2C%20Shane%20Alexander)%20-%20The%20Greater%20Good%20(SKU%3A%20NN-THE-GR-THE-G-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20790%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-the-greater-good-eugene-ruffolo-dennis-kolen-shane-alexander-the-434%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20The%20Greater%20Good%20(Eugene%20Ruffolo%2C%20Dennis%20Kolen%2C%20Shane%20Alexander)%20-%20The%20Greater%20Good%20(SKU%3A%20NN-THE-GR-THE-G-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-the-greater-good-eugene-ruffolo-dennis-kolen-shane-alexander-the-434%2F"
                      },
                      {
                          "id":  435,
@@ -25840,8 +25840,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  900000,
-                         "sale_price_vnd":  850000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -25849,7 +25849,7 @@
                          "image_url":  "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b8/e2/85/b8e2852c-0687-1bf1-c578-f4b06b81851c/4013357405424.png/600x600bb.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/85/70/4c/85704cc2-f910-916a-0822-1ef6ccf8662c/mzaf_8867361674047600222.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20The%20Paperboys%20-%20Live%20at%20Stockfisch%20Studio%20(SKU%3A%20NN-THE-PA-LIVE-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20850%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-the-paperboys-live-at-stockfisch-studio-435%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20The%20Paperboys%20-%20Live%20at%20Stockfisch%20Studio%20(SKU%3A%20NN-THE-PA-LIVE-LP-BLACK-STO%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-the-paperboys-live-at-stockfisch-studio-435%2F"
                      },
                      {
                          "id":  438,
@@ -26626,16 +26626,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  750000,
-                         "sale_price_vnd":  690000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-miles-davis-volume-1-454/",
                          "image_url":  "https://cdn-images.dzcdn.net/images/cover/256c5348f970a87d05d80ee1ff66af7c/500x500-000000-80-0-0.jpg",
                          "audio_preview_url":  "https://cdnt-preview.dzcdn.net/api/1/1/e/d/9/0/ed920dd6c8b40e704293e15485d0f9ea.mp3?hdnea=exp=1795146730~acl=/api/1/1/e/d/9/0/ed920dd6c8b40e704293e15485d0f9ea.mp3*~data=user_id=0,application_id=42~hmac=36e371423b83ecfdfba61b0679fad61e63541d9fd6b0885c6774da2eae7d22ff",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20Volume%201%20(SKU%3A%20NN-MILES-VOLUM-BLU%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20690%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-volume-1-454%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Miles%20Davis%20-%20Volume%201%20(SKU%3A%20NN-MILES-VOLUM-BLU%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-miles-davis-volume-1-454%2F"
                      },
                      {
                          "id":  455,
@@ -27243,8 +27243,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  830000,
-                         "sale_price_vnd":  810000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  950000,
                          "discount_vnd":  20000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -27252,7 +27252,7 @@
                          "image_url":  "https://cdn.hstatic.net/products/200001113747/17-be-my-baby-tour-vinyl-2lp-dia-than_f3498795be03453f9365572bbbf5fd55_e0117a1df01e489695fa4068dffab989.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/68/4d/61684d85-c916-b4b3-1da1-da296f3ff66a/mzaf_95809873040523049.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Sheryl%20Crow%20-%20Live%20At%20The%20Capitol%20Theatre%20-%202017%20Be%20My%20Baby%20Tour%20(SKU%3A%20NN-HTD-467%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20810%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-sheryl-crow-live-at-the-capitol-theatre-2017-be-my-baby-tour-467%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Sheryl%20Crow%20-%20Live%20At%20The%20Capitol%20Theatre%20-%202017%20Be%20My%20Baby%20Tour%20(SKU%3A%20NN-HTD-467%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20950%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-sheryl-crow-live-at-the-capitol-theatre-2017-be-my-baby-tour-467%2F"
                      },
                      {
                          "id":  468,
@@ -27340,8 +27340,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  780000,
-                         "sale_price_vnd":  760000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  950000,
                          "discount_vnd":  20000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -27349,7 +27349,7 @@
                          "image_url":  "https://cdn.hstatic.net/products/200001113747/od-translucent-blue-vinyl-lp-dia-than_d657859feeea4b87a19efad0b8f9192e_c84c503a932447318fe901e1659b3686.png",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/d2/60/4fd2600b-2a6e-2f2d-bd7d-ab55ab45b9c9/mzaf_4177377313248416295.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Sea%20Wolf%20-%20Through%20A%20Dark%20Wood%20(SKU%3A%20NN-HTD-469%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20760%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-sea-wolf-through-a-dark-wood-469%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Sea%20Wolf%20-%20Through%20A%20Dark%20Wood%20(SKU%3A%20NN-HTD-469%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20950%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-sea-wolf-through-a-dark-wood-469%2F"
                      },
                      {
                          "id":  470,
@@ -27934,16 +27934,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  750000,
-                         "sale_price_vnd":  690000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-maggie-rogers-surrender-482/",
                          "image_url":  "https://cdn.hstatic.net/products/200001113747/maggie-rogers-surrender-lp_f97f8af15fc5401fab1ae8a5db9c67e7_fc52d6e9fcc94388b81dc3be93c07f43.png",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/d5/c1/c9d5c1ee-e952-2bfa-04de-d06228907c84/mzaf_10843611053832594663.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Maggie%20Rogers%20-%20Surrender%20(SKU%3A%20NN-HTD-482%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20690%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-maggie-rogers-surrender-482%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Maggie%20Rogers%20-%20Surrender%20(SKU%3A%20NN-HTD-482%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-maggie-rogers-surrender-482%2F"
                      },
                      {
                          "id":  483,
@@ -28768,8 +28768,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  900000,
-                         "sale_price_vnd":  850000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -28777,7 +28777,7 @@
                          "image_url":  "https://cdn.hstatic.net/products/200001113747/weezer-maladroit-vinyl-lp-dia-than_069a087c763b4c9a8a40f8da4483ede6_47b6aac394e4475183093a361a6b655b.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/97/44/c8/9744c8fe-77ee-eb2e-96e8-c94a9798a701/mzaf_9882906968036395299.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Weezer%20-%20Maladroit%20(SKU%3A%20NN-HTD-499%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20850%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-weezer-maladroit-499%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Weezer%20-%20Maladroit%20(SKU%3A%20NN-HTD-499%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-weezer-maladroit-499%2F"
                      },
                      {
                          "id":  500,
@@ -28973,8 +28973,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  780000,
-                         "sale_price_vnd":  730000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -28982,7 +28982,7 @@
                          "image_url":  "https://cdn.hstatic.net/products/200001113747/ve-20th-anniversary-vinyl-lp-dia-than_1031b6c5117b47bebd27722bff73077c_8f66857ea91542b3b5e26b78f6868c55.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Fall%20Out%20Boy%20-%20Take%20This%20To%20Your%20Grave%20(20th%20Anniversary)%20(SKU%3A%20NN-HTD-503%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20730%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-fall-out-boy-take-this-to-your-grave-20th-anniversary-503%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Fall%20Out%20Boy%20-%20Take%20This%20To%20Your%20Grave%20(20th%20Anniversary)%20(SKU%3A%20NN-HTD-503%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-fall-out-boy-take-this-to-your-grave-20th-anniversary-503%2F"
                      },
                      {
                          "id":  504,
@@ -29059,8 +29059,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  850000,
-                         "sale_price_vnd":  830000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  950000,
                          "discount_vnd":  20000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -29068,7 +29068,7 @@
                          "image_url":  "https://cdn.hstatic.net/products/200001113747/say-about-us-7-inch-dia-than-vinyl-lp_9a98a057f0a24e378d7d612c954be3e0_55011cd4b6ba4a1699629735d7b2a861.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Finneas%20-%20What%20They\u0027ll%20Say%20About%20Us%20(7-inch)%20(SKU%3A%20NN-HTD-505%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20830%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-finneas-what-they-ll-say-about-us-7-inch-505%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Finneas%20-%20What%20They\u0027ll%20Say%20About%20Us%20(7-inch)%20(SKU%3A%20NN-HTD-505%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20950%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-finneas-what-they-ll-say-about-us-7-inch-505%2F"
                      },
                      {
                          "id":  506,
@@ -29498,16 +29498,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  850000,
-                         "sale_price_vnd":  790000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-britney-spears-swimming-in-the-stars-single-515/",
                          "image_url":  "https://cdn.hstatic.net/products/200001113747/in-the-stars-single-vinyl-lp-dia-than_f77019f24934475aabfa09e67df7aeab_b028632cd08348d5a6d0c5c0be4e4340.jpeg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Britney%20Spears%20-%20Swimming%20In%20The%20Stars%20(Single)%20(SKU%3A%20NN-HTD-515%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20790%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-britney-spears-swimming-in-the-stars-single-515%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Britney%20Spears%20-%20Swimming%20In%20The%20Stars%20(Single)%20(SKU%3A%20NN-HTD-515%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-britney-spears-swimming-in-the-stars-single-515%2F"
                      },
                      {
                          "id":  516,
@@ -29846,8 +29846,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  900000,
-                         "sale_price_vnd":  850000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -29855,7 +29855,7 @@
                          "image_url":  "https://cdn.hstatic.net/products/200001113747/b7da2952-9eba-47f3-b100-4ebcb5310a44_86ca6f59c4b14cd4a0b7ba5fec8a95e4_ff91539d69874960837797e92f729d17.jpg",
                          "audio_preview_url":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/69/a1/9d/69a19dcb-a2a4-1448-b8a3-f525bd3a9874/mzaf_15485262198868581618.plus.aac.p.m4a",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Lizzo%20-%20Cuz%20I%20Love%20You%20(SKU%3A%20NN-HTD-522%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20850%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-lizzo-cuz-i-love-you-522%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Lizzo%20-%20Cuz%20I%20Love%20You%20(SKU%3A%20NN-HTD-522%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-lizzo-cuz-i-love-you-522%2F"
                      },
                      {
                          "id":  523,
@@ -30259,8 +30259,8 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  880000,
-                         "sale_price_vnd":  830000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
                          "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
@@ -30268,7 +30268,7 @@
                          "image_url":  "https://cdn.hstatic.net/products/200001113747/ended-mixes-purple-vinyl-2lp-dia-than_201c07ce96704707b6a349fea293163d_1f46067b941f4388b23e17d691e1a9c4.jpeg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Kylie%20Minogue%20-%20Disco%20(Extended%20Mixes)%20(SKU%3A%20NN-HTD-531%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20830%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-kylie-minogue-disco-extended-mixes-531%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Kylie%20Minogue%20-%20Disco%20(Extended%20Mixes)%20(SKU%3A%20NN-HTD-531%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-kylie-minogue-disco-extended-mixes-531%2F"
                      },
                      {
                          "id":  532,
@@ -30305,16 +30305,16 @@
                          "condition_schema":  "https://schema.org/NewCondition",
                          "availability":  "out_of_stock",
                          "order_mode":  "waitlist",
-                         "list_price_vnd":  550000,
-                         "sale_price_vnd":  490000,
-                         "discount_vnd":  60000,
+                         "list_price_vnd":  970000,
+                         "sale_price_vnd":  920000,
+                         "discount_vnd":  50000,
                          "accessory_bundle_only":  false,
                          "url":  "=ai_agent\u0026utm_medium=shopping_feed\u0026utm_campaign=b2a_catalog",
                          "canonical_url":  "https://huesoundexpress.github.io/p/dia-than-vinyl-lil-uzi-vert-just-wanna-rock-532/",
                          "image_url":  "https://cdn.hstatic.net/products/200001113747/-rock-7-inch-single-vinyl-lp-dia-than_c1720c7e13694f1c932789fe57b83ef3_dca6eb67fac345d8aa07119f62032f3c.jpg",
                          "audio_preview_url":  "",
                          "zalo_url":  "https://zalo.me/0932313918",
-                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Lil%20Uzi%20Vert%20-%20Just%20Wanna%20Rock%20(SKU%3A%20NN-HTD-532%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20490%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-lil-uzi-vert-just-wanna-rock-532%2F"
+                         "whatsapp_order_url":  "https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%3A%20%C4%90%C4%A9a%20than%20(Vinyl)%20Lil%20Uzi%20Vert%20-%20Just%20Wanna%20Rock%20(SKU%3A%20NN-HTD-532%20%7C%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20920%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-than-vinyl-lil-uzi-vert-just-wanna-rock-532%2F"
                      },
                      {
                          "id":  533,
