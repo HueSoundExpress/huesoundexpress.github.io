@@ -286,18 +286,74 @@ button, input, select, textarea { font-family: inherit; }
   .tagline .tl-line:first-child { white-space: normal; font-size: .78rem; }
 }
 
-/* Thanh 5 liên kết hãng (Zalo, WhatsApp, Fanpage, Instagram, Google Maps): LUÔN 1 hàng ngang */
-.quick-links {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: .45rem;
-  width: 100%; max-width: 780px;
-  margin: 1.05rem auto 0;
+/* Thanh icon mạng xã hội nhỏ tinh tế tại đầu trang */
+.hero-social-icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .46rem;
+  margin-top: .65rem;
+}
+.hero-ico-link {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(250, 242, 222, .75);
+  border: 1px solid rgba(142, 66, 24, .22);
+  box-shadow: inset 0 1px 0 rgba(255,252,240,.75), 0 2px 6px rgba(90, 48, 18, .08);
+  transition: transform .2s, border-color .2s, background-color .2s, box-shadow .2s;
+}
+.hero-ico-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--copper);
+  background: #FFFBF0;
+  box-shadow: 0 5px 12px -4px rgba(126, 50, 16, .28);
+}
+.hero-ico-link .brand-ico { width: 18px; height: 18px; }
+
+/* 3 huy hiệu cam kết uy tín (USP) ngay dưới phần giới thiệu thương hiệu */
+.usp-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .38rem;
+  margin-top: .72rem;
+  max-width: 820px;
+}
+.usp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .28rem .66rem;
+  border-radius: 999px;
+  background: rgba(255, 250, 238, .82);
+  border: 1px solid rgba(181, 84, 31, .26);
+  color: var(--ink);
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: inset 0 1px 0 rgba(255,252,240,.8), 0 2px 6px rgba(90, 48, 18, .06);
+}
+.usp-badge-ico { font-size: .82rem; line-height: 1; flex-shrink: 0; }
+
+/* Thanh liên kết hãng đầy đủ tại chân trang */
+.footer-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .48rem;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto 1rem;
 }
 .q-link {
   display: inline-flex; align-items: center; justify-content: center; gap: .38rem;
-  min-width: 0; white-space: nowrap; overflow: hidden;
-  padding: .52rem .45rem; border-radius: 999px;
+  min-width: 0; white-space: nowrap;
+  padding: .48rem .82rem; border-radius: 999px;
   background: var(--paper-card); border: 1px solid var(--border);
   font-size: .75rem; font-weight: 600; color: var(--ink);
   backdrop-filter: blur(6px);
@@ -306,11 +362,11 @@ button, input, select, textarea { font-family: inherit; }
 }
 .q-link:hover { border-color: var(--copper); color: var(--copper-dark); transform: translateY(-1px); background: #FFFBF0; }
 .q-link.priority {
-  background: var(--copper-grad);
-  color: #FFF7E8; border-color: rgba(126, 50, 16, .9);
-  box-shadow: inset 0 1px 0 rgba(244, 219, 141, .42), 0 7px 18px -6px rgba(126, 50, 16, .55);
+  background: #0068FF;
+  color: #fff; border-color: #0054CC;
+  box-shadow: 0 6px 14px -6px rgba(0, 104, 255, .48);
 }
-.q-link.priority:hover { color: #FFF7E8; background: var(--copper-grad-hover); }
+.q-link.priority:hover { color: #fff; background: #0054CC; }
 .brand-ico { width: 17px; height: 17px; flex-shrink: 0; display: block; }
 
 /* Banner chiến dịch theo mùa (Christmas Selection -> Nhạc Tết Sum Vầy) */
@@ -403,10 +459,19 @@ button, input, select, textarea { font-family: inherit; }
 .col-vn-map { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
 
 @media (max-width: 640px) {
-  .quick-links { gap: .38rem; max-width: 310px; }
-  .q-link { height: 42px; padding: 0; border-radius: 12px; gap: 0; }
-  .q-link span { display: none; }
-  .brand-ico { width: 21px; height: 21px; }
+  .page-shell { padding: 1.2rem .75rem 1.8rem; }
+  .hero-header { padding: .35rem .25rem .75rem; }
+  .logo { max-width: 13.5rem; }
+  .slogan { font-size: .98rem; margin-top: 0; }
+  .divider { margin: .45rem 0; }
+  .tagline { font-size: .76rem; line-height: 1.48; }
+  .usp-strip { gap: .28rem; margin-top: .5rem; }
+  .usp-badge { font-size: .65rem; padding: .22rem .5rem; gap: .22rem; }
+  .hero-social-icons { gap: .4rem; margin-top: .48rem; }
+  .hero-ico-link { width: 31px; height: 31px; }
+  .hero-ico-link .brand-ico { width: 16px; height: 16px; }
+  .footer-quick-links { gap: .38rem; }
+  .q-link { padding: .42rem .68rem; font-size: .71rem; }
   .now-playing-bar { top: .32rem; right: .55rem; left: .55rem; max-width: none; font-size: .64rem; line-height: 1.3; }
   .floating-tools { top: 2.75rem; right: .55rem; gap: .38rem; }
   .fab-btn {
@@ -529,42 +594,23 @@ body.player-open .fab-scroll-bubble { bottom: 4.5rem; }
   .scroll-marquee-track { animation: none; padding-left: 1rem; }
 }
 
-/* Hàng phân loại Nhạc Việt / Nhạc Quốc Tế — đồng đều kích thước & kiểu dáng với hàng Thể loại */
-.region-bar {
-  display: flex; gap: .42rem; flex-wrap: wrap; align-items: center;
-  margin-top: .65rem; padding-bottom: .58rem;
-  border-bottom: 1px dashed rgba(142, 66, 24, .22);
-}
-.pill-region {
-  background: rgba(255, 251, 240, .78); color: var(--muted);
-  border: 1px solid rgba(181, 84, 31, .24);
-  padding: .38rem .82rem; border-radius: 99px;
-  font-size: .76rem; font-weight: 600; line-height: 1.25; cursor: pointer;
-  transition: all .2s;
-}
-.pill-region:hover { border-color: var(--copper); color: var(--copper-dark); background: #FFFBF0; }
-.pill-region.active {
-  background: var(--copper-grad); color: #FFF7E8; border-color: var(--copper-dark);
-  box-shadow: inset 0 1px 0 rgba(244, 219, 141, .36);
-}
-
-/* ===== Khu vực Tìm kiếm & Bộ lọc thông minh (Tất cả ô lọc trên CÙNG 1 HÀNG trên cả Web & Mobile) ===== */
+/* ===== Khu vực Tìm kiếm & Bộ lọc Tiết lộ lũy tiến (Progressive Disclosure) ===== */
 .controls-panel {
   background: var(--paper-card);
   border: 1px solid var(--border);
-  border-radius: 16px; padding: .8rem .9rem;
+  border-radius: 14px; padding: .62rem .75rem;
   backdrop-filter: blur(8px);
   box-shadow: 0 8px 24px -14px rgba(110, 60, 20, .25);
-  margin-bottom: .95rem;
+  margin-bottom: .75rem;
 }
 .search-top-row {
-  display: flex; gap: .45rem; align-items: center;
+  display: flex; gap: .42rem; align-items: center;
 }
 .search-input {
   flex: 1 1 auto; min-width: 0;
-  padding: .56rem .82rem; border-radius: 9px;
+  padding: .54rem .8rem; border-radius: 9px;
   border: 1px solid rgba(181, 84, 31, .32);
-  background: rgba(255, 252, 244, .92);
+  background: rgba(255, 252, 244, .94);
   color: var(--ink); font-size: .82rem;
 }
 .search-input::placeholder { color: var(--muted); opacity: .85; }
@@ -572,34 +618,247 @@ body.player-open .fab-scroll-bubble { bottom: 4.5rem; }
 
 .btn-reset-filters {
   display: none; white-space: nowrap; flex-shrink: 0;
-  padding: .52rem .72rem; border-radius: 9px;
+  padding: .5rem .7rem; border-radius: 9px;
   border: 1px solid var(--copper); background: rgba(181, 84, 31, .1);
   color: var(--copper-dark); font-size: .74rem; font-weight: 700; cursor: pointer;
 }
 .btn-reset-filters.show { display: inline-flex; align-items: center; gap: .25rem; }
 .btn-reset-filters:hover { background: var(--copper); color: #FFF7E8; }
 
-/* Hàng chứa toàn bộ ô lọc thu nhỏ — LUÔN 1 HÀNG NGANG (không bao giờ xếp 5 hàng dọc) */
-.filter-select-strip {
-  display: flex; flex-wrap: nowrap; gap: .32rem; align-items: center;
-  margin-top: .55rem;
-  overflow-x: auto; -webkit-overflow-scrolling: touch;
-  scrollbar-width: none; padding-bottom: 2px;
+/* Hàng 4 nút lọc nhanh tiêu biểu trên bề mặt */
+.quick-filter-bar {
+  display: flex; flex-wrap: wrap; gap: .38rem; align-items: center;
+  margin-top: .5rem;
 }
-.filter-select-strip::-webkit-scrollbar { display: none; }
+.q-filter-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+  background: rgba(255, 251, 240, .86); color: var(--ink);
+  border: 1px solid rgba(181, 84, 31, .28);
+  padding: .38rem .76rem; border-radius: 999px;
+  font-size: .75rem; font-weight: 600; line-height: 1.25;
+  cursor: pointer; white-space: nowrap;
+  transition: all .2s;
+}
+.q-filter-btn:hover { border-color: var(--copper); color: var(--copper-dark); background: #FFFBF0; }
+.q-filter-btn.active {
+  background: var(--copper-grad); color: #FFF7E8; border-color: var(--copper-dark);
+  box-shadow: inset 0 1px 0 rgba(244, 219, 141, .36), 0 3px 8px -3px rgba(126, 50, 16, .42);
+}
+.q-filter-adv {
+  margin-left: auto;
+  background: rgba(181, 84, 31, .09);
+  border-color: rgba(181, 84, 31, .4);
+  color: var(--copper-dark);
+  font-weight: 700;
+}
+.q-filter-adv.has-active {
+  background: var(--ink); color: #FFF6E6; border-color: var(--ink);
+}
+.adv-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem;
+  border-radius: 999px; font-size: .66rem; font-weight: 800;
+  background: var(--gold-bright); color: var(--ink);
+}
+@media (max-width: 640px) {
+  .controls-panel { padding: .52rem .6rem; margin-bottom: .6rem; border-radius: 12px; }
+  .search-input { padding: .48rem .7rem; font-size: .79rem; }
+  .quick-filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; gap: .32rem; margin-top: .42rem;
+    padding-bottom: 1px;
+  }
+  .quick-filter-bar::-webkit-scrollbar { display: none; }
+  .q-filter-btn { padding: .34rem .62rem; font-size: .71rem; flex-shrink: 0; }
+  .q-filter-adv { margin-left: 0; }
+}
 
+/* Hàng thẻ hiển thị nhanh bộ lọc nâng cao đang bật (ẩn khi rỗng) */
+.active-filter-chips {
+  display: none; flex-wrap: wrap; gap: .32rem; align-items: center;
+  margin-top: .45rem; padding-top: .45rem;
+  border-top: 1px dashed rgba(142, 66, 24, .2);
+}
+.active-filter-chips.show { display: flex; }
+.active-chip {
+  display: inline-flex; align-items: center; gap: .28rem;
+  padding: .2rem .55rem; border-radius: 999px;
+  background: rgba(181, 84, 31, .12); color: var(--copper-dark);
+  border: 1px solid rgba(181, 84, 31, .32);
+  font-size: .69rem; font-weight: 700; cursor: pointer;
+}
+.active-chip:hover { background: var(--copper); color: #FFF7E8; }
+
+/* Ngăn kéo Lọc nâng cao */
+.filter-drawer-section {
+  margin-bottom: 1rem;
+  padding-bottom: .9rem;
+  border-bottom: 1px dashed rgba(142, 66, 24, .24);
+}
+.filter-drawer-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.filter-drawer-label {
+  font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--copper-dark); margin-bottom: .5rem; display: block;
+}
+.filter-field-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: .62rem;
+}
+@media (max-width: 420px) { .filter-field-grid { grid-template-columns: 1fr; } }
+.filter-field { display: flex; flex-direction: column; gap: .24rem; min-width: 0; }
+.filter-field label { font-size: .71rem; font-weight: 700; color: var(--muted); }
 .select-ctrl {
-  flex: 1 1 0; min-width: 96px;
-  padding: .46rem .38rem; border-radius: 8px;
-  border: 1px solid rgba(181, 84, 31, .3);
-  background: rgba(255, 252, 244, .92);
-  color: var(--ink); font-size: .72rem; font-weight: 600;
+  width: 100%; min-width: 0;
+  padding: .52rem .56rem; border-radius: 9px;
+  border: 1px solid rgba(181, 84, 31, .32);
+  background: #FFFDF7;
+  color: var(--ink); font-size: .77rem; font-weight: 600;
   cursor: pointer; text-overflow: ellipsis;
 }
 .select-ctrl:focus { outline: none; border-color: var(--copper); }
+.drawer-footer {
+  padding: .85rem 1.2rem;
+  border-top: 1px solid var(--border);
+  background: rgba(234, 219, 184, .82);
+  display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: center;
+}
 
-@media (max-width: 767px) {
-  .select-ctrl { flex: 0 0 auto; min-width: 82px; max-width: 118px; font-size: .69rem; padding: .42rem .34rem; }
+/* ===== Khu vực Gợi ý tuyển chọn (Curated Picks Carousel) ngay trước kho tổng ===== */
+.curated-section {
+  margin-bottom: .95rem;
+  background: linear-gradient(145deg, rgba(252, 246, 232, .88) 0%, rgba(242, 228, 198, .8) 100%);
+  border: 1px solid rgba(181, 84, 31, .34);
+  border-radius: 16px;
+  padding: .82rem .9rem .9rem;
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 245, .82), 0 10px 26px -14px rgba(110, 52, 16, .28);
+}
+.curated-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: .6rem;
+  margin-bottom: .65rem;
+}
+.curated-head-text h2 {
+  font-family: var(--serif); font-size: 1.02rem; font-weight: 700; color: var(--ink);
+  line-height: 1.25;
+}
+.curated-head-text p {
+  font-size: .73rem; color: var(--muted); margin-top: 2px;
+}
+.curated-nav {
+  display: none; gap: .32rem; flex-shrink: 0;
+}
+.curated-nav-btn {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid rgba(181, 84, 31, .35);
+  background: rgba(255, 251, 240, .92);
+  color: var(--copper-dark); font-size: 1rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .18s;
+}
+.curated-nav-btn:hover { background: var(--copper); color: #FFF7E8; border-color: var(--copper-dark); }
+/* Desktop / Laptop: shrink-fit đủ cả 5 đĩa trên 1 hàng, không cần thanh cuộn ngang */
+.curated-track {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .58rem;
+  overflow: visible;
+}
+.curated-track::-webkit-scrollbar { height: 5px; }
+.curated-track::-webkit-scrollbar-thumb { background: rgba(181, 84, 31, .32); border-radius: 99px; }
+.curated-card {
+  min-width: 0; width: 100%;
+  scroll-snap-align: start;
+  background: rgba(255, 252, 244, .95);
+  border: 1px solid rgba(142, 66, 24, .24);
+  border-radius: 13px; padding: .52rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 4px 14px -8px rgba(110, 60, 20, .2);
+  transition: transform .22s, border-color .22s, box-shadow .22s;
+}
+.curated-card > div { min-width: 0; width: 100%; }
+.curated-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--copper);
+  box-shadow: 0 12px 24px -12px rgba(143, 62, 20, .3);
+}
+.curated-cover-wrap {
+  position: relative; width: 100%; aspect-ratio: 1 / 1;
+  border-radius: 9px; overflow: hidden;
+  border: 1px solid var(--border);
+  background: radial-gradient(circle at center, #F3E9D0 0%, #DFC99B 100%);
+  cursor: pointer; margin-bottom: .46rem;
+}
+.curated-cover-wrap img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .3s ease;
+}
+.curated-card:hover .curated-cover-wrap img { transform: scale(1.03); }
+.curated-tag {
+  position: absolute; top: 5px; left: 5px; z-index: 2;
+  font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+  background: rgba(74, 35, 18, .82); color: #F8E29B;
+  backdrop-filter: blur(4px); pointer-events: none;
+  max-width: calc(100% - 10px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.curated-play-fab {
+  position: absolute; right: 6px; bottom: 6px; z-index: 2;
+  display: inline-flex; align-items: center; gap: .22rem;
+  padding: .3rem .54rem; border-radius: 999px; border: 1.5px solid rgba(255, 247, 232, .9);
+  background: rgba(181, 84, 31, .94); color: #FFF7E8;
+  font-size: .67rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 6px 14px rgba(58, 28, 10, .42);
+  transition: transform .18s, background-color .18s;
+}
+.curated-play-fab:hover { transform: scale(1.05); background: var(--copper-dark); }
+.curated-play-fab.playing {
+  background: var(--gold); color: #3A1C0A; border-color: #3A1C0A;
+}
+.curated-title {
+  font-family: var(--serif); font-size: .82rem; font-weight: 700; color: var(--ink);
+  line-height: 1.26; cursor: pointer;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.curated-title:hover { color: var(--copper); }
+.curated-artist { font-size: .72rem; font-weight: 600; color: var(--copper-dark); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.curated-track-preview { font-size: .66rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.curated-bottom {
+  display: flex; align-items: center; justify-content: space-between; gap: .28rem;
+  margin-top: .45rem; padding-top: .4rem;
+  border-top: 1px dashed rgba(181, 84, 31, .2);
+}
+.curated-price { font-size: .79rem; font-weight: 800; color: var(--copper); line-height: 1.15; white-space: nowrap; }
+.curated-add-btn {
+  padding: .28rem .46rem; border-radius: 7px; font-size: .67rem; font-weight: 700;
+  white-space: nowrap; flex-shrink: 0;
+}
+.catalog-all-head {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  margin: .2rem 0 .5rem;
+}
+.catalog-all-head h2 {
+  font-family: var(--serif); font-size: .96rem; font-weight: 700; color: var(--ink);
+}
+/* Tablet / Mobile (< 900px): chuyển về thanh trượt ngang mượt, cố định kích thước đồng đều cả 5 đĩa */
+@media (max-width: 899px) {
+  .curated-nav { display: inline-flex; }
+  .curated-track {
+    display: flex; gap: .6rem;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; scrollbar-color: rgba(181, 84, 31, .35) transparent;
+    padding-bottom: .25rem;
+  }
+  .curated-card { flex: 0 0 176px; width: 176px; max-width: 176px; }
+}
+@media (max-width: 640px) {
+  .curated-section { padding: .66rem .65rem .72rem; margin-bottom: .75rem; border-radius: 13px; }
+  .curated-head-text h2 { font-size: .9rem; }
+  .curated-head-text p { font-size: .68rem; }
+  .curated-nav { display: none; }
+  .curated-card { flex: 0 0 162px; width: 162px; max-width: 162px; padding: .48rem; }
+  .curated-title { font-size: .78rem; }
+  .curated-price { font-size: .76rem; }
 }
 
 /* Đường ngăn cách Kết thúc danh mục & Vòng lặp vô tận */
@@ -620,14 +879,44 @@ body.player-open .fab-scroll-bubble { bottom: 4.5rem; }
   color: var(--ink); text-align: center; margin-bottom: .35rem;
 }
 .cart-order-row {
-  display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-bottom: .5rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .55rem;
 }
 .cart-order-row .btn-block { margin-bottom: 0; }
-.btn-wa-solid { background: #25D366; color: #fff; }
-.btn-wa-solid:hover { background: #1EBE5D; }
+.cart-cta-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .48rem;
+  padding: .68rem .65rem; min-height: 52px; border-radius: 11px;
+  font-size: .82rem; font-weight: 700; line-height: 1.2; text-align: left;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .38);
+}
+.cart-cta-ico { width: 22px; height: 22px; flex-shrink: 0; display: block; }
+.cart-cta-lines {
+  display: flex; flex-direction: column; align-items: flex-start; line-height: 1.18;
+}
+.cart-cta-sub { font-size: .69rem; font-weight: 600; opacity: .94; }
+.cart-cta-main { font-size: .86rem; font-weight: 800; letter-spacing: .01em; }
+.btn-zalo-solid { background: #0068FF; color: #fff; border: 1px solid #0054CC; }
+.btn-zalo-solid:hover { background: #0054CC; color: #fff; transform: translateY(-1px); }
+.btn-wa-solid { background: #25D366; color: #fff; border: 1px solid #1EBE5D; }
+.btn-wa-solid:hover { background: #1EBE5D; color: #fff; transform: translateY(-1px); }
+
+/* 2 tùy chọn phụ dạng liên kết chữ (Text link) nhỏ hơn dưới Primary CTA giỏ hàng */
+.cart-secondary-links {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45rem;
+  margin: .35rem 0 .6rem; padding: .2rem 0;
+}
+.cart-text-link {
+  background: none; border: none; padding: .22rem .3rem;
+  color: var(--copper-dark); font-size: .76rem; font-weight: 600;
+  text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: rgba(181, 84, 31, .45);
+  cursor: pointer; display: inline-flex; align-items: center; gap: .25rem;
+  transition: color .18s, text-decoration-color .18s;
+}
+.cart-text-link:hover { color: var(--copper); text-decoration-color: var(--copper); }
+.cart-link-sep { color: var(--border-strong); font-size: .76rem; user-select: none; }
 
 .filter-pills {
-  display: flex; gap: .42rem; flex-wrap: wrap; align-items: center; margin-top: .58rem;
+  display: flex; gap: .4rem; flex-wrap: wrap; align-items: center;
 }
 .pill {
   background: rgba(255, 251, 240, .78); color: var(--muted);
@@ -926,8 +1215,6 @@ body.player-open .fab-scroll-bubble { bottom: 4.5rem; }
   background: #FFFBF0; color: var(--copper-dark); border: 1.5px solid var(--copper);
 }
 .btn-outline-copper:hover { background: rgba(181, 84, 31, .1); }
-.btn-zalo-solid { background: #0068FF; color: #fff; }
-.btn-zalo-solid:hover { background: #0054CC; }
 .quote-hint { font-size: .72rem; color: var(--muted); line-height: 1.45; margin-top: .25rem; }
 
 /* Modal trung tâm (Chi tiết sản phẩm & Waitlist) */
@@ -1118,34 +1405,38 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       <span class="tl-line" id="tlLine2">Nghe thử 30s, giá niêm yết minh bạch, xuất báo giá nhanh & đóng gói chuyên dụng, giao hàng toàn quốc</span>
     </p>
 
-    <!-- 5 liên kết hãng với logo chính thức, luôn xếp 1 hàng ngang -->
-    <div class="quick-links">
-      <a class="q-link priority" href="https://zalo.me/0932313918" target="_blank" rel="noopener noreferrer" title="Hotline / Zalo: 09323.13918">
+    <!-- 3 huy hiệu cam kết uy tín (USP) đặt ngay dưới phần giới thiệu thương hiệu -->
+    <div class="usp-strip" aria-label="Cam kết dịch vụ Hue Sound Express">
+      <span class="usp-badge"><span class="usp-badge-ico" aria-hidden="true">📦</span><span id="usp1">Đóng gói 3 lớp chống rách mép</span></span>
+      <span class="usp-badge"><span class="usp-badge-ico" aria-hidden="true">⚡</span><span id="usp2">Giao hỏa tốc 2H</span></span>
+      <span class="usp-badge"><span class="usp-badge-ico" aria-hidden="true">✨</span><span id="usp3">Bảo dưỡng Hue Sound Vinyl Care</span></span>
+    </div>
+
+    <!-- Hàng icon mạng xã hội nhỏ tinh tế tại đầu trang (bản đầy đủ đặt tại chân trang) -->
+    <div class="hero-social-icons" aria-label="Kênh liên hệ Hue Sound Express">
+      <a class="hero-ico-link" href="https://zalo.me/0932313918" target="_blank" rel="noopener noreferrer" title="Hotline / Zalo: 09323.13918" aria-label="Zalo Hue Sound Express">
         <svg class="brand-ico" viewBox="0 0 48 48" aria-hidden="true">
           <rect width="48" height="48" rx="12" fill="#0068FF"/>
           <path d="M24 10c-8.2 0-14.8 5.8-14.8 13 0 3.7 1.8 7 4.7 9.4-.2 1.8-.9 3.9-2 5.4-.3.4 0 1 .5.9 2.4-.2 5.3-1.1 7.1-2.2 1.4.4 2.9.6 4.5.6 8.2 0 14.8-5.8 14.8-13S32.2 10 24 10z" fill="#fff"/>
           <text x="24" y="27.5" text-anchor="middle" fill="#0068FF" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="11.5">Zalo</text>
         </svg>
-        <span id="qlZalo">Hotline/Zalo</span>
       </a>
-      <a class="q-link" href="https://wa.me/84932313918" target="_blank" rel="noopener noreferrer" title="WhatsApp Hue Sound Express (+84 932 313 918)">
+      <a class="hero-ico-link" href="https://wa.me/84932313918" target="_blank" rel="noopener noreferrer" title="WhatsApp Hue Sound Express (+84 932 313 918)" aria-label="WhatsApp Hue Sound Express">
         <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="12" fill="#25D366"/>
           <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 5.33c-3.71 0-6.72 3.01-6.72 6.72 0 1.19.31 2.34.9 3.36l-.96 3.5 3.58-.94a6.7 6.7 0 0 0 3.2.82h.01c3.71 0 6.72-3.01 6.72-6.72a6.72 6.72 0 0 0-6.73-6.74zm0 12.28h-.01a5.54 5.54 0 0 1-2.83-.77l-.2-.12-2.12.56.57-2.07-.13-.21a5.54 5.54 0 0 1-.86-2.96c0-3.07 2.5-5.57 5.58-5.57 1.49 0 2.89.58 3.94 1.63a5.54 5.54 0 0 1 1.63 3.94c0 3.08-2.5 5.57-5.57 5.57z" fill="#fff"/>
         </svg>
-        <span id="qlWa">WhatsApp</span>
       </a>
-      <a class="q-link" href="https://www.facebook.com/HueSoundExpress" target="_blank" rel="noopener noreferrer" title="Fanpage Facebook Hue Sound Express">
+      <a class="hero-ico-link" href="https://www.facebook.com/HueSoundExpress" target="_blank" rel="noopener noreferrer" title="Fanpage Facebook Hue Sound Express" aria-label="Fanpage Facebook Hue Sound Express">
         <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="12" fill="#1877F2"/>
           <path d="M16.5 12.8l.4-2.8h-2.7V8.2c0-.8.4-1.5 1.6-1.5H17V4.3S15.9 4 14.8 4c-2.3 0-3.8 1.4-3.8 3.9V10H8.5v2.8H11v6.9c.5.1 1 .1 1.6.1s1.1 0 1.6-.1v-6.9h2.3z" fill="#fff"/>
         </svg>
-        <span id="qlFb">Fanpage</span>
       </a>
-      <a class="q-link" href="https://www.instagram.com/huesoundexpress/" target="_blank" rel="noopener noreferrer" title="Instagram Hue Sound Express">
+      <a class="hero-ico-link" href="https://www.instagram.com/huesoundexpress/" target="_blank" rel="noopener noreferrer" title="Instagram Hue Sound Express" aria-label="Instagram Hue Sound Express">
         <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
           <defs>
-            <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
+            <radialGradient id="igGradHero" cx="30%" cy="107%" r="150%">
               <stop offset="0%" stop-color="#FDF497"/>
               <stop offset="5%" stop-color="#FDF497"/>
               <stop offset="45%" stop-color="#FD5949"/>
@@ -1153,15 +1444,13 @@ footer a { color: var(--copper-dark); font-weight: 600; }
               <stop offset="90%" stop-color="#285AEB"/>
             </radialGradient>
           </defs>
-          <rect width="24" height="24" rx="6" fill="url(#igGrad)"/>
+          <rect width="24" height="24" rx="6" fill="url(#igGradHero)"/>
           <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/>
           <circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/>
           <circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/>
         </svg>
-        <span id="qlIg">Instagram</span>
       </a>
-      <a class="q-link" href="https://www.google.com/maps/place/Hue+Sound+Express/@21.0707635,105.8100182,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab97d15694f7:0xa32cb5bd7027ac28!8m2!3d21.0707635!4d105.8100182!16s%2Fg%2F11n3pj3ygd?entry=ttu" target="_blank" rel="noopener noreferrer" title="Google Maps (Bản đồ chỉ đường)">
-        <!-- Logo chính hãng Google Maps Pin -->
+      <a class="hero-ico-link" href="https://www.google.com/maps/place/Hue+Sound+Express/@21.0707635,105.8100182,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab97d15694f7:0xa32cb5bd7027ac28!8m2!3d21.0707635!4d105.8100182!16s%2Fg%2F11n3pj3ygd?entry=ttu" target="_blank" rel="noopener noreferrer" title="Google Maps (Bản đồ chỉ đường)" aria-label="Google Maps Hue Sound Express">
         <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#1A73E8" d="M12 2a7.5 7.5 0 0 0-6.12 3.16l3.36 2.83A3.5 3.5 0 0 1 12 6.5c.98 0 1.86.4 2.5 1.05l3.08-3.08A7.46 7.46 0 0 0 12 2z"/>
           <path fill="#EA4335" d="M5.88 5.16A7.46 7.46 0 0 0 4.5 9.5c0 1.65.54 3.17 1.45 4.4l3.3-3.9A3.46 3.46 0 0 1 8.5 9.5c0-.56.13-1.08.36-1.55l.38-.52-3.36-2.27z"/>
@@ -1170,7 +1459,6 @@ footer a { color: var(--copper-dark); font-weight: 600; }
           <path fill="#34A853" d="M14.53 12.41l-1.8 2.13-3.54 4.2c.83 1.28 1.56 2.68 2.15 4.17.24.6 1.08.6 1.32 0 .96-2.42 2.49-4.53 3.87-6.36l1.2-1.6-3.2-2.54z"/>
           <circle cx="12" cy="9.5" r="2.35" fill="#fff"/>
         </svg>
-        <span id="qlGg">Google Maps</span>
       </a>
     </div>
   </header>
@@ -1287,50 +1575,25 @@ footer a { color: var(--copper-dark); font-weight: 600; }
                oninput="resetAndRender()">
         <button type="button" id="btnResetFilters" class="btn-reset-filters" onclick="resetAllFilters()">✕ Xóa lọc</button>
       </div>
-      <!-- Toàn bộ ô lọc thu gọn trên CÙNG 1 HÀNG NGANG (dùng logic VÀ) -->
-      <div class="filter-select-strip">
-        <select id="artistFilter" class="select-ctrl" onchange="resetAndRender()">
-          <option value="ALL">Nghệ sĩ</option>
-        </select>
-        <select id="labelFilter" class="select-ctrl" onchange="resetAndRender()">
-          <option value="ALL">Hãng đĩa</option>
-        </select>
-        <select id="statusFilter" class="select-ctrl" onchange="resetAndRender()">
-          <option value="ALL" id="optStAll">Sẵn / Hết</option>
-          <option value="in_stock" id="optStAvail">Sẵn hàng</option>
-          <option value="out_of_stock" id="optStOut">Hết hàng</option>
-        </select>
-        <select id="condFilter" class="select-ctrl" onchange="resetAndRender()">
-          <option value="ALL" id="optCondAll">Tình trạng đĩa</option>
-          <option value="mint_sealed" id="optCondM">Mới 100% (M)</option>
-          <option value="near_mint">NM</option>
-          <option value="very_good_plus">VG+</option>
-          <option value="very_good">VG</option>
-          <option value="good_plus">G+</option>
-          <option value="good">G</option>
-          <option value="fair">F</option>
-          <option value="poor">P</option>
-        </select>
-        <select id="moodFilter" class="select-ctrl" onchange="resetAndRender()">
-          <option value="ALL">Mood</option>
-        </select>
-        <select id="priceFilter" class="select-ctrl" onchange="resetAndRender()">
-          <option value="ALL" id="optPrAll">Mức giá</option>
-          <option value="UNDER_1M" id="optPr1">Dưới 1 triệu</option>
-          <option value="1M_1M5" id="optPr2">1 – 1,5 triệu</option>
-          <option value="1M5_2M" id="optPr3">1,5 – 2 triệu</option>
-          <option value="OVER_2M" id="optPr4">Trên 2 triệu</option>
-          <option value="CONTACT" id="optPrContact">Giá liên hệ</option>
-        </select>
-        <select id="yearSort" class="select-ctrl" onchange="resetAndRender()">
-          <option value="NEW_OLD" id="optYrNew" selected>Mới → Cũ</option>
-          <option value="OLD_NEW" id="optYrOld">Cũ → Mới</option>
-          <option value="DEFAULT" id="optYrDef">Gần đây</option>
-        </select>
+      <!-- Tối đa 4 nút lọc nhanh tiêu biểu (Progressive Disclosure) -->
+      <div class="quick-filter-bar" id="quickFilterBar" role="toolbar" aria-label="Bộ lọc nhanh"></div>
+      <!-- Thẻ tóm tắt bộ lọc nâng cao đang áp dụng (chỉ hiện khi có lọc nâng cao) -->
+      <div class="active-filter-chips" id="activeFilterChips"></div>
+    </div>
+
+    <!-- KHU VỰC GỢI Ý TUYỂN CHỌN (CURATED PICKS) NGAY PHÍA TRÊN KHO TỔNG -->
+    <div class="curated-section" id="curatedSection" style="display:none;" aria-label="Gợi ý tuyển chọn nghe thử 30s">
+      <div class="curated-head">
+        <div class="curated-head-text">
+          <h2 id="curatedHeading">✨ Gợi ý tuyển chọn — Bấm nghe thử 30s ngay</h2>
+          <p id="curatedSub">5 đĩa than tiêu biểu có ảnh bìa sắc nét &amp; bản nghe thử 30s tuyển chọn để bạn bắt đầu</p>
+        </div>
+        <div class="curated-nav" aria-label="Điều hướng gợi ý tuyển chọn">
+          <button type="button" class="curated-nav-btn" onclick="scrollCurated(-1)" aria-label="Cuộn trái">‹</button>
+          <button type="button" class="curated-nav-btn" onclick="scrollCurated(1)" aria-label="Cuộn phải">›</button>
+        </div>
       </div>
-      <!-- Phân loại Nhạc Việt / Nhạc Quốc Tế -->
-      <div class="region-bar" id="regionFilterBar"></div>
-      <div class="filter-pills" id="subFilterPills"></div>
+      <div class="curated-track" id="curatedTrack"></div>
     </div>
 
     <div class="acc-promo-banner" id="accPromoBanner">* Giảm giá phụ kiện khi mua cùng đĩa than / mâm than — inbox để được tư vấn</div>
@@ -1347,6 +1610,60 @@ footer a { color: var(--copper-dark); font-weight: 600; }
   <section id="guideSection" class="guide-panel"></section>
 
   <footer>
+    <!-- Bản đầy đủ các kênh mạng xã hội & liên hệ tại chân trang -->
+    <div class="footer-quick-links" aria-label="Liên kết chính thức Hue Sound Express">
+      <a class="q-link priority" href="https://zalo.me/0932313918" target="_blank" rel="noopener noreferrer" title="Hotline / Zalo: 09323.13918">
+        <svg class="brand-ico" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#fff"/>
+          <path d="M24 10c-8.2 0-14.8 5.8-14.8 13 0 3.7 1.8 7 4.7 9.4-.2 1.8-.9 3.9-2 5.4-.3.4 0 1 .5.9 2.4-.2 5.3-1.1 7.1-2.2 1.4.4 2.9.6 4.5.6 8.2 0 14.8-5.8 14.8-13S32.2 10 24 10z" fill="#0068FF"/>
+          <text x="24" y="27.5" text-anchor="middle" fill="#fff" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="11.5">Zalo</text>
+        </svg>
+        <span id="qlZalo">Hotline/Zalo</span>
+      </a>
+      <a class="q-link" href="https://wa.me/84932313918" target="_blank" rel="noopener noreferrer" title="WhatsApp Hue Sound Express (+84 932 313 918)">
+        <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="#25D366"/>
+          <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 5.33c-3.71 0-6.72 3.01-6.72 6.72 0 1.19.31 2.34.9 3.36l-.96 3.5 3.58-.94a6.7 6.7 0 0 0 3.2.82h.01c3.71 0 6.72-3.01 6.72-6.72a6.72 6.72 0 0 0-6.73-6.74zm0 12.28h-.01a5.54 5.54 0 0 1-2.83-.77l-.2-.12-2.12.56.57-2.07-.13-.21a5.54 5.54 0 0 1-.86-2.96c0-3.07 2.5-5.57 5.58-5.57 1.49 0 2.89.58 3.94 1.63a5.54 5.54 0 0 1 1.63 3.94c0 3.08-2.5 5.57-5.57 5.57z" fill="#fff"/>
+        </svg>
+        <span id="qlWa">WhatsApp</span>
+      </a>
+      <a class="q-link" href="https://www.facebook.com/HueSoundExpress" target="_blank" rel="noopener noreferrer" title="Fanpage Facebook Hue Sound Express">
+        <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+          <path d="M16.5 12.8l.4-2.8h-2.7V8.2c0-.8.4-1.5 1.6-1.5H17V4.3S15.9 4 14.8 4c-2.3 0-3.8 1.4-3.8 3.9V10H8.5v2.8H11v6.9c.5.1 1 .1 1.6.1s1.1 0 1.6-.1v-6.9h2.3z" fill="#fff"/>
+        </svg>
+        <span id="qlFb">Fanpage</span>
+      </a>
+      <a class="q-link" href="https://www.instagram.com/huesoundexpress/" target="_blank" rel="noopener noreferrer" title="Instagram Hue Sound Express">
+        <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <radialGradient id="igGradFooter" cx="30%" cy="107%" r="150%">
+              <stop offset="0%" stop-color="#FDF497"/>
+              <stop offset="5%" stop-color="#FDF497"/>
+              <stop offset="45%" stop-color="#FD5949"/>
+              <stop offset="60%" stop-color="#D6249F"/>
+              <stop offset="90%" stop-color="#285AEB"/>
+            </radialGradient>
+          </defs>
+          <rect width="24" height="24" rx="6" fill="url(#igGradFooter)"/>
+          <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/>
+        </svg>
+        <span id="qlIg">Instagram</span>
+      </a>
+      <a class="q-link" href="https://www.google.com/maps/place/Hue+Sound+Express/@21.0707635,105.8100182,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab97d15694f7:0xa32cb5bd7027ac28!8m2!3d21.0707635!4d105.8100182!16s%2Fg%2F11n3pj3ygd?entry=ttu" target="_blank" rel="noopener noreferrer" title="Google Maps (Bản đồ chỉ đường)">
+        <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#1A73E8" d="M12 2a7.5 7.5 0 0 0-6.12 3.16l3.36 2.83A3.5 3.5 0 0 1 12 6.5c.98 0 1.86.4 2.5 1.05l3.08-3.08A7.46 7.46 0 0 0 12 2z"/>
+          <path fill="#EA4335" d="M5.88 5.16A7.46 7.46 0 0 0 4.5 9.5c0 1.65.54 3.17 1.45 4.4l3.3-3.9A3.46 3.46 0 0 1 8.5 9.5c0-.56.13-1.08.36-1.55l.38-.52-3.36-2.27z"/>
+          <path fill="#4285F4" d="M17.58 4.47 14.5 7.55c.62.63 1 1.49 1 2.45 0 .93-.37 1.78-.97 2.41l3.2 3.8A7.47 7.47 0 0 0 19.5 9.5c0-1.93-.73-3.7-1.92-5.03z"/>
+          <path fill="#FBBC04" d="M9.25 10l-3.3 3.9c.95 1.28 2.2 2.58 3.24 4.18l3.54-4.2A3.48 3.48 0 0 1 9.25 10z"/>
+          <path fill="#34A853" d="M14.53 12.41l-1.8 2.13-3.54 4.2c.83 1.28 1.56 2.68 2.15 4.17.24.6 1.08.6 1.32 0 .96-2.42 2.49-4.53 3.87-6.36l1.2-1.6-3.2-2.54z"/>
+          <circle cx="12" cy="9.5" r="2.35" fill="#fff"/>
+        </svg>
+        <span id="qlGg">Google Maps</span>
+      </a>
+    </div>
     <p><strong>Hue Sound Express</strong> – Where sound finds its color</p>
     <p style="margin-top:4px;" id="footerContact">📞 Hotline / Zalo: <a href="https://zalo.me/0932313918" target="_blank">09323.13918</a> • WhatsApp: <a href="https://wa.me/84932313918" target="_blank">+84 932 313 918</a> • Dịch vụ kỹ thuật: <strong>Hue Sound Vinyl Care</strong></p>
     <p style="margin-top:8px; font-size:11px; line-height:1.7;">
@@ -1381,6 +1698,89 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 <!-- Backdrop dùng chung cho Drawer & Modal -->
 <div class="backdrop" id="backdrop" onclick="closeAllOverlays()"></div>
 
+<!-- Ngăn kéo Lọc nâng cao (Progressive Disclosure) -->
+<aside class="drawer" id="filterDrawer" aria-label="Bộ lọc nâng cao">
+  <div class="drawer-head">
+    <h2 id="filterDrawerTitle">⚙️ Bộ Lọc Nâng Cao</h2>
+    <button class="close-x" type="button" onclick="closeAllOverlays()" aria-label="Đóng">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div class="filter-drawer-section" id="drawerGenreSection">
+      <span class="filter-drawer-label" id="filterDrawerGenreLbl">Thể loại / Nhóm sản phẩm</span>
+      <div class="filter-pills" id="subFilterPills"></div>
+    </div>
+
+    <div class="filter-drawer-section">
+      <span class="filter-drawer-label" id="filterDrawerDetailLbl">Lọc chi tiết (kết hợp đồng thời)</span>
+      <div class="filter-field-grid">
+        <div class="filter-field">
+          <label for="artistFilter" id="lblArt">Nghệ sĩ / Nhạc sĩ</label>
+          <select id="artistFilter" class="select-ctrl" onchange="resetAndRender()">
+            <option value="ALL">Nghệ sĩ</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="labelFilter" id="lblLabel">Hãng đĩa</label>
+          <select id="labelFilter" class="select-ctrl" onchange="resetAndRender()">
+            <option value="ALL">Hãng đĩa</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="statusFilter" id="lblStatus">Trạng thái kho</label>
+          <select id="statusFilter" class="select-ctrl" onchange="resetAndRender()">
+            <option value="ALL" id="optStAll">Sẵn / Hết</option>
+            <option value="in_stock" id="optStAvail">Sẵn hàng</option>
+            <option value="out_of_stock" id="optStOut">Hết hàng</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="condFilter" id="lblCond">Tình trạng (Goldmine)</label>
+          <select id="condFilter" class="select-ctrl" onchange="resetAndRender()">
+            <option value="ALL" id="optCondAll">Tình trạng đĩa</option>
+            <option value="mint_sealed" id="optCondM">Mới 100% (M)</option>
+            <option value="near_mint">NM</option>
+            <option value="very_good_plus">VG+</option>
+            <option value="very_good">VG</option>
+            <option value="good_plus">G+</option>
+            <option value="good">G</option>
+            <option value="fair">F</option>
+            <option value="poor">P</option>
+          </select>
+        </div>
+        <div class="filter-field" id="moodFieldWrap">
+          <label for="moodFilter" id="lblMood">Mood / Không gian nghe</label>
+          <select id="moodFilter" class="select-ctrl" onchange="resetAndRender()">
+            <option value="ALL">Mood</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="priceFilter" id="lblPrice">Khoảng giá</label>
+          <select id="priceFilter" class="select-ctrl" onchange="resetAndRender()">
+            <option value="ALL" id="optPrAll">Mức giá</option>
+            <option value="UNDER_1M" id="optPr1">Dưới 1 triệu</option>
+            <option value="1M_1M5" id="optPr2">1 – 1,5 triệu</option>
+            <option value="1M5_2M" id="optPr3">1,5 – 2 triệu</option>
+            <option value="OVER_2M" id="optPr4">Trên 2 triệu</option>
+            <option value="CONTACT" id="optPrContact">Giá liên hệ</option>
+          </select>
+        </div>
+        <div class="filter-field" style="grid-column: 1 / -1;">
+          <label for="yearSort" id="lblSort">Sắp xếp</label>
+          <select id="yearSort" class="select-ctrl" onchange="resetAndRender()">
+            <option value="NEW_OLD" id="optYrNew" selected>Mới → Cũ</option>
+            <option value="OLD_NEW" id="optYrOld">Cũ → Mới</option>
+            <option value="DEFAULT" id="optYrDef">Gần đây</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="drawer-footer">
+    <button type="button" class="btn btn-outline-copper" id="filterDrawerResetBtn" onclick="resetAllFilters()">✕ Xóa lọc</button>
+    <button type="button" class="btn btn-add btn-block" id="filterDrawerApplyBtn" style="margin-bottom:0;" onclick="applyAndCloseFilters()">Xem kết quả</button>
+  </div>
+</aside>
+
 <!-- Drawer Giỏ hàng & Xuất Báo Giá -->
 <aside class="drawer" id="cartDrawer" aria-label="Giỏ hàng và Báo giá">
   <div class="drawer-head">
@@ -1407,11 +1807,31 @@ footer a { color: var(--copper-dark); font-weight: 600; }
         <span id="giftWrapLabel">🎁 Kèm gói quà nghệ thuật & viết thiệp tay</span>
       </label>
 
+      <!-- Hành động chính (Primary CTA): Zalo xanh dương đồng bộ 2 dòng với WhatsApp -->
       <div class="cart-order-row">
-        <button class="btn btn-add btn-block" id="btnOrderZalo" type="button" onclick="placeOrderViaZalo()">💬 Đặt Qua Zalo</button>
-        <button class="btn btn-wa-solid btn-block" id="btnOrderWa" type="button" onclick="placeOrderViaWhatsApp()">💬 Đặt Qua WhatsApp</button>
+        <button class="btn btn-zalo-solid cart-cta-btn btn-block" id="btnOrderZalo" type="button" onclick="placeOrderViaZalo()">
+          <svg class="cart-cta-ico" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="12" fill="#fff"/>
+            <path d="M24 10c-8.2 0-14.8 5.8-14.8 13 0 3.7 1.8 7 4.7 9.4-.2 1.8-.9 3.9-2 5.4-.3.4 0 1 .5.9 2.4-.2 5.3-1.1 7.1-2.2 1.4.4 2.9.6 4.5.6 8.2 0 14.8-5.8 14.8-13S32.2 10 24 10z" fill="#0068FF"/>
+            <text x="24" y="27.5" text-anchor="middle" fill="#fff" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="11.5">Zalo</text>
+          </svg>
+          <span class="cart-cta-lines"><span class="cart-cta-sub" id="btnOrderZaloSub">Đặt qua</span><span class="cart-cta-main">Zalo</span></span>
+        </button>
+        <button class="btn btn-wa-solid cart-cta-btn btn-block" id="btnOrderWa" type="button" onclick="placeOrderViaWhatsApp()">
+          <svg class="cart-cta-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="12" fill="#fff"/>
+            <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 5.33c-3.71 0-6.72 3.01-6.72 6.72 0 1.19.31 2.34.9 3.36l-.96 3.5 3.58-.94a6.7 6.7 0 0 0 3.2.82h.01c3.71 0 6.72-3.01 6.72-6.72a6.72 6.72 0 0 0-6.73-6.74zm0 12.28h-.01a5.54 5.54 0 0 1-2.83-.77l-.2-.12-2.12.56.57-2.07-.13-.21a5.54 5.54 0 0 1-.86-2.96c0-3.07 2.5-5.57 5.58-5.57 1.49 0 2.89.58 3.94 1.63a5.54 5.54 0 0 1 1.63 3.94c0 3.08-2.5 5.57-5.57 5.57z" fill="#25D366"/>
+          </svg>
+          <span class="cart-cta-lines"><span class="cart-cta-sub" id="btnOrderWaSub">Đặt qua</span><span class="cart-cta-main">WhatsApp</span></span>
+        </button>
       </div>
-      <button class="btn btn-outline-copper btn-block" id="btnPrintQuote" type="button" onclick="printQuotePDF()">📄 Xuất Báo Giá PDF (Tạm ứng / Doanh nghiệp)</button>
+
+      <!-- 2 tùy chọn phụ dạng liên kết chữ (Text link) nhỏ hơn ngay bên dưới -->
+      <div class="cart-secondary-links">
+        <button class="cart-text-link" id="btnDirectOrder" type="button" onclick="submitDirectOrder()">📨 Gửi đơn trực tiếp</button>
+        <span class="cart-link-sep" aria-hidden="true">•</span>
+        <button class="cart-text-link" id="btnPrintQuote" type="button" onclick="printQuotePDF()">📄 Xuất Báo Giá PDF</button>
+      </div>
       <p class="quote-hint" id="quoteHintText">* <strong>Lưu ý:</strong> Giá báo trên <strong>chưa bao gồm thuế VAT 10%</strong>. Trên bảng Báo giá PDF, tên hàng hóa hiển thị chung là <strong>“Đĩa than”</strong> hoặc <strong>“Đĩa CD”</strong>; chi tiết tên album, nghệ sĩ, mã SKU nằm ở cột <strong>Ghi chú</strong> cuối cùng (không xuất hiện trên hóa đơn).</p>
     </div>
   </div>
@@ -1452,7 +1872,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     <p id="contactModalNote" style="font-size:.8rem; color:#29523A; background:rgba(61,107,79,.12); padding:.55rem .75rem; border-radius:9px; margin-bottom:.7rem;">✓ Đã tự động sao chép sẵn thông tin đĩa bên dưới — bấm mở Zalo (Dán &amp; Gửi) hoặc mở WhatsApp tự điền sẵn!</p>
     <textarea id="contactMsgBox" class="field" rows="4"></textarea>
     <div class="cart-order-row" style="margin-top:.3rem;">
-      <a class="btn btn-add btn-block" id="contactZaloLink" href="https://zalo.me/0932313918" target="_blank" rel="noopener noreferrer" onclick="copyContactMsg()">💬 Mở Zalo</a>
+      <a class="btn btn-zalo-solid btn-block" id="contactZaloLink" href="https://zalo.me/0932313918" target="_blank" rel="noopener noreferrer" onclick="copyContactMsg()">💬 Mở Zalo</a>
       <a class="btn btn-wa-solid btn-block" id="contactWaLink" href="https://wa.me/84932313918" target="_blank" rel="noopener noreferrer">💬 Mở WhatsApp</a>
     </div>
   </div>
@@ -1514,6 +1934,23 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       fabCart: 'Giỏ & Báo giá',
       tlLine1: 'Phòng nghe số & Kho đĩa than, Đĩa CD, Máy hát và Phụ kiện Audiophile chính hãng',
       tlLine2: 'Có Audio nghe thử 30s, giá minh bạch, xuất báo giá nhanh & đóng gói chuyên dụng, giao hàng toàn quốc',
+      usp1: 'Đóng gói 3 lớp chống rách mép',
+      usp2: 'Giao hỏa tốc 2H',
+      usp3: 'Bảo dưỡng Hue Sound Vinyl Care',
+      curatedHeading: '✨ Gợi ý tuyển chọn — Bấm nghe thử 30s ngay',
+      curatedSub: '5 đĩa than tiêu biểu có ảnh bìa sắc nét & bản nghe thử 30s tuyển chọn để bạn bắt đầu',
+      curatedAdd: '+ Giỏ',
+      quickAudio: '🎧 Có nghe thử 30s',
+      advFilterBtn: '⚙️ Lọc nâng cao',
+      filterDrawerTitle: '⚙️ Bộ Lọc Nâng Cao',
+      filterDrawerGenreLbl: 'Thể loại / Nhóm sản phẩm',
+      filterDrawerDetailLbl: 'Lọc chi tiết (kết hợp đồng thời)',
+      lblStatus: 'Trạng thái kho',
+      lblCond: 'Tình trạng (Goldmine)',
+      lblMood: 'Mood / Không gian nghe',
+      lblPrice: 'Khoảng giá',
+      lblSort: 'Sắp xếp',
+      filterApplyFmt: n => `Xem ${n} kết quả`,
       qlZalo: 'Hotline/Zalo', qlWa: 'WhatsApp', qlFb: 'Fanpage', qlIg: 'Instagram', qlGg: 'Google Maps',
       tabVinyl: 'Đĩa Than (LP)', tabCd: 'Đĩa CD / SACD', tabTurntable: 'Máy Hát / Mâm Than',
       tabAccessory: 'Phụ kiện và dịch vụ', tabGuide: 'Cẩm nang & Giao vận',
@@ -1557,9 +1994,12 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       phAddr: 'Địa chỉ nhận hàng (hoặc để trống nếu chỉ xuất báo giá)',
       phNote: 'Ghi chú thêm (vd: nội dung thiệp tặng, khung giờ nhận...)',
       giftWrap: '🎁 Kèm gói quà nghệ thuật & viết thiệp tay',
+      btnOrderSub: 'Đặt qua',
       btnOrderZalo: '💬 Đặt Qua Zalo',
       btnOrderWa: '💬 Đặt Qua WhatsApp',
-      btnQuote: '📄 Xuất Báo Giá PDF (Tạm ứng / Doanh nghiệp)',
+      btnDirectOrder: '📨 Gửi đơn trực tiếp',
+      btnQuote: '📄 Xuất Báo Giá PDF',
+      toastDirectCopied: c => `Đã tạo đơn ${c} & sao chép nội dung! Đang mở Zalo để xác nhận...`,
       quoteHint: '* <strong>Lưu ý:</strong> Giá báo trên <strong>chưa bao gồm thuế VAT 10%</strong>. Trên bảng Báo giá PDF, tên hàng hóa hiển thị chung là <strong>“Đĩa than”</strong> hoặc <strong>“Đĩa CD”</strong>; chi tiết tên album, nghệ sĩ, mã SKU nằm ở cột <strong>Ghi chú</strong> cuối cùng (không xuất hiện trên hóa đơn).',
       wlTitle: '🔔 Báo Tôi Khi Hàng Về',
       wlDesc: 'Để lại SĐT/Zalo, <strong>Hue Sound Express</strong> sẽ nhắn ưu tiên ngay khi tựa đĩa/sản phẩm này cập bến:',
@@ -1665,6 +2105,23 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       fabCart: 'Cart & Quote',
       tlLine1: 'Digital Listening Lounge & Authentic Vinyl LP, CD, Turntables & Audiophile Accessories',
       tlLine2: '30s audio previews, transparent prices, instant quotes & protective 3-layer nationwide shipping',
+      usp1: '3-Layer Seam-Split Protection',
+      usp2: '2H Express Delivery',
+      usp3: 'Hue Sound Vinyl Care',
+      curatedHeading: '✨ Curated Picks — Play 30s Preview Instantly',
+      curatedSub: '5 signature vinyl LPs with crisp covers & 30s audio previews to start your listening session',
+      curatedAdd: '+ Cart',
+      quickAudio: '🎧 30s Preview',
+      advFilterBtn: '⚙️ Advanced Filters',
+      filterDrawerTitle: '⚙️ Advanced Filters',
+      filterDrawerGenreLbl: 'Genre / Category',
+      filterDrawerDetailLbl: 'Refine Details (Combined)',
+      lblStatus: 'Stock Availability',
+      lblCond: 'Condition (Goldmine)',
+      lblMood: 'Mood / Vibe',
+      lblPrice: 'Price Range',
+      lblSort: 'Sort Order',
+      filterApplyFmt: n => `Show ${n} results`,
       qlZalo: 'Hotline/Zalo', qlWa: 'WhatsApp', qlFb: 'Facebook', qlIg: 'Instagram', qlGg: 'Google Maps',
       tabVinyl: 'Vinyl (LP)', tabCd: 'CD / SACD', tabTurntable: 'Turntables',
       tabAccessory: 'Accessories & Vinyl Care', tabGuide: 'FAQs and Shipping',
@@ -1708,9 +2165,12 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       phAddr: 'Delivery Address (optional for PDF Quote only)',
       phNote: 'Additional notes (gift card message, preferred delivery window...)',
       giftWrap: '🎁 Add artistic gift wrapping & handwritten card',
+      btnOrderSub: 'Order via',
       btnOrderZalo: '💬 Order via Zalo',
       btnOrderWa: '💬 Order via WhatsApp',
-      btnQuote: '📄 Export PDF Quote (Reference / Advance)',
+      btnDirectOrder: '📨 Submit Direct Order',
+      btnQuote: '📄 Export PDF Quote',
+      toastDirectCopied: c => `Order ${c} prepared & copied! Opening Zalo to confirm...`,
       quoteHint: '* <strong>Note:</strong> Quoted prices <strong>exclude 10% VAT</strong>. On the PDF Quote, item names display generically as <strong>“Vinyl Record”</strong> or <strong>“CD”</strong>; exact artist, album & SKU are listed in the final <strong>Notes</strong> column (not shown on invoice).',
       wlTitle: '🔔 Back-in-Stock Alert',
       wlDesc: 'Leave your phone/Zalo and <strong>Hue Sound Express</strong> will notify you first when this item arrives:',
@@ -1852,6 +2312,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
   let waitlistTarget = null;
 
   let activeAudioBtn = null;
+  let activeAudioSku = '';
   let sampleTimer = null;
   const audioEl = document.getElementById('globalAudio');
   const logoWrap = document.getElementById('logo-wrap');
@@ -1893,6 +2354,22 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.getElementById('scrollBubble').title = L.scrollBubbleTitle;
     document.getElementById('tlLine1').innerText = L.tlLine1;
     document.getElementById('tlLine2').innerText = L.tlLine2;
+    document.getElementById('usp1').innerText = L.usp1;
+    document.getElementById('usp2').innerText = L.usp2;
+    document.getElementById('usp3').innerText = L.usp3;
+    document.getElementById('curatedHeading').innerText = L.curatedHeading;
+    document.getElementById('curatedSub').innerText = L.curatedSub;
+    document.getElementById('filterDrawerTitle').innerText = L.filterDrawerTitle;
+    document.getElementById('filterDrawerGenreLbl').innerText = L.filterDrawerGenreLbl;
+    document.getElementById('filterDrawerDetailLbl').innerText = L.filterDrawerDetailLbl;
+    document.getElementById('lblArt').innerText = (activeCategory === 'vinyl' || activeCategory === 'cd') ? L.artAll : L.artBrandAll;
+    document.getElementById('lblLabel').innerText = (activeCategory === 'vinyl' || activeCategory === 'cd') ? L.lblAll : L.lblBrandAll;
+    document.getElementById('lblStatus').innerText = L.lblStatus;
+    document.getElementById('lblCond').innerText = L.lblCond;
+    document.getElementById('lblMood').innerText = L.lblMood;
+    document.getElementById('lblPrice').innerText = L.lblPrice;
+    document.getElementById('lblSort').innerText = L.lblSort;
+    document.getElementById('filterDrawerResetBtn').innerText = L.resetFilters;
     document.getElementById('qlZalo').innerText = L.qlZalo;
     document.getElementById('qlWa').innerText = L.qlWa;
     document.getElementById('qlFb').innerText = L.qlFb;
@@ -1933,8 +2410,9 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.getElementById('custAddress').placeholder = L.phAddr;
     document.getElementById('custNote').placeholder = L.phNote;
     document.getElementById('giftWrapLabel').innerText = L.giftWrap;
-    document.getElementById('btnOrderZalo').innerText = L.btnOrderZalo;
-    document.getElementById('btnOrderWa').innerText = L.btnOrderWa;
+    document.getElementById('btnOrderZaloSub').innerText = L.btnOrderSub;
+    document.getElementById('btnOrderWaSub').innerText = L.btnOrderSub;
+    document.getElementById('btnDirectOrder').innerText = L.btnDirectOrder;
     document.getElementById('btnPrintQuote').innerText = L.btnQuote;
     document.getElementById('quoteHintText').innerHTML = L.quoteHint;
     document.getElementById('wlModalTitle').innerText = L.wlTitle;
@@ -1947,7 +2425,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     populateArtistFilter();
     populateLabelFilter();
     populateMoodFilter();
-    renderRegionBar();
+    renderQuickFilterBar();
     renderSubFilters();
     resetAndRender();
     updateCartUI();
@@ -2262,13 +2740,14 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
   function populateMoodFilter(stateArg) {
     const sel = document.getElementById('moodFilter');
+    const wrap = document.getElementById('moodFieldWrap');
     if (!sel) return;
     if (activeCategory !== 'vinyl' && activeCategory !== 'cd') {
-      sel.style.display = 'none';
+      if (wrap) wrap.style.display = 'none';
       sel.value = 'ALL';
       return;
     }
-    sel.style.display = '';
+    if (wrap) wrap.style.display = '';
     const state = stateArg || getFilterState();
     const prev = sel.value || 'ALL';
     const L = t();
@@ -2335,6 +2814,11 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.getElementById('guideSection').classList.toggle('active', isGuide);
     document.getElementById('accPromoBanner').classList.toggle('show', cat === 'accessory');
     if (!isGuide) {
+      const L = t();
+      const lblArt = document.getElementById('lblArt');
+      const lblLabel = document.getElementById('lblLabel');
+      if (lblArt) lblArt.innerText = (cat === 'vinyl' || cat === 'cd') ? L.artAll : L.artBrandAll;
+      if (lblLabel) lblLabel.innerText = (cat === 'vinyl' || cat === 'cd') ? L.lblAll : L.lblBrandAll;
       // Tu dong xoa toan bo bo loc & tu khoa khi doi danh muc
       document.getElementById('searchInput').value = '';
       document.getElementById('artistFilter').value = 'ALL';
@@ -2347,44 +2831,228 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       populateArtistFilter();
       populateLabelFilter();
       populateMoodFilter();
-      renderRegionBar();
+      renderQuickFilterBar();
       renderSubFilters();
       resetAndRender();
     }
   };
 
-  function renderRegionBar(stateArg) {
-    const bar = document.getElementById('regionFilterBar');
-    if (activeCategory !== 'vinyl' && activeCategory !== 'cd') {
-      bar.style.display = 'none';
-      bar.innerHTML = '';
+  // ===== PROGRESSIVE DISCLOSURE: 4 NUT LOC NHANH BE MAT + NGAN KEO LOC NANG CAO =====
+  function countAdvancedFilters(stateArg) {
+    const st = stateArg || getFilterState();
+    let n = 0;
+    if (st.art !== 'ALL') n++;
+    if (st.lbl !== 'ALL') n++;
+    if (st.st !== 'ALL') n++;
+    if (st.cf !== 'ALL') n++;
+    if (st.mf !== 'ALL') n++;
+    if (st.pr !== 'ALL') n++;
+    const yrEl = document.getElementById('yearSort');
+    if (yrEl && yrEl.value !== 'NEW_OLD') n++;
+    if (activeCategory === 'vinyl' || activeCategory === 'cd') {
+      if (activeSubFilter !== 'ALL') n++;
+    } else if (activeCategory === 'turntable') {
+      if (activeSubFilter !== 'ALL' && !['beginner', 'PHONO', 'BT'].includes(activeSubFilter)) n++;
+    } else if (activeCategory === 'accessory') {
+      if (activeSubFilter !== 'ALL' && !['record_cleaning', 'sleeves_protection', 'vinyl_care_service'].includes(activeSubFilter)) n++;
+    }
+    return n;
+  }
+
+  function renderQuickFilterBar(stateArg) {
+    const bar = document.getElementById('quickFilterBar');
+    if (!bar) return;
+    const L = t();
+    const state = stateArg || getFilterState();
+    const advCount = countAdvancedFilters(state);
+    const advBadge = advCount > 0 ? `<span class="adv-badge">${advCount}</span>` : '';
+    const advBtn = `<button class="q-filter-btn q-filter-adv ${advCount > 0 ? 'has-active' : ''}" type="button" onclick="openFilterDrawer()">${L.advFilterBtn}${advBadge}</button>`;
+
+    if (activeCategory === 'vinyl' || activeCategory === 'cd') {
+      bar.innerHTML = [
+        `<button class="q-filter-btn ${activeRegion === 'VN' ? 'active' : ''}" type="button" onclick="toggleRegionQuick('VN')">${escHtml(L.regVn)}</button>`,
+        `<button class="q-filter-btn ${activeRegion === 'INTL' ? 'active' : ''}" type="button" onclick="toggleRegionQuick('INTL')">${escHtml(L.regIntl)}</button>`,
+        `<button class="q-filter-btn ${onlyWithAudio ? 'active' : ''}" type="button" onclick="toggleAudioFilter(this)">${escHtml(L.quickAudio)}</button>`,
+        advBtn
+      ].join('');
+    } else if (activeCategory === 'turntable') {
+      const qOpts = lang === 'en'
+        ? [['beginner', 'Beginner'], ['PHONO', 'Built-in Phono'], ['BT', 'Bluetooth']]
+        : [['beginner', 'Người mới bắt đầu'], ['PHONO', 'Có Phono tích hợp'], ['BT', 'Có Bluetooth']];
+      bar.innerHTML = qOpts.map(([v, lbl]) =>
+        `<button class="q-filter-btn ${activeSubFilter === v ? 'active' : ''}" type="button" onclick="toggleSubQuick('${v}')">${escHtml(lbl)}</button>`
+      ).join('') + advBtn;
+    } else {
+      const qOpts = lang === 'en'
+        ? [['record_cleaning', 'Record Cleaning'], ['sleeves_protection', 'Sleeves'], ['vinyl_care_service', 'Hue Sound Vinyl Care']]
+        : [['record_cleaning', 'Vệ sinh đĩa'], ['sleeves_protection', 'Bao lót & Bìa bảo vệ'], ['vinyl_care_service', 'Hue Sound Vinyl Care']];
+      bar.innerHTML = qOpts.map(([v, lbl]) =>
+        `<button class="q-filter-btn ${activeSubFilter === v ? 'active' : ''}" type="button" onclick="toggleSubQuick('${v}')">${escHtml(lbl)}</button>`
+      ).join('') + advBtn;
+    }
+  }
+
+  function renderActiveFilterChips(stateArg) {
+    const box = document.getElementById('activeFilterChips');
+    if (!box) return;
+    const L = t();
+    const st = stateArg || getFilterState();
+    const chips = [];
+    if (activeSubFilter !== 'ALL' && (activeCategory === 'vinyl' || activeCategory === 'cd' ||
+      (activeCategory === 'turntable' && !['beginner','PHONO','BT'].includes(activeSubFilter)) ||
+      (activeCategory === 'accessory' && !['record_cleaning','sleeves_protection','vinyl_care_service'].includes(activeSubFilter)))) {
+      chips.push({ key: 'sub', text: `${L.facetGenre}: ${L.genreMap[activeSubFilter] || activeSubFilter}` });
+    }
+    if (st.art !== 'ALL') chips.push({ key: 'artist', text: `${L.facetArtist}: ${st.art}` });
+    if (st.lbl !== 'ALL') chips.push({ key: 'label', text: `${L.facetLabel}: ${st.lbl}` });
+    if (st.st !== 'ALL') chips.push({ key: 'status', text: `${L.facetStatus}: ${L.statusMap[st.st] || st.st}` });
+    if (st.cf !== 'ALL') chips.push({ key: 'cond', text: `${L.facetCond}: ${L.condMap[st.cf] || st.cf}` });
+    if (st.mf !== 'ALL') chips.push({ key: 'mood', text: `${L.moodAll}: ${L.moodMap[st.mf] || st.mf}` });
+    if (st.pr !== 'ALL') {
+      const prSel = document.getElementById('priceFilter');
+      const prLbl = prSel && prSel.selectedOptions[0] ? prSel.selectedOptions[0].textContent : st.pr;
+      chips.push({ key: 'price', text: `${L.prAll}: ${prLbl}` });
+    }
+    const yrSel = document.getElementById('yearSort');
+    if (yrSel && yrSel.value !== 'NEW_OLD') {
+      const yrLbl = yrSel.selectedOptions[0] ? yrSel.selectedOptions[0].textContent : yrSel.value;
+      chips.push({ key: 'sort', text: `${L.lblSort}: ${yrLbl}` });
+    }
+
+    if (chips.length === 0) {
+      box.classList.remove('show');
+      box.innerHTML = '';
+      return;
+    }
+    box.innerHTML = chips.map(c =>
+      `<button type="button" class="active-chip" onclick="clearSingleFilter('${c.key}')">${escHtml(c.text)} ✕</button>`
+    ).join('');
+    box.classList.add('show');
+  }
+
+  window.clearSingleFilter = function(key) {
+    if (key === 'sub') activeSubFilter = 'ALL';
+    else if (key === 'artist') document.getElementById('artistFilter').value = 'ALL';
+    else if (key === 'label') document.getElementById('labelFilter').value = 'ALL';
+    else if (key === 'status') document.getElementById('statusFilter').value = 'ALL';
+    else if (key === 'cond') document.getElementById('condFilter').value = 'ALL';
+    else if (key === 'mood') document.getElementById('moodFilter').value = 'ALL';
+    else if (key === 'price') document.getElementById('priceFilter').value = 'ALL';
+    else if (key === 'sort') document.getElementById('yearSort').value = 'NEW_OLD';
+    resetAndRender();
+  };
+
+  window.toggleRegionQuick = function(reg) {
+    activeRegion = (activeRegion === reg) ? 'ALL' : reg;
+    activeSubFilter = 'ALL';
+    resetAndRender();
+  };
+
+  window.toggleSubQuick = function(val) {
+    activeSubFilter = (activeSubFilter === val) ? 'ALL' : val;
+    resetAndRender();
+  };
+
+  window.openFilterDrawer = function() {
+    closeAllOverlays();
+    document.getElementById('backdrop').classList.add('open');
+    document.getElementById('filterDrawer').classList.add('open');
+  };
+
+  window.applyAndCloseFilters = function() {
+    closeAllOverlays();
+    const grid = document.getElementById('catalogGrid');
+    if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // ===== KHU VUC GOI Y TUYEN CHON (CURATED PICKS CAROUSEL) =====
+  const CURATED_PICKS_CONFIG = [
+    { sku: 'VN-MY-TAM-TAM-9-LP-NEW-VIE', tagVi: 'Nhạc Việt trẻ', tagEn: 'Modern VN Pop' },
+    { sku: 'VN-BOLERO-BONGLAAI-7', tagVi: 'Trịnh Công Sơn', tagEn: 'Trinh Cong Son' },
+    { sku: 'VN-NHIEU-LOICUTAV-13', tagVi: 'Gia Định Audio', tagEn: 'Gia Dinh Audio' },
+    { sku: 'VN-NHIEU-NGUYENAN-15', titleOverride: 'Nguyễn Ánh 9 – Lặng lẽ tiếng dương cầm', tagVi: 'Dương cầm & Vocal', tagEn: 'Piano & Vocal' },
+    { sku: 'VN-QUYNH-EM-OI-LP-NEW-BK', tagVi: 'BK Production', tagEn: 'BK Production' }
+  ];
+
+  function hasAnyActiveFilter() {
+    const q = document.getElementById('searchInput') ? document.getElementById('searchInput').value.trim() : '';
+    return (
+      q !== '' ||
+      document.getElementById('artistFilter').value !== 'ALL' ||
+      document.getElementById('labelFilter').value !== 'ALL' ||
+      document.getElementById('statusFilter').value !== 'ALL' ||
+      document.getElementById('condFilter').value !== 'ALL' ||
+      document.getElementById('moodFilter').value !== 'ALL' ||
+      document.getElementById('priceFilter').value !== 'ALL' ||
+      document.getElementById('yearSort').value !== 'NEW_OLD' ||
+      activeRegion !== 'ALL' ||
+      activeSubFilter !== 'ALL' ||
+      onlyWithAudio
+    );
+  }
+
+  function renderCuratedPicks() {
+    const sec = document.getElementById('curatedSection');
+    const track = document.getElementById('curatedTrack');
+    if (!sec || !track) return;
+    if (activeCategory !== 'vinyl' || hasAnyActiveFilter()) {
+      sec.style.display = 'none';
       return;
     }
     const L = t();
-    const state = stateArg || getFilterState();
-    const pool = allProducts.filter(x => itemMatchesFilters(x, state, 'region'));
-    const vnCount = pool.filter(x => getMusicOrigin(x) === 'VN').length;
-    const intlCount = pool.length - vnCount;
+    const picks = CURATED_PICKS_CONFIG
+      .map(cfg => {
+        const item = allProducts.find(x => x.sku === cfg.sku);
+        return item ? { cfg, item } : null;
+      })
+      .filter(Boolean);
 
-    bar.style.display = 'flex';
-    const btns = [`<button class="pill-region ${activeRegion === 'ALL' ? 'active' : ''}" type="button" onclick="setRegion('ALL')">${L.regAll} (${pool.length})</button>`];
-    if (vnCount > 0 || activeRegion === 'VN') {
-      btns.push(`<button class="pill-region ${activeRegion === 'VN' ? 'active' : ''}" type="button" onclick="setRegion('VN')">${L.regVn} (${vnCount})</button>`);
+    if (picks.length === 0) {
+      sec.style.display = 'none';
+      return;
     }
-    if (intlCount > 0 || activeRegion === 'INTL') {
-      btns.push(`<button class="pill-region ${activeRegion === 'INTL' ? 'active' : ''}" type="button" onclick="setRegion('INTL')">${L.regIntl} (${intlCount})</button>`);
-    }
-    bar.innerHTML = btns.join('');
+
+    track.innerHTML = picks.map(({ cfg, item }) => {
+      const skuEsc = escHtml(item.sku);
+      const displayTitle = cfg.titleOverride || item.t.replace(/\s*\[R\]\s*$/i, '');
+      const hasCover = item.img && item.img.startsWith('http');
+      const hasAudio = item.aud && item.aud.startsWith('http');
+      const tagLabel = lang === 'en' ? cfg.tagEn : cfg.tagVi;
+      const playLbl = L.btnPlay;
+      const playingLbl = L.btnPlaying;
+      const isPlayingThis = (activeAudioSku === item.sku) && !audioEl.paused;
+      return `
+        <article class="curated-card">
+          <div>
+            <div class="curated-cover-wrap" onclick="openDetail('${skuEsc}')">
+              ${hasCover
+                ? `<img src="${escHtml(item.img)}" alt="Đĩa than ${escHtml(item.a)} - ${escHtml(displayTitle)}" data-t="${escHtml(displayTitle)}" data-a="${escHtml(item.a)}" data-f="${escHtml(item.f || 'LP')}" loading="eager" onerror="window.applyVinylFallback(this)">`
+                : coverFallbackSvg(item)}
+              <span class="curated-tag">★ ${escHtml(tagLabel)}</span>
+              ${hasAudio ? `<button type="button" class="curated-play-fab ${isPlayingThis ? 'playing' : ''}" data-sku="${skuEsc}" data-play-label="${escHtml(playLbl)}" data-playing-label="${escHtml(playingLbl)}" onclick="event.stopPropagation(); toggleSample(this, '${skuEsc}')">${isPlayingThis ? escHtml(playingLbl) : escHtml(playLbl)}</button>` : ''}
+            </div>
+            <div class="curated-title" onclick="openDetail('${skuEsc}')">${escHtml(displayTitle)}</div>
+            <div class="curated-artist">${escHtml(item.a)}</div>
+            ${item.aud_track ? `<div class="curated-track-preview" title="${escHtml(item.aud_track)}">♪ ${escHtml(item.aud_track)}</div>` : ''}
+          </div>
+          <div class="curated-bottom">
+            <span class="curated-price">${formatVnd(item.p)}</span>
+            <button type="button" class="btn btn-add curated-add-btn" onclick="addToCart('${skuEsc}')">${escHtml(L.curatedAdd)}</button>
+          </div>
+        </article>`;
+    }).join('');
+    sec.style.display = 'block';
   }
+
+  window.scrollCurated = function(dir) {
+    const track = document.getElementById('curatedTrack');
+    if (!track) return;
+    track.scrollBy({ left: dir * 240, behavior: 'smooth' });
+  };
 
   window.setRegion = function(reg) {
     activeRegion = reg;
     activeSubFilter = 'ALL';
-    populateArtistFilter();
-    populateLabelFilter();
-    populateMoodFilter();
-    renderRegionBar();
-    renderSubFilters();
     resetAndRender();
   };
 
@@ -2400,11 +3068,6 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     activeRegion = 'ALL';
     activeSubFilter = 'ALL';
     onlyWithAudio = false;
-    populateArtistFilter();
-    populateLabelFilter();
-    populateMoodFilter();
-    renderRegionBar();
-    renderSubFilters();
     resetAndRender();
   };
 
@@ -2465,7 +3128,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       }
     }
 
-    renderRegionBar();
+    renderQuickFilterBar();
     renderSubFilters();
     resetAndRender();
     if (toastVal) showToast(L.filterByToast(toastFacet, toastVal));
@@ -2507,10 +3170,6 @@ footer a { color: var(--copper-dark); font-weight: 600; }
         const lbl = L.genreMap[g] || g;
         return `<button class="pill ${activeSubFilter === g ? 'active' : ''}" type="button" onclick="setSubFilter('${escHtml(g)}', this)">${escHtml(lbl)}</button>`;
       });
-      const hasAnyAudio = subPool.some(it => it.aud && it.aud.startsWith('http'));
-      if (hasAnyAudio || onlyWithAudio) {
-        pills.push(`<button class="pill pill-toggle ${onlyWithAudio ? 'active' : ''}" type="button" onclick="toggleAudioFilter(this)">${L.audioOnly}</button>`);
-      }
     } else if (activeCategory === 'turntable') {
       const opts = (lang === 'en' ? [
         ['ALL', 'All Turntables'], ['beginner', 'Beginner'], ['mid_range', 'Mid-Range'],
@@ -2618,21 +3277,26 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
   window.resetAndRender = function() {
     let state = getFilterState();
-    // Cap nhat dong bo tat ca cac bo loc cheo (dropdown + phan loai + the loai): an moi phuong an co 0 ket qua
+    // Cap nhat dong bo tat ca cac bo loc cheo (dropdown + nut loc nhanh + the loai): an moi phuong an co 0 ket qua
     populateArtistFilter(state);
     populateLabelFilter(state);
     populateMoodFilter(state);
     syncStaticFacetOptions(state);
-    renderRegionBar(state);
     renderSubFilters(state);
 
     state = getFilterState();
+    renderQuickFilterBar(state);
+    renderActiveFilterChips(state);
     updateResetButtonState();
 
     // Loc theo LOGIC VA (AND) nghiem ngat tren toan bo tieu chi + tim kiem theo keywords
     filteredProducts = allProducts.filter(item => itemMatchesFilters(item, state, null));
     filteredProducts = sortItemsByCurrentOrder(filteredProducts);
 
+    const applyBtn = document.getElementById('filterDrawerApplyBtn');
+    if (applyBtn) applyBtn.innerText = t().filterApplyFmt(filteredProducts.length);
+
+    renderCuratedPicks();
     startEndlessStream();
   };
 
@@ -3029,7 +3693,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     const item = allProducts.find(x => x.sku === sku);
     if (!item || !item.aud) return;
 
-    if (activeAudioBtn === btn && !audioEl.paused) {
+    if ((activeAudioBtn === btn || (btn && activeAudioSku === sku)) && !audioEl.paused) {
       stopSampleAudio();
       return;
     }
@@ -3037,7 +3701,11 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     if (window._stopBgMusicBox) window._stopBgMusicBox();
 
     activeAudioBtn = btn;
-    if (btn) { btn.classList.add('playing'); btn.innerText = L.btnPlaying; }
+    activeAudioSku = sku;
+    if (btn) {
+      btn.classList.add('playing');
+      btn.innerText = btn.getAttribute('data-playing-label') || L.btnPlaying;
+    }
     logoWrap.classList.add('playing');
     miniPlayer.classList.add('show');
     document.body.classList.add('player-open');
@@ -3062,9 +3730,14 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.body.classList.remove('player-open');
     if (activeAudioBtn) {
       activeAudioBtn.classList.remove('playing');
-      activeAudioBtn.innerText = t().btnPlay;
+      activeAudioBtn.innerText = activeAudioBtn.getAttribute('data-play-label') || t().btnPlay;
       activeAudioBtn = null;
     }
+    activeAudioSku = '';
+    document.querySelectorAll('.curated-play-fab.playing').forEach(b => {
+      b.classList.remove('playing');
+      b.innerText = b.getAttribute('data-play-label') || t().btnPlay;
+    });
   };
   audioEl.addEventListener('ended', () => stopSampleAudio());
 
@@ -3287,6 +3960,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
   window.closeAllOverlays = function() {
     document.getElementById('backdrop').classList.remove('open');
+    document.getElementById('filterDrawer').classList.remove('open');
     document.getElementById('cartDrawer').classList.remove('open');
     document.getElementById('detailModal').classList.remove('open');
     document.getElementById('waitlistModal').classList.remove('open');
@@ -3459,6 +4133,51 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
   };
 
+  // ===== GUI DON TRUC TIEP (Tuy chon phu dang text link duoi Primary CTA) =====
+  window.submitDirectOrder = function() {
+    const L = t();
+    const items = getEnrichedCart();
+    if (items.length === 0) { showToast(L.toastEmptyCart); return; }
+
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    if (!name || !phone) {
+      showToast(L.toastNeedInfo);
+      if (!name) document.getElementById('custName').focus();
+      else document.getElementById('custPhone').focus();
+      return;
+    }
+
+    const orderCode = 'HSE-' + Date.now().toString().slice(-6);
+    const total = items.reduce((s, x) => s + x.effPrice * x.qty, 0);
+    const itemsText = items.map(it => `- ${it.a} - ${it.t} (${it.sku}) x${it.qty}`).join('\n');
+
+    if (WEBHOOK_URL) {
+      fetch(WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'order',
+          mode: 'order_direct',
+          orderCode, name, phone,
+          address: document.getElementById('custAddress').value.trim(),
+          note: document.getElementById('custNote').value.trim(),
+          giftWrap: document.getElementById('custGiftWrap').checked,
+          itemsText, total,
+          ...getStoredUtm()
+        })
+      }).catch(() => {});
+      closeAllOverlays();
+      showToast(L.toastOrderSent(orderCode));
+    } else {
+      const txt = buildOrderText(orderCode);
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast(L.toastDirectCopied(orderCode));
+      window.open(`https://zalo.me/${ZALO_PHONE}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    }
+  };
+
   // ===== WAITLIST (BAO KHI HANG VE) =====
   window.openWaitlist = function(sku) {
     const L = t();
@@ -3514,7 +4233,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       populateArtistFilter();
       populateLabelFilter();
       populateMoodFilter();
-      renderRegionBar();
+      renderQuickFilterBar();
       renderSubFilters();
       hasFilterParam = true;
     }
