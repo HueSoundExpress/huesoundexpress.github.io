@@ -77,6 +77,25 @@ foreach ($csvPath in $csvTargets) {
             }
         }
 
+        # 1c. Chuan hoa trang thai kho status (in_stock / pre-order / out_of_stock)
+        if ($r.PSObject.Properties['status'] -and $r.status) {
+            $rawSt = ([string]$r.status).Trim()
+            $normSt = if ($rawSt -match '(?i)^(pre[-_ ]?order|đặt trước)$') { 'pre-order' }
+                      elseif ($rawSt -match '(?i)^(in_stock|còn hàng|sẵn hàng)$') { 'in_stock' }
+                      elseif ($rawSt -match '(?i)^(out_of_stock|hết hàng)$') { 'out_of_stock' }
+                      else { $rawSt }
+            if ($rawSt -ne $normSt) {
+                Write-Host "  [CHUAN HOA STATUS] $csvPath | SKU=$($r.sku): '$rawSt' => '$normSt'" -ForegroundColor Magenta
+                if ($AutoFix) {
+                    $r.status = $normSt
+                    $fileDirty = $true
+                    $totalFixed++
+                } else {
+                    $totalWarnings++
+                }
+            }
+        }
+
         # 2. Kiem tra & tu dong lam sach HTML rac trong title/artist/brand/label/description/tracklist
         foreach ($col in @('title','artist','brand','label','description','tracklist')) {
             if ($r.PSObject.Properties[$col] -and $r.$col) {

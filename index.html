@@ -157,11 +157,17 @@ button, input, select, textarea { font-family: inherit; }
   transition: all .25s;
 }
 .fab-btn:hover { border-color: var(--copper); color: var(--copper); transform: translateY(-1px); }
-.fab-btn.gramophone { width: auto; min-width: 3rem; padding: 0 .68rem; gap: .35rem; color: var(--muted); }
-.fab-btn.gramophone svg { width: 1.32rem; height: 1.32rem; flex-shrink: 0; }
+.fab-top-row .fab-btn {
+  height: 2.15rem; min-width: 2.15rem; padding: 0 .5rem;
+  font-size: .68rem; gap: .26rem;
+}
+.fab-btn.fab-home { width: 2.15rem; min-width: 2.15rem; height: 2.15rem; padding: 0; color: var(--copper-dark); }
+.fab-btn.fab-home svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+.fab-btn.gramophone { width: auto; min-width: 2.15rem; padding: 0 .48rem; gap: .26rem; color: var(--muted); }
+.fab-btn.gramophone svg { width: 1.05rem; height: 1.05rem; flex-shrink: 0; }
 .gram-state {
-  font-size: .64rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
-  padding: .12rem .36rem; border-radius: 99px;
+  font-size: .56rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+  padding: .1rem .3rem; border-radius: 99px;
   background: rgba(111, 81, 57, .14); color: var(--muted); transition: all .2s;
 }
 .fab-btn.gramophone[aria-pressed="true"] { color: var(--copper); border-color: var(--copper); }
@@ -200,14 +206,14 @@ button, input, select, textarea { font-family: inherit; }
 }
 .fab-cart:hover { color: #FFF7E8; background: var(--copper-grad-hover); }
 .fab-top-row {
-  display: flex; align-items: center; gap: .5rem;
+  display: flex; align-items: center; gap: .34rem;
 }
 .lang-toggle {
-  height: 3rem; padding: 0 .35rem; gap: .2rem;
-  font-size: .74rem; font-weight: 700; letter-spacing: .04em;
+  height: 2.15rem; padding: 0 .22rem; gap: .12rem;
+  font-size: .66rem; font-weight: 700; letter-spacing: .03em;
 }
 .lang-opt {
-  padding: .32rem .52rem; border-radius: 99px; color: var(--muted); transition: all .2s;
+  padding: .2rem .4rem; border-radius: 99px; color: var(--muted); transition: all .2s;
 }
 .lang-opt.active {
   background: var(--copper-grad); color: #FFF7E8;
@@ -473,15 +479,21 @@ button, input, select, textarea { font-family: inherit; }
   .footer-quick-links { gap: .38rem; }
   .q-link { padding: .42rem .68rem; font-size: .71rem; }
   .now-playing-bar { top: .32rem; right: .55rem; left: .55rem; max-width: none; font-size: .64rem; line-height: 1.3; }
-  .floating-tools { top: 2.75rem; right: .55rem; gap: .38rem; }
+  .floating-tools { top: 2.65rem; right: .5rem; gap: .34rem; }
+  .fab-top-row { gap: .24rem; }
   .fab-btn {
-    height: 2.35rem; font-size: .7rem;
-    background: rgba(250, 243, 226, 0.72);
+    height: 2.2rem; font-size: .66rem;
+    background: rgba(250, 243, 226, 0.78);
     box-shadow: 0 4px 12px -4px rgba(110, 60, 20, .25);
   }
-  .fab-btn.gramophone { width: auto; min-width: 2.35rem; padding: 0 .48rem; gap: .24rem; }
-  .gram-state { font-size: .56rem; padding: .1rem .28rem; }
-  .lang-toggle { height: 2.35rem; }
+  .fab-top-row .fab-btn { height: 1.9rem; min-width: 1.9rem; font-size: .62rem; }
+  .fab-btn.fab-home { width: 1.9rem; min-width: 1.9rem; height: 1.9rem; padding: 0; }
+  .fab-btn.fab-home svg { width: .92rem; height: .92rem; }
+  .fab-btn.gramophone { width: auto; min-width: 1.9rem; padding: 0 .38rem; gap: .2rem; }
+  .fab-btn.gramophone svg { width: .94rem; height: .94rem; }
+  .gram-state { font-size: .5rem; padding: .08rem .24rem; }
+  .lang-toggle { height: 1.9rem; padding: 0 .18rem; }
+  .lang-opt { padding: .16rem .32rem; }
   /* Mobile: Giỏ hàng chỉ hiện icon mảnh & trong mờ để không che nội dung */
   .fab-cart {
     width: 2.55rem; min-width: 2.55rem; height: 2.55rem; padding: 0;
@@ -1295,7 +1307,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
   <span class="np-note" aria-hidden="true">♪</span><span id="nowPlayingText">Giai điệu đang phát - Happy New Year có trong đĩa than <a href="p/dia-than-vinyl-abba-super-trouper-145/">Super Trouper - ABBA</a> thuộc chủ đề <a href="bo-suu-tap/dia-than-ngay-le/">Nhạc Ngày lễ &amp; Giáng sinh</a></span>
 </div>
 
-<!-- Nút nổi: Chuyển ngôn ngữ VN/EN, Hộp nhạc Gramophone & Giỏ hàng / Báo giá -->
+<!-- Nút nổi: Chuyển ngôn ngữ VN/EN, Hộp nhạc Gramophone, Trang chủ (Home) cùng dòng thu gọn & Giỏ hàng -->
 <div class="floating-tools">
   <div class="fab-top-row">
     <button id="langToggleBtn" class="fab-btn lang-toggle" type="button" onclick="toggleLang()"
@@ -1317,6 +1329,14 @@ footer a { color: var(--copper-dark); font-weight: 600; }
         <line id="mute-slash" x1="3" y1="3" x2="21" y2="21" stroke="#B5541F" stroke-width="1.8" opacity="0.85"/>
       </svg>
       <span class="gram-state" id="gramStateText">ON</span>
+    </button>
+
+    <button id="fabHomeBtn" class="fab-btn fab-home" type="button" onclick="goHome()"
+            title="Về trang chủ Hue Sound Express" aria-label="Về trang chủ Hue Sound Express">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"/>
+        <path d="M5.5 9.5V20a1 1 0 0 0 1 1h4v-6h3v6h4a1 1 0 0 0 1-1V9.5"/>
+      </svg>
     </button>
   </div>
 
@@ -1728,8 +1748,9 @@ footer a { color: var(--copper-dark); font-weight: 600; }
         <div class="filter-field">
           <label for="statusFilter" id="lblStatus">Trạng thái kho</label>
           <select id="statusFilter" class="select-ctrl" onchange="resetAndRender()">
-            <option value="ALL" id="optStAll">Sẵn / Hết</option>
+            <option value="ALL" id="optStAll">Trạng thái kho</option>
             <option value="in_stock" id="optStAvail">Sẵn hàng</option>
+            <option value="pre-order" id="optStPre">Pre-order</option>
             <option value="out_of_stock" id="optStOut">Hết hàng</option>
           </select>
         </div>
@@ -1745,6 +1766,14 @@ footer a { color: var(--copper-dark); font-weight: 600; }
             <option value="good">G</option>
             <option value="fair">F</option>
             <option value="poor">P</option>
+          </select>
+        </div>
+        <div class="filter-field" id="colorFieldWrap">
+          <label for="colorFilter" id="lblColor">Màu phôi đĩa</label>
+          <select id="colorFilter" class="select-ctrl" onchange="resetAndRender()">
+            <option value="ALL" id="optColorAll">Tất cả màu phôi</option>
+            <option value="BLACK" id="optColorBlack">Phôi đen (Black)</option>
+            <option value="COLOR" id="optColorColor">Phôi màu (Color)</option>
           </select>
         </div>
         <div class="filter-field" id="moodFieldWrap">
@@ -1837,15 +1866,6 @@ footer a { color: var(--copper-dark); font-weight: 600; }
   </div>
 </aside>
 
-<!-- Modal Chi tiết Sản phẩm -->
-<div class="modal" id="detailModal" role="dialog" aria-modal="true">
-  <div class="drawer-head">
-    <h2 id="detailModalHeading">Chi tiết sản phẩm</h2>
-    <button class="close-x" type="button" onclick="closeAllOverlays()" aria-label="Đóng">✕</button>
-  </div>
-  <div class="modal-body" id="detailModalBody"></div>
-</div>
-
 <!-- Modal Waitlist (Báo tôi khi hàng về) -->
 <div class="modal" id="waitlistModal" role="dialog" aria-modal="true" style="max-width:440px;">
   <div class="drawer-head">
@@ -1914,6 +1934,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
   <div class="q-notes" id="qNotesBox"></div>
 </section>
 
+<script src="assets/hse-i18n.js?v=20261206"></script>
 <script>
 (() => {
   'use strict';
@@ -1947,6 +1968,18 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       filterDrawerDetailLbl: 'Lọc chi tiết (kết hợp đồng thời)',
       lblStatus: 'Trạng thái kho',
       lblCond: 'Tình trạng (Goldmine)',
+      lblColor: 'Màu phôi đĩa',
+      colorAll: 'Tất cả màu phôi', colorBlack: 'Phôi đen (Black)', colorColor: 'Phôi màu (Color)',
+      facetColor: 'Màu phôi',
+      homeBtnTitle: 'Về trang chủ Hue Sound Express',
+      nowPlayingHtml: 'Giai điệu đang phát - Happy New Year có trong đĩa than <a href="p/dia-than-vinyl-abba-super-trouper-145/">Super Trouper - ABBA</a> thuộc chủ đề <a href="bo-suu-tap/dia-than-ngay-le/">Nhạc Ngày lễ &amp; Giáng sinh</a>',
+      colTickerFixed: 'Bộ Sưu Tập',
+      colTickerFixedTitle: 'Xem toàn bộ Danh sách Bộ Sưu Tập Analog Audio Theo Chủ Đề',
+      openZaloBtn: '💬 Mở Zalo',
+      openWaBtn: '💬 Mở WhatsApp',
+      vinylColorPrefix: 'Phôi: ',
+      fullSetPrefix: '💿 Xem trọn bộ: ',
+      bundleDealPrefix: 'Xem ưu đãi khi mua cùng',
       lblMood: 'Mood / Không gian nghe',
       lblPrice: 'Khoảng giá',
       lblSort: 'Sắp xếp',
@@ -1956,11 +1989,11 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       tabAccessory: 'Phụ kiện và dịch vụ', tabGuide: 'Cẩm nang & Giao vận',
       promoMarquee: '🚚 KHUYẾN MÃI!!! Nhanh tay chốt đơn với giá ưu đãi cho 10 đơn hàng đầu tiên (còn 3 đơn)',
       accPromoNote: '* Giảm giá phụ kiện khi mua cùng đĩa than / mâm than — inbox để được tư vấn',
-      btnContactOrder: '🔔 Liên hệ', btnShare: '📤 Chia sẻ',
+      btnContactOrder: 'Đặt hàng', btnPreOrder: 'Đặt hàng', btnShare: '📤 Chia sẻ',
       toastShared: '✓ Đã sao chép link sản phẩm để chia sẻ!',
       cartBundleApplied: '✓ Đã áp dụng giá ưu đãi phụ kiện khi mua cùng đĩa than / mâm than.',
       cartBundleNeed: '* Giảm giá phụ kiện khi mua cùng đĩa than / mâm than — inbox để được tư vấn (hiện đang tính theo giá gốc).',
-      contactTitle: '💬 Liên Hệ Đặt Hàng Nhanh',
+      contactTitle: '💬 Đặt Hàng Nhanh',
       contactNote: '✓ Đã tự động sao chép sẵn thông tin sản phẩm — bấm mở Zalo (Dán & Gửi) hoặc mở WhatsApp tự điền sẵn!',
       searchPh: '🔍 Tìm ca sĩ, album, tình khúc 54-75, nhạc vàng/bolero, hãng đĩa, SKU...',
       resetFilters: '✕ Xóa lọc',
@@ -1968,7 +2001,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       scrollBubbleTitle: 'Bấm để về đầu trang',
       artAll: 'Nghệ sĩ / Nhạc sĩ', artBrandAll: 'Thương hiệu',
       lblAll: 'Hãng đĩa', lblBrandAll: 'Hãng / NSX',
-      stAll: 'Sẵn / Hết', stAvail: 'Sẵn hàng', stOut: 'Hết hàng',
+      stAll: 'Trạng thái kho', stAvail: 'Sẵn hàng', stPre: 'Pre-order', stOut: 'Hết hàng',
       condAll: 'Tình trạng đĩa', condM: 'Mới 100% (M)',
       moodAll: 'Mood',
       prAll: 'Mức giá', pr1: 'Dưới 1 triệu', pr2: '1 – 1,5 triệu', pr3: '1,5 – 2 triệu', pr4: 'Trên 2 triệu', prContact: 'Giá liên hệ',
@@ -2079,7 +2112,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
             <a class="guide-link-card" href="cam-nang/giai-thich-thang-goldmine-grading/" target="_blank">🏅 Giải thích thang Goldmine Grading<small>Hiểu rõ Mới 100% (M), NM, VG+, VG, G+...</small></a>
           </div>
         </div>`,
-      statusMap: { in_stock: 'Còn hàng', out_of_stock: 'Hết hàng' },
+      statusMap: { in_stock: 'Còn hàng', 'pre-order': 'Pre-order', out_of_stock: 'Hết hàng' },
       condMap: { mint_sealed: 'Mới 100% (M)', near_mint: 'NM', very_good_plus: 'VG+', very_good: 'VG', good_plus: 'G+', good: 'G', fair: 'F', poor: 'P' },
       moodMap: {
         late_night_chill: '🌙 Đêm muộn & Thư giãn',
@@ -2118,6 +2151,18 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       filterDrawerDetailLbl: 'Refine Details (Combined)',
       lblStatus: 'Stock Availability',
       lblCond: 'Condition (Goldmine)',
+      lblColor: 'Vinyl Color',
+      colorAll: 'All Colors', colorBlack: 'Black', colorColor: 'Color',
+      facetColor: 'Vinyl Color',
+      homeBtnTitle: 'Back to Hue Sound Express Home',
+      nowPlayingHtml: 'Now Playing – Happy New Year, featured on <a href="p/dia-than-vinyl-abba-super-trouper-145/">Super Trouper – ABBA</a> vinyl in <a href="bo-suu-tap/dia-than-ngay-le/">Holiday &amp; Christmas</a>',
+      colTickerFixed: 'Collections',
+      colTickerFixedTitle: 'Browse all curated Analog Audio Collections',
+      openZaloBtn: '💬 Open Zalo',
+      openWaBtn: '💬 Open WhatsApp',
+      vinylColorPrefix: 'Vinyl: ',
+      fullSetPrefix: '💿 Full set: ',
+      bundleDealPrefix: 'Bundle deal with',
       lblMood: 'Mood / Vibe',
       lblPrice: 'Price Range',
       lblSort: 'Sort Order',
@@ -2127,11 +2172,11 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       tabAccessory: 'Accessories & Vinyl Care', tabGuide: 'FAQs and Shipping',
       promoMarquee: '🚚 PROMO!!! Hurry — grab discounted prices for the first 10 orders (3 left)',
       accPromoNote: '* Accessory discount when purchased with a Vinyl LP / Turntable — inbox us for consultation',
-      btnContactOrder: '🔔 Contact', btnShare: '📤 Share',
+      btnContactOrder: 'Order', btnPreOrder: 'Order', btnShare: '📤 Share',
       toastShared: '✓ Product link copied to share!',
       cartBundleApplied: '✓ Accessory bundle discount applied (paired with Vinyl / Turntable).',
       cartBundleNeed: '* Accessory discount when purchased with a Vinyl LP / Turntable — inbox us for consultation (regular price currently applied).',
-      contactTitle: '💬 Quick Order Inquiry',
+      contactTitle: '💬 Quick Order',
       contactNote: '✓ Product details copied — click Open Zalo (Paste & Send) or Open WhatsApp (auto-filled)!',
       searchPh: '🔍 Search artist, album, 1954–1975, bolero/vinyl, label, SKU...',
       resetFilters: '✕ Reset',
@@ -2139,7 +2184,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       scrollBubbleTitle: 'Click to scroll to top',
       artAll: 'Artist / Composer', artBrandAll: 'Brand',
       lblAll: 'Label', lblBrandAll: 'Maker',
-      stAll: 'Stock', stAvail: 'In Stock', stOut: 'Out of Stock',
+      stAll: 'Stock', stAvail: 'In Stock', stPre: 'Pre-order', stOut: 'Out of Stock',
       condAll: 'Disc Condition', condM: 'New seal (M)',
       moodAll: 'Mood',
       prAll: 'Price', pr1: 'Under 1M VND', pr2: '1M – 1.5M VND', pr3: '1.5M – 2M VND', pr4: 'Over 2M VND', prContact: 'Contact Price',
@@ -2250,7 +2295,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
             <a class="guide-link-card" href="cam-nang/giai-thich-thang-goldmine-grading/" target="_blank">🏅 Goldmine Grading Standard<small>New seal (M), NM, VG+, VG explained</small></a>
           </div>
         </div>`,
-      statusMap: { in_stock: 'In Stock', out_of_stock: 'Out of Stock' },
+      statusMap: { in_stock: 'In Stock', 'pre-order': 'Pre-order', out_of_stock: 'Out of Stock' },
       condMap: { mint_sealed: 'New seal (M)', near_mint: 'NM', very_good_plus: 'VG+', very_good: 'VG', good_plus: 'G+', good: 'G', fair: 'F', poor: 'P' },
       moodMap: {
         late_night_chill: '🌙 Late Night & Chill',
@@ -2366,6 +2411,55 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.getElementById('lblLabel').innerText = (activeCategory === 'vinyl' || activeCategory === 'cd') ? L.lblAll : L.lblBrandAll;
     document.getElementById('lblStatus').innerText = L.lblStatus;
     document.getElementById('lblCond').innerText = L.lblCond;
+    const lblColorEl = document.getElementById('lblColor');
+    if (lblColorEl) lblColorEl.innerText = L.lblColor;
+    const optCAll = document.getElementById('optColorAll');
+    if (optCAll) optCAll.innerText = L.colorAll;
+    const optCBlk = document.getElementById('optColorBlack');
+    if (optCBlk) optCBlk.innerText = L.colorBlack;
+    const optCCol = document.getElementById('optColorColor');
+    if (optCCol) optCCol.innerText = L.colorColor;
+    const fabHome = document.getElementById('fabHomeBtn');
+    if (fabHome) { fabHome.title = L.homeBtnTitle; fabHome.setAttribute('aria-label', L.homeBtnTitle); }
+    const npText = document.getElementById('nowPlayingText');
+    if (npText) npText.innerHTML = L.nowPlayingHtml;
+    const colFixedBtn = document.querySelector('.col-ticker-fixed');
+    if (colFixedBtn) {
+      colFixedBtn.title = L.colTickerFixedTitle;
+      const spans = colFixedBtn.querySelectorAll('span');
+      if (spans[1]) spans[1].innerText = L.colTickerFixed;
+    }
+    const COL_PILL_VI = {
+      'dia-than-nhac-tet': 'Nhạc Tết',
+      'dia-than-ngay-le': 'Ngày Lễ & Noel',
+      'dia-than-nhac-trinh-cong-son': 'Trịnh Công Sơn',
+      'bo-suu-tap-quynh-anh-bk-production': 'Quỳnh Anh – BK (-8%)',
+      'dia-than-studio-ghibli': 'Studio Ghibli',
+      'dia-than-nhac-vang-bolero': 'Nhạc Vàng & Bolero',
+      'dia-than-tinh-khuc-1954-1975': 'Tình khúc 1954–1975',
+      'dia-than-nhac-viet-tre': 'Nhạc Việt trẻ',
+      'dia-than-instrument-hoa-tau': 'Instrument',
+      'dia-than-jazz-audiophile': 'Jazz & Audiophile',
+      'may-hat-dia-than-cho-nguoi-moi': 'Mâm than người mới',
+      'dia-than-nhac-ha-noi-sai-gon': 'Hà Nội & Sài Gòn',
+      'qua-tang-dia-than-cao-cap': 'Quà tặng cao cấp'
+    };
+    document.querySelectorAll('#collectionTickerTrack .col-ticker-pill').forEach(a => {
+      const m = (a.getAttribute('href') || '').match(/bo-suu-tap\/([^/]+)/);
+      if (!m) return;
+      const slug = m[1];
+      const lblSpan = a.querySelector('span:last-child');
+      if (!lblSpan) return;
+      if (lang === 'en' && window.HSE_I18N && window.HSE_I18N.COL_EN[slug]) {
+        lblSpan.innerText = window.HSE_I18N.COL_EN[slug].pill;
+      } else if (COL_PILL_VI[slug]) {
+        lblSpan.innerText = COL_PILL_VI[slug];
+      }
+    });
+    const czLink = document.getElementById('contactZaloLink');
+    if (czLink) czLink.innerText = L.openZaloBtn;
+    const cwLink = document.getElementById('contactWaLink');
+    if (cwLink) cwLink.innerText = L.openWaBtn;
     document.getElementById('lblMood').innerText = L.lblMood;
     document.getElementById('lblPrice').innerText = L.lblPrice;
     document.getElementById('lblSort').innerText = L.lblSort;
@@ -2384,6 +2478,8 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.getElementById('btnResetFilters').innerText = L.resetFilters;
     document.getElementById('optStAll').innerText = L.stAll;
     document.getElementById('optStAvail').innerText = L.stAvail;
+    const optStPre = document.getElementById('optStPre');
+    if (optStPre) optStPre.innerText = L.stPre;
     document.getElementById('optStOut').innerText = L.stOut;
     document.getElementById('optCondAll').innerText = L.condAll;
     document.getElementById('optCondM').innerText = L.condM;
@@ -2432,7 +2528,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
   }
 
   // ===== NAP DU LIEU (uu tien data/catalog_all.json, du phong catalog.json) =====
-  fetch('data/catalog_all.json?v=20261127')
+  fetch('data/catalog_all.json?v=20261205')
     .then(r => { if (!r.ok) throw new Error(); return r.json(); })
     .catch(() => fetch('catalog.json').then(r => r.json()))
     .then(raw => {
@@ -2462,6 +2558,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       } else if (origPrice > 10000) {
         price = origPrice - 10000;
       }
+      if (cat === 'vinyl' && origPrice > 0 && price < 930000) price = 930000;
     }
     const rawStatus = String(item.s || item.status || '').trim();
     const rawCond = String(item.cond || item.c || item.edition || '').trim();
@@ -2477,9 +2574,11 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     else if (/^(p|poor)$/i.test(rawCond)) cond = 'poor';
     else if (/\b(nm|mint)\b/i.test(rawCond) && !/new\s*seal/i.test(rawCond)) cond = 'near_mint';
 
-    // 2. Availability (snake_case: in_stock / out_of_stock)
+    // 2. Availability (snake_case: in_stock / pre-order / out_of_stock)
     let st = 'in_stock';
-    if (price <= 0 || /(out_of_stock|hết hàng|sắp có|đặt trước)/i.test(rawStatus)) {
+    if (/(pre[-_ ]?order|đặt trước)/i.test(rawStatus)) {
+      st = 'pre-order';
+    } else if (price <= 0 || /(out_of_stock|hết hàng|sắp có)/i.test(rawStatus)) {
       st = 'out_of_stock';
     }
 
@@ -2544,6 +2643,8 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       combo_note_prefix: String(item.combo_note_prefix || ''),
       combo_label: String(item.combo_label || ''),
       combo_slug: String(item.combo_slug || ''),
+      bundle_slug: String(item.bundle_slug || ''),
+      bundle_label: String(item.bundle_label || ''),
       s: st,
       contact_only: Boolean(item.contact_only),
       force_contact: Boolean(item.force_contact || item.contact_only === 2 || item.contact_only === '2'),
@@ -2568,7 +2669,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
   function formatVnd(p) {
     if (!p || p <= 0) return t().contactPrice;
-    return p.toLocaleString('vi-VN') + ' đ';
+    return lang === 'en' ? (p.toLocaleString('en-US') + ' VND') : (p.toLocaleString('vi-VN') + ' đ');
   }
 
   function escHtml(s) {
@@ -2597,9 +2698,19 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       lbl: document.getElementById('labelFilter') ? document.getElementById('labelFilter').value : 'ALL',
       st: document.getElementById('statusFilter') ? document.getElementById('statusFilter').value : 'ALL',
       cf: document.getElementById('condFilter') ? document.getElementById('condFilter').value : 'ALL',
+      vc: document.getElementById('colorFilter') ? document.getElementById('colorFilter').value : 'ALL',
       mf: document.getElementById('moodFilter') ? document.getElementById('moodFilter').value : 'ALL',
       pr: document.getElementById('priceFilter') ? document.getElementById('priceFilter').value : 'ALL'
     };
+  }
+
+  function itemMatchesVinylColor(item, vc) {
+    if (!vc || vc === 'ALL') return true;
+    const raw = String(item.vc || '').trim();
+    const isColor = /^color/i.test(raw) || /(red|blue|green|pink|white|yellow|gold|clear|transparent|translucent|picture|purple|orange|ruby|pearl|starry|màu|đỏ|xanh|trắng|hồng|vàng|tím|cam)/i.test(raw);
+    if (vc === 'COLOR') return isColor;
+    if (vc === 'BLACK') return !isColor;
+    return true;
   }
 
   function itemMatchesPrice(item, pr) {
@@ -2631,6 +2742,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     }
     if (excludeFacet !== 'status' && state.st !== 'ALL' && item.s !== state.st) return false;
     if (excludeFacet !== 'cond' && state.cf !== 'ALL' && item.cond !== state.cf) return false;
+    if (excludeFacet !== 'color' && activeCategory === 'vinyl' && state.vc !== 'ALL' && !itemMatchesVinylColor(item, state.vc)) return false;
     if (excludeFacet !== 'mood' && state.mf !== 'ALL' && !(item.mood || []).includes(state.mf)) return false;
     if (excludeFacet !== 'price' && !itemMatchesPrice(item, state.pr)) return false;
 
@@ -2687,8 +2799,9 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       return a[0].localeCompare(b[0], 'vi', { sensitivity: 'base' });
     });
     const allLabel = (activeCategory === 'vinyl' || activeCategory === 'cd') ? L.artAll : L.artBrandAll;
+    const I = window.HSE_I18N;
     sel.innerHTML = `<option value="ALL">${escHtml(allLabel)}</option>` +
-      sorted.map(([k, c]) => `<option value="${escHtml(k)}">${escHtml(k)} (${c})</option>`).join('');
+      sorted.map(([k, c]) => `<option value="${escHtml(k)}">${escHtml(I ? I.translateArtist(k, lang) : k)} (${c})</option>`).join('');
     sel.value = counts[prev] ? prev : 'ALL';
   }
 
@@ -2783,6 +2896,23 @@ footer a { color: var(--copper-dark); font-weight: 600; }
         opt.disabled = !has && cfSel.value !== opt.value;
       });
     }
+    const vcWrap = document.getElementById('colorFieldWrap');
+    const vcSel = document.getElementById('colorFilter');
+    if (vcWrap && vcSel) {
+      if (activeCategory !== 'vinyl') {
+        vcWrap.style.display = 'none';
+        vcSel.value = 'ALL';
+      } else {
+        vcWrap.style.display = '';
+        const vcPool = allProducts.filter(it => itemMatchesFilters(it, state, 'color'));
+        Array.from(vcSel.options).forEach(opt => {
+          if (opt.value === 'ALL') { opt.hidden = false; opt.disabled = false; return; }
+          const has = vcPool.some(it => itemMatchesVinylColor(it, opt.value));
+          opt.hidden = !has && vcSel.value !== opt.value;
+          opt.disabled = !has && vcSel.value !== opt.value;
+        });
+      }
+    }
     const prSel = document.getElementById('priceFilter');
     if (prSel) {
       const prPool = allProducts.filter(it => itemMatchesFilters(it, state, 'price'));
@@ -2825,6 +2955,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       document.getElementById('labelFilter').value = 'ALL';
       document.getElementById('statusFilter').value = 'ALL';
       document.getElementById('condFilter').value = 'ALL';
+      if (document.getElementById('colorFilter')) document.getElementById('colorFilter').value = 'ALL';
       document.getElementById('moodFilter').value = 'ALL';
       document.getElementById('priceFilter').value = 'ALL';
       document.getElementById('yearSort').value = 'NEW_OLD';
@@ -2845,6 +2976,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     if (st.lbl !== 'ALL') n++;
     if (st.st !== 'ALL') n++;
     if (st.cf !== 'ALL') n++;
+    if (activeCategory === 'vinyl' && st.vc !== 'ALL') n++;
     if (st.mf !== 'ALL') n++;
     if (st.pr !== 'ALL') n++;
     const yrEl = document.getElementById('yearSort');
@@ -2907,6 +3039,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     if (st.lbl !== 'ALL') chips.push({ key: 'label', text: `${L.facetLabel}: ${st.lbl}` });
     if (st.st !== 'ALL') chips.push({ key: 'status', text: `${L.facetStatus}: ${L.statusMap[st.st] || st.st}` });
     if (st.cf !== 'ALL') chips.push({ key: 'cond', text: `${L.facetCond}: ${L.condMap[st.cf] || st.cf}` });
+    if (activeCategory === 'vinyl' && st.vc !== 'ALL') chips.push({ key: 'color', text: `${L.facetColor}: ${st.vc === 'BLACK' ? L.colorBlack : L.colorColor}` });
     if (st.mf !== 'ALL') chips.push({ key: 'mood', text: `${L.moodAll}: ${L.moodMap[st.mf] || st.mf}` });
     if (st.pr !== 'ALL') {
       const prSel = document.getElementById('priceFilter');
@@ -2936,6 +3069,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     else if (key === 'label') document.getElementById('labelFilter').value = 'ALL';
     else if (key === 'status') document.getElementById('statusFilter').value = 'ALL';
     else if (key === 'cond') document.getElementById('condFilter').value = 'ALL';
+    else if (key === 'color' && document.getElementById('colorFilter')) document.getElementById('colorFilter').value = 'ALL';
     else if (key === 'mood') document.getElementById('moodFilter').value = 'ALL';
     else if (key === 'price') document.getElementById('priceFilter').value = 'ALL';
     else if (key === 'sort') document.getElementById('yearSort').value = 'NEW_OLD';
@@ -2967,11 +3101,11 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
   // ===== KHU VUC GOI Y TUYEN CHON (CURATED PICKS CAROUSEL) =====
   const CURATED_PICKS_CONFIG = [
-    { sku: 'VN-MY-TAM-TAM-9-LP-NEW-VIE', tagVi: 'Nhạc Việt trẻ', tagEn: 'Modern VN Pop' },
-    { sku: 'VN-BOLERO-BONGLAAI-7', tagVi: 'Trịnh Công Sơn', tagEn: 'Trinh Cong Son' },
-    { sku: 'VN-NHIEU-LOICUTAV-13', tagVi: 'Gia Định Audio', tagEn: 'Gia Dinh Audio' },
-    { sku: 'VN-NHIEU-NGUYENAN-15', titleOverride: 'Nguyễn Ánh 9 – Lặng lẽ tiếng dương cầm', tagVi: 'Dương cầm & Vocal', tagEn: 'Piano & Vocal' },
-    { sku: 'VN-QUYNH-EM-OI-LP-NEW-BK', tagVi: 'BK Production', tagEn: 'BK Production' }
+    { sku: 'VN-QUYNH-19XX-LP-NEW-BK', tagVi: 'BK Production', tagEn: 'BK Production' },
+    { sku: 'VN-DONG-L-NAY-E-LP-NEW-NAM', tagVi: 'Trịnh Công Sơn', tagEn: 'Trinh Cong Son' },
+    { sku: 'VN-THUY-NOIYEUBE-20', tagVi: 'Gia Định Audio', tagEn: 'Gia Dinh Audio' },
+    { sku: 'NN-PINK-F-WISH-LP-BLACK-PIN', tagVi: 'Rock & Metal', tagEn: 'Rock & Metal' },
+    { sku: 'VN-SSS-VOLUME-TWO-2LP', tagVi: 'Nhạc Việt Nam', tagEn: 'Vietnamese Music' }
   ];
 
   function hasAnyActiveFilter() {
@@ -2982,6 +3116,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       document.getElementById('labelFilter').value !== 'ALL' ||
       document.getElementById('statusFilter').value !== 'ALL' ||
       document.getElementById('condFilter').value !== 'ALL' ||
+      (document.getElementById('colorFilter') && document.getElementById('colorFilter').value !== 'ALL') ||
       document.getElementById('moodFilter').value !== 'ALL' ||
       document.getElementById('priceFilter').value !== 'ALL' ||
       document.getElementById('yearSort').value !== 'NEW_OLD' ||
@@ -3014,7 +3149,10 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
     track.innerHTML = picks.map(({ cfg, item }) => {
       const skuEsc = escHtml(item.sku);
-      const displayTitle = cfg.titleOverride || item.t.replace(/\s*\[R\]\s*$/i, '');
+      const I = window.HSE_I18N;
+      const baseTitle = cfg.titleOverride || item.t.replace(/\s*\[R\]\s*$/i, '');
+      const displayTitle = I ? I.translateTitle(baseTitle, item.sku, lang) : baseTitle;
+      const displayArtist = I ? I.translateArtist(item.a, lang) : item.a;
       const hasCover = item.img && item.img.startsWith('http');
       const hasAudio = item.aud && item.aud.startsWith('http');
       const tagLabel = lang === 'en' ? cfg.tagEn : cfg.tagVi;
@@ -3024,15 +3162,15 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       return `
         <article class="curated-card">
           <div>
-            <div class="curated-cover-wrap" onclick="openDetail('${skuEsc}')">
+            <a class="curated-cover-wrap" href="${item.slug ? 'p/' + escHtml(item.slug) + '/' : '#'}" style="display:block;text-decoration:none;">
               ${hasCover
-                ? `<img src="${escHtml(item.img)}" alt="Đĩa than ${escHtml(item.a)} - ${escHtml(displayTitle)}" data-t="${escHtml(displayTitle)}" data-a="${escHtml(item.a)}" data-f="${escHtml(item.f || 'LP')}" loading="eager" onerror="window.applyVinylFallback(this)">`
+                ? `<img src="${escHtml(item.img)}" alt="Vinyl ${escHtml(displayArtist)} - ${escHtml(displayTitle)}" data-t="${escHtml(displayTitle)}" data-a="${escHtml(displayArtist)}" data-f="${escHtml(item.f || 'LP')}" loading="eager" onerror="window.applyVinylFallback(this)">`
                 : coverFallbackSvg(item)}
               <span class="curated-tag">★ ${escHtml(tagLabel)}</span>
-              ${hasAudio ? `<button type="button" class="curated-play-fab ${isPlayingThis ? 'playing' : ''}" data-sku="${skuEsc}" data-play-label="${escHtml(playLbl)}" data-playing-label="${escHtml(playingLbl)}" onclick="event.stopPropagation(); toggleSample(this, '${skuEsc}')">${isPlayingThis ? escHtml(playingLbl) : escHtml(playLbl)}</button>` : ''}
-            </div>
-            <div class="curated-title" onclick="openDetail('${skuEsc}')">${escHtml(displayTitle)}</div>
-            <div class="curated-artist">${escHtml(item.a)}</div>
+              ${hasAudio ? `<button type="button" class="curated-play-fab ${isPlayingThis ? 'playing' : ''}" data-sku="${skuEsc}" data-play-label="${escHtml(playLbl)}" data-playing-label="${escHtml(playingLbl)}" onclick="event.stopPropagation(); event.preventDefault(); toggleSample(this, '${skuEsc}')">${isPlayingThis ? escHtml(playingLbl) : escHtml(playLbl)}</button>` : ''}
+            </a>
+            <a class="curated-title" href="${item.slug ? 'p/' + escHtml(item.slug) + '/' : '#'}" style="display:block;text-decoration:none;color:inherit;">${escHtml(displayTitle)}</a>
+            <div class="curated-artist">${escHtml(displayArtist)}</div>
             ${item.aud_track ? `<div class="curated-track-preview" title="${escHtml(item.aud_track)}">♪ ${escHtml(item.aud_track)}</div>` : ''}
           </div>
           <div class="curated-bottom">
@@ -3062,6 +3200,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.getElementById('labelFilter').value = 'ALL';
     document.getElementById('statusFilter').value = 'ALL';
     document.getElementById('condFilter').value = 'ALL';
+    if (document.getElementById('colorFilter')) document.getElementById('colorFilter').value = 'ALL';
     document.getElementById('moodFilter').value = 'ALL';
     document.getElementById('priceFilter').value = 'ALL';
     document.getElementById('yearSort').value = 'NEW_OLD';
@@ -3095,6 +3234,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.getElementById('labelFilter').value = 'ALL';
     document.getElementById('statusFilter').value = 'ALL';
     document.getElementById('condFilter').value = 'ALL';
+    if (document.getElementById('colorFilter')) document.getElementById('colorFilter').value = 'ALL';
     document.getElementById('moodFilter').value = 'ALL';
     document.getElementById('priceFilter').value = 'ALL';
     document.getElementById('yearSort').value = 'NEW_OLD';
@@ -3143,6 +3283,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       document.getElementById('labelFilter').value !== 'ALL' ||
       document.getElementById('statusFilter').value !== 'ALL' ||
       document.getElementById('condFilter').value !== 'ALL' ||
+      (document.getElementById('colorFilter') && document.getElementById('colorFilter').value !== 'ALL') ||
       document.getElementById('moodFilter').value !== 'ALL' ||
       document.getElementById('priceFilter').value !== 'ALL' ||
       document.getElementById('yearSort').value !== 'NEW_OLD' ||
@@ -3302,6 +3443,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
   function statusClass(s) {
     if (s === 'in_stock') return 'st-new';
+    if (s === 'pre-order') return 'st-soon';
     return 'st-out';
   }
 
@@ -3362,6 +3504,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     const hasCover = item.img && item.img.startsWith('http');
     const hasAudio = item.aud && item.aud.startsWith('http');
     const isWaitlist = (item.s === 'out_of_stock');
+    const isPreOrder = (item.s === 'pre-order');
     const isContactOnly = Boolean(item.contact_only);
     const isAccBundle = (item.category === 'accessory' || item.category === 'care');
     const showGenreOnCard = (item.category !== 'vinyl' && item.category !== 'cd');
@@ -3377,33 +3520,51 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       actionBtnHtml = `<button class="btn btn-contact-order" type="button" onclick="openContactOrder('${skuEsc}')">${L.btnContactOrder}</button>`;
     } else if (isWaitlist) {
       actionBtnHtml = `<button class="btn btn-wait" type="button" onclick="openWaitlist('${skuEsc}')">${L.btnWait}</button>`;
+    } else if (isPreOrder) {
+      actionBtnHtml = `<button class="btn btn-contact-order" type="button" onclick="openContactOrder('${skuEsc}')">${L.btnPreOrder}</button>`;
     } else if (isContactOnly) {
       actionBtnHtml = `<button class="btn btn-contact-order" type="button" onclick="openContactOrder('${skuEsc}')">${L.btnContactOrder}</button>`;
     } else {
       actionBtnHtml = `<button class="btn btn-add" type="button" onclick="addToCart('${skuEsc}')">${L.btnAdd}</button>`;
     }
 
+    const I = window.HSE_I18N;
+    const dispTitle = I ? I.translateTitle(item.t, item.sku, lang) : item.t;
+    const dispArtist = I ? I.translateArtist(item.a, lang) : item.a;
+    const dispFmt = I ? I.translateFormat(item.f, item.sku, lang) : item.f;
+    const dispVc = (I && item.vc) ? I.translateVinylColor(item.vc, lang) : item.vc;
+    const dispLbl = I ? I.translateLabel(item.l, lang) : item.l;
+    const dispDesc = (lang === 'en' && I) ? I.buildEnDesc(item) : item.d;
+    const dispBundleLbl = (lang === 'en' && I && item.bundle_label) ? I.translateBundleLabel(item.bundle_label, 0, 'en') : item.bundle_label;
+    let dispComboLbl = item.combo_label;
+    if (lang === 'en' && I && item.combo_slug && I.COL_EN[item.combo_slug]) {
+      const dm = String(item.combo_label || '').match(/-\d+%/);
+      dispComboLbl = `${I.COL_EN[item.combo_slug].short} Collection (${dm ? dm[0] : '-5%'})`;
+    }
+    const dispPromoNote = (lang === 'en' && I && item.promo_note) ? I.translatePromoNote(item.promo_note, 'en') : item.promo_note;
+    const pageHref = item.slug ? `p/${escHtml(item.slug)}/` : '#';
+
     return `
       <article class="card">
         <div>
           <div class="card-top">
-            <div class="cover-box" onclick="openDetail('${skuEsc}')">
+            <a class="cover-box" href="${pageHref}" aria-label="${escHtml(dispArtist)} - ${escHtml(dispTitle)}">
               ${hasCover
-                ? `<img src="${escHtml(item.img)}" alt="${seoAltPrefix}${escHtml(item.a)} - ${escHtml(item.t)}" data-t="${escHtml(item.t)}" data-a="${escHtml(item.a)}" data-f="${escHtml(item.f || item.category.toUpperCase())}" loading="lazy" onerror="window.applyVinylFallback(this)">`
+                ? `<img src="${escHtml(item.img)}" alt="${seoAltPrefix}${escHtml(dispArtist)} - ${escHtml(dispTitle)}" data-t="${escHtml(dispTitle)}" data-a="${escHtml(dispArtist)}" data-f="${escHtml(dispFmt || item.category.toUpperCase())}" loading="lazy" onerror="window.applyVinylFallback(this)">`
                 : coverFallbackSvg(item)}
-            </div>
+            </a>
             <div class="card-info">
               ${showGenreOnCard ? `<div class="badge-row genre-row">${(item.genres && item.genres.length > 0 ? item.genres : [item.g]).map(gc => { const gt = L.genreMap[gc] || gc; return `<span class="badge clickable-tag" title="${clickHint}: ${escHtml(gt)}" onclick="quickFilterBySku('${skuEsc}','genre','${escHtml(gc)}')">${escHtml(gt)}</span>`; }).join('')}</div>` : ''}
               <div class="badge-row">
                 <span class="status-badge clickable-tag ${condClass(item.cond)}" title="${clickHint}: ${escHtml(condText)}" onclick="quickFilterBySku('${skuEsc}','cond')">${escHtml(condText)}</span>
                 <span class="status-badge clickable-tag ${statusClass(item.s)}" title="${clickHint}: ${escHtml(statusText)}" onclick="quickFilterBySku('${skuEsc}','status')">${escHtml(statusText)}</span>
               </div>
-              <div class="card-title" onclick="openDetail('${skuEsc}')">${escHtml(item.t)}</div>
-              <div class="card-artist clickable" title="${clickHint}: ${escHtml(item.a)}" onclick="quickFilterBySku('${skuEsc}','artist')">${escHtml(item.a)}</div>
-              <div class="card-meta">${escHtml(item.f)}${item.w ? ' • ' + escHtml(item.w) : ''}${item.vc ? ' • Phôi: ' + escHtml(item.vc) : ''}${item.l ? ` • <span class="meta-link" title="${clickHint}: ${escHtml(item.l)}" onclick="quickFilterBySku('${skuEsc}','label')">${escHtml(item.l)}</span>` : ''}${item.y ? ' • ' + escHtml(item.y) : ''}</div>
+              <a class="card-title" href="${pageHref}" style="display:block;text-decoration:none;color:inherit;">${escHtml(dispTitle)}</a>
+              <div class="card-artist clickable" title="${clickHint}: ${escHtml(dispArtist)}" onclick="quickFilterBySku('${skuEsc}','artist')">${escHtml(dispArtist)}</div>
+              <div class="card-meta">${escHtml(dispFmt)}${item.w ? ' • ' + escHtml(item.w) : ''}${dispVc ? ' • ' + escHtml(L.vinylColorPrefix) + escHtml(dispVc) : ''}${dispLbl ? ` • <span class="meta-link" title="${clickHint}: ${escHtml(dispLbl)}" onclick="quickFilterBySku('${skuEsc}','label')">${escHtml(dispLbl)}</span>` : ''}${item.y ? ' • ' + escHtml(item.y) : ''}</div>
             </div>
           </div>
-          <div class="card-desc">${escHtml(item.d)}</div>
+          <a class="card-desc" href="${pageHref}" style="display:block;text-decoration:none;color:inherit;">${escHtml(dispDesc)}</a>
         </div>
         <div class="card-bottom">
           <div class="card-price-row">
@@ -3421,9 +3582,10 @@ footer a { color: var(--copper-dark); font-weight: 600; }
               ${actionBtnHtml}
             </div>
           </div>
-          ${(item.combo_slug || item.promo_note || isAccBundle) ? `<div class="card-notes-row">
-            ${item.combo_slug ? `<span class="acc-card-note">🎁 ${escHtml(item.combo_note_prefix)} <a href="bo-suu-tap/${escHtml(item.combo_slug)}/" style="color:var(--copper-dark);text-decoration:underline;font-weight:700;" onclick="event.stopPropagation()">${escHtml(item.combo_label)}</a></span>` : ''}
-            ${item.promo_note ? `<span class="acc-card-note">🎁 ${escHtml(item.promo_note)}</span>` : ''}
+          ${(item.bundle_slug || item.combo_slug || dispPromoNote || isAccBundle) ? `<div class="card-notes-row">
+            ${item.bundle_slug ? `<span class="acc-card-note">${escHtml(L.fullSetPrefix)}<a href="p/${escHtml(item.bundle_slug)}/" target="_blank" style="color:var(--copper-dark);text-decoration:underline;font-weight:700;" onclick="event.stopPropagation()">${escHtml(dispBundleLbl)}</a></span>` : ''}
+            ${item.combo_slug ? `<span class="acc-card-note">🎁 ${escHtml(L.bundleDealPrefix)} <a href="bo-suu-tap/${escHtml(item.combo_slug)}/" style="color:var(--copper-dark);text-decoration:underline;font-weight:700;" onclick="event.stopPropagation()">${escHtml(dispComboLbl)}</a></span>` : ''}
+            ${dispPromoNote ? `<span class="acc-card-note">🎁 ${escHtml(dispPromoNote)}</span>` : ''}
             ${isAccBundle ? `<span class="acc-card-note">${escHtml(L.accPromoNote)}</span>` : ''}
           </div>` : ''}
         </div>
@@ -3446,10 +3608,12 @@ footer a { color: var(--copper-dark); font-weight: 600; }
   let lastAppendTs = 0;
 
   function getAvailabilityPriority(item) {
-    // 0 = Con hang / Lien he bao gia | 1 = Ghim cuoi danh sach san hang | 2 = Het hang
+    // 0 = Con hang / Lien he bao gia | 1 = Ghim cuoi danh sach san hang | 2 = Pre-order | 3 = Het hang
     if (item.s === 'in_stock' && item.pin_in_stock_bottom) return 1;
-    if (item.s === 'in_stock' || !item.p || item.p <= 0 || item.force_contact) return 0;
-    return 2;
+    if (item.s === 'in_stock' || item.force_contact) return 0;
+    if (item.s === 'pre-order') return 2;
+    if (!item.p || item.p <= 0) return 3;
+    return 3;
   }
 
   function isImportedContactVinyl(item) {
@@ -3685,6 +3849,16 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  window.goHome = function() {
+    closeAllOverlays();
+    if (window.location.search) {
+      try { window.history.replaceState({}, '', window.location.pathname); } catch (_) {}
+    }
+    const vinylTab = document.querySelector('.cat-tab[onclick*="\'vinyl\'"]');
+    switchCategory('vinyl', vinylTab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   window._fbSvg = `<div class="cover-fallback"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="26" stroke="#B5541F" stroke-width="2" opacity=".5"/><circle cx="32" cy="32" r="6" fill="#B5541F"/></svg><span>HUE SOUND</span></div>`;
 
   // ===== NGHE THU 30S (Tu dong tam dung hop nhac nen neu dang bat) =====
@@ -3741,90 +3915,12 @@ footer a { color: var(--copper-dark); font-weight: 600; }
   };
   audioEl.addEventListener('ended', () => stopSampleAudio());
 
-  // ===== MODAL CHI TIET SAN PHAM =====
+  // ===== CHUYEN THANG SANG TRANG RIENG /p/<slug>/ (KHONG DUNG POPUP) =====
   window.openDetail = function(sku) {
-    const L = t();
     const item = allProducts.find(x => x.sku === sku);
-    if (!item) return;
-    const isWaitlist = (item.s === 'out_of_stock');
-    const isContactOnly = Boolean(item.contact_only);
-    const isAccBundle = (item.category === 'accessory' || item.category === 'care');
-    const hasCover = item.img && item.img.startsWith('http');
-    const hasAudio = item.aud && item.aud.startsWith('http');
-    const skuEsc = escHtml(item.sku);
-    const statusText = L.statusMap[item.s] || item.s;
-    const condText = L.condMap[item.cond] || item.cond;
-
-    let ctaBtn = '';
-    if (item.force_contact) {
-      ctaBtn = `<button class="btn btn-contact-order" type="button" onclick="openContactOrder('${skuEsc}')">${L.btnContactOrder}</button>`;
-    } else if (isWaitlist) {
-      ctaBtn = `<button class="btn btn-wait" type="button" onclick="openWaitlist('${skuEsc}')">${L.detailWait}</button>`;
-    } else if (isContactOnly) {
-      ctaBtn = `<button class="btn btn-contact-order" type="button" onclick="openContactOrder('${skuEsc}')">${L.btnContactOrder}</button>`;
-    } else {
-      ctaBtn = `<button class="btn btn-add" type="button" onclick="addToCart('${skuEsc}'); openCart();">${L.detailAddCart}</button>`;
+    if (item && item.slug) {
+      window.location.href = `p/${item.slug}/`;
     }
-
-    document.getElementById('detailModalHeading').innerText = `${item.a} – ${item.t}`;
-    let html = `
-      <div class="modal-hero">
-        <div class="modal-cover">
-          ${hasCover ? `<img src="${escHtml(item.img)}" alt="${escHtml(item.t)}" data-t="${escHtml(item.t)}" data-a="${escHtml(item.a)}" data-f="${escHtml(item.f || item.category.toUpperCase())}" onerror="window.applyVinylFallback(this)">` : coverFallbackSvg(item)}
-        </div>
-        <div>
-          <div class="badge-row genre-row">
-            ${(item.genres && item.genres.length > 0 ? item.genres : [item.g]).map(gc => `<span class="badge clickable-tag" onclick="quickFilterBySku('${skuEsc}','genre','${escHtml(gc)}')">${escHtml(L.genreMap[gc] || gc)}</span>`).join('')}
-          </div>
-          <div class="badge-row">
-            <span class="status-badge clickable-tag ${condClass(item.cond)}" onclick="quickFilterBySku('${skuEsc}','cond')">${escHtml(condText)}</span>
-            <span class="status-badge clickable-tag ${statusClass(item.s)}" onclick="quickFilterBySku('${skuEsc}','status')">${escHtml(statusText)}</span>
-          </div>
-          ${(item.mood && item.mood.length > 0) ? `<div class="badge-row" style="margin-top:4px;">${item.mood.map(m => `<span class="badge" style="background:rgba(207,160,66,.16);color:#6B450C;">${escHtml(L.moodMap[m] || m)}</span>`).join('')}</div>` : ''}
-          <div style="font-size:.76rem; color:var(--muted); margin:6px 0;">
-            ${L.detailSku} <strong>${skuEsc}</strong><br>
-            ${L.detailFmt} ${escHtml(item.f)}${item.w ? ' • ' + escHtml(item.w) : ''}${item.vc ? ' • Phôi đĩa: <strong>' + escHtml(item.vc) + '</strong>' : ''} ${item.l ? '• ' + escHtml(item.l) : ''} ${item.y ? '• ' + L.detailYear + ' ' + escHtml(item.y) : ''}
-            ${item.g === 'bolero_golden_oldies' ? `<br><span>${escHtml(L.boleroDetail)}</span>` : ''}
-          </div>
-          <p style="font-size:.83rem; line-height:1.55; margin:8px 0;">${escHtml(item.d)}</p>
-          <div style="font-size:1.2rem; font-weight:800; color:var(--copper); margin:8px 0;">
-            <div class="price-head-row">
-              <span style="font-size:.7rem; color:var(--muted); font-weight:600; text-transform:uppercase;">${L.priceLbl}</span>
-              ${(item.p > 0 && item.p_orig > item.p)
-                ? `<span class="price-old" style="font-size:.82rem;">${formatVnd(item.p_orig)}</span><span class="price-save">-${Math.round((item.p_orig - item.p)/1000)}k</span>`
-                : ''}
-            </div>
-            <div>${formatVnd(item.p)}</div>
-            ${item.combo_slug ? `<div class="acc-card-note" style="font-size:.73rem; margin-top:4px;">🎁 ${escHtml(item.combo_note_prefix)} <a href="bo-suu-tap/${escHtml(item.combo_slug)}/" style="color:var(--copper-dark);text-decoration:underline;font-weight:700;">${escHtml(item.combo_label)}</a></div>` : ''}
-            ${item.promo_note ? `<div class="acc-card-note" style="font-size:.73rem; margin-top:4px;">🎁 ${escHtml(item.promo_note)}</div>` : ''}
-            ${isAccBundle ? `<div class="acc-card-note" style="font-size:.73rem; margin-top:4px;">${escHtml(L.accPromoNote)}</div>` : ''}
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
-            ${ctaBtn}
-            ${hasAudio ? `<button class="btn btn-listen" type="button" onclick="toggleSample(null, '${skuEsc}')">${L.detailListen}</button>` : ''}
-            ${item.slug ? `<a class="btn btn-listen" href="p/${escHtml(item.slug)}/" target="_blank">${L.detailOpenPage}</a>` : ''}
-            <button class="btn btn-listen" type="button" onclick="shareItemLink('${skuEsc}')">${L.btnShare}</button>
-          </div>
-        </div>
-      </div>`;
-
-    if (item.tracklist && item.tracklist.length > 0) {
-      html += `<div class="track-list"><h4>${L.detailTracks} (${item.tracklist.length} ${L.detailTrackUnit})</h4><ol>` +
-        item.tracklist.map(tr => `<li>${escHtml(tr)}</li>`).join('') + `</ol></div>`;
-    }
-    if (item.specs && item.specs.length > 0) {
-      html += `<div class="track-list"><h4>${L.detailSpecs}</h4><ul style="padding-left:1.2rem; font-size:.82rem;">` +
-        item.specs.map(sp => `<li>${escHtml(sp)}</li>`).join('') + `</ul></div>`;
-    }
-    if (Array.isArray(item.collections) && item.collections.length > 0) {
-      html += `<div class="track-list"><h4>✨ Bộ sưu tập liên quan (Ưu đãi 5%–8%)</h4><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">` +
-        item.collections.map(col => `<a href="bo-suu-tap/${escHtml(col.slug)}/" target="_blank" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(181,84,31,.11);border:1px solid rgba(181,84,31,.3);color:var(--copper-dark);font-size:.76rem;font-weight:700;text-decoration:none;">🎁 Bộ sưu tập ${escHtml(col.short || col.title)} (-${col.disc || 5}%)</a>`).join('') +
-        `</div></div>`;
-    }
-
-    document.getElementById('detailModalBody').innerHTML = html;
-    document.getElementById('backdrop').classList.add('open');
-    document.getElementById('detailModal').classList.add('open');
   };
 
   // ===== CHIA SE LINK SAN PHAM (kem tham so UTM ASCII chuan) & LIEN HE DAT HANG NHANH =====
@@ -3852,9 +3948,14 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     const base = 'https://huesoundexpress.github.io/';
     const url = item.slug ? `${base}p/${item.slug}/` : base;
     const condTxt = L.condMap[item.cond] || item.cond;
+    const isPre = (item.s === 'pre-order');
     const msg = lang === 'en'
-      ? `Hello Hue Sound Express, I would like to inquire about: ${item.a} - ${item.t} (SKU: ${item.sku} | ${condTxt} | Price: ${formatVnd(item.p)}). Link: ${url}`
-      : `Chào Hue Sound Express, mình muốn liên hệ đặt / kiểm kho sản phẩm: ${item.a} - ${item.t} (Mã: ${item.sku} | ${condTxt} | Giá: ${formatVnd(item.p)}). Link: ${url}`;
+      ? (isPre
+          ? `Hello Hue Sound Express, I would like to pre-order: ${item.a} - ${item.t} (SKU: ${item.sku} | ${condTxt} | Price: ${formatVnd(item.p)}). Link: ${url}`
+          : `Hello Hue Sound Express, I would like to order: ${item.a} - ${item.t} (SKU: ${item.sku} | ${condTxt} | Price: ${formatVnd(item.p)}). Link: ${url}`)
+      : (isPre
+          ? `Chào Hue Sound Express, mình muốn đặt hàng (Pre-order) sản phẩm: ${item.a} - ${item.t} (Mã: ${item.sku} | ${condTxt} | Giá: ${formatVnd(item.p)}). Link: ${url}`
+          : `Chào Hue Sound Express, mình muốn đặt hàng sản phẩm: ${item.a} - ${item.t} (Mã: ${item.sku} | ${condTxt} | Giá: ${formatVnd(item.p)}). Link: ${url}`);
     document.getElementById('contactMsgBox').value = msg;
     document.getElementById('contactWaLink').href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
     document.getElementById('backdrop').classList.add('open');
@@ -3913,7 +4014,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     const totalQty = items.reduce((s, x) => s + x.qty, 0);
     const totalVal = items.reduce((s, x) => s + (x.effPrice * x.qty), 0);
     document.getElementById('cartCount').innerText = totalQty;
-    document.getElementById('cartTotal').innerText = totalVal > 0 ? totalVal.toLocaleString('vi-VN') + ' đ' : '0 đ';
+    document.getElementById('cartTotal').innerText = totalVal > 0 ? formatVnd(totalVal) : (lang === 'en' ? '0 VND' : '0 đ');
 
     const listEl = document.getElementById('cartItemsList');
     const noticeEl = document.getElementById('cartBundleNotice');
@@ -3933,11 +4034,12 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       noticeEl.innerHTML = '';
     }
 
+    const I = window.HSE_I18N;
     listEl.innerHTML = items.map(it => `
       <div class="cart-item">
         <div>
-          <div class="cart-item-title">${escHtml(it.a)} – ${escHtml(it.t)}</div>
-          <div class="cart-item-sub">${escHtml(it.f)} • ${escHtml(it.sku)} • ${escHtml(L.statusMap[it.s] || it.s)}</div>
+          <div class="cart-item-title">${escHtml(I ? I.translateArtist(it.a, lang) : it.a)} – ${escHtml(I ? I.translateTitle(it.t, it.sku, lang) : it.t)}</div>
+          <div class="cart-item-sub">${escHtml(I ? I.translateFormat(it.f, it.sku, lang) : it.f)} • ${escHtml(it.sku)} • ${escHtml(L.statusMap[it.s] || it.s)}</div>
           <div class="qty-ctrl">
             <button class="qty-btn" type="button" onclick="changeQty('${escHtml(it.sku)}', -1)">−</button>
             <span style="font-size:.82rem; font-weight:700; min-width:20px; text-align:center;">${it.qty}</span>
@@ -3945,7 +4047,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
           </div>
         </div>
         <div style="text-align:right; font-weight:700; font-size:.84rem; color:var(--copper); white-space:nowrap;">
-          ${it.effPrice > 0 ? (it.effPrice * it.qty).toLocaleString('vi-VN') + ' đ' : L.contactPrice}
+          ${it.effPrice > 0 ? formatVnd(it.effPrice * it.qty) : L.contactPrice}
         </div>
       </div>
     `).join('');
@@ -3962,7 +4064,6 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.getElementById('backdrop').classList.remove('open');
     document.getElementById('filterDrawer').classList.remove('open');
     document.getElementById('cartDrawer').classList.remove('open');
-    document.getElementById('detailModal').classList.remove('open');
     document.getElementById('waitlistModal').classList.remove('open');
     document.getElementById('contactModal').classList.remove('open');
   };
@@ -4028,12 +4129,12 @@ footer a { color: var(--copper-dark); font-weight: 600; }
         <td><strong>${getGenericQuoteName(it.category)}</strong></td>
         <td class="num">${it.qty}</td>
         <td class="num">${formatVnd(it.effPrice)}</td>
-        <td class="num">${sub > 0 ? sub.toLocaleString('vi-VN') + ' đ' : L.contactPrice}</td>
+        <td class="num">${sub > 0 ? formatVnd(sub) : L.contactPrice}</td>
         <td>${escHtml(detailNote)}</td>
       </tr>`;
     }).join('');
 
-    document.getElementById('qTotalText').innerText = total > 0 ? total.toLocaleString('vi-VN') + ' đ' : L.contactPrice;
+    document.getElementById('qTotalText').innerText = total > 0 ? formatVnd(total) : L.contactPrice;
     window.print();
   };
 
@@ -4052,7 +4153,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
         ? `Hello Hue Sound Express, here is my order / quote request (${orderCode}):`
         : `Chào Hue Sound Express, mình gửi yêu cầu đơn hàng / báo giá (${orderCode}):`,
       ...lines,
-      `${lang === 'en' ? 'Total Price (Excl. 10% VAT)' : 'Tổng giá (Chưa gồm VAT 10%)'}: ${total.toLocaleString('vi-VN')} đ`,
+      `${lang === 'en' ? 'Total Price (Excl. 10% VAT)' : 'Tổng giá (Chưa gồm VAT 10%)'}: ${formatVnd(total)}`,
       gift ? (lang === 'en' ? 'Add-on: Artistic gift wrap & handwritten card' : 'Yêu cầu: Gói quà nghệ thuật & viết thiệp tay') : '',
       name ? `${lang === 'en' ? 'Name' : 'Người nhận'}: ${name}` : '',
       phone ? `Phone/Zalo: ${phone}` : '',
@@ -4212,7 +4313,9 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       closeAllOverlays();
       showToast(L.toastWlOk);
     } else {
-      const msg = `Chào Hue Sound Express, mình đăng ký báo khi hàng về:\n- Sản phẩm: ${waitlistTarget.a} - ${waitlistTarget.t} (${waitlistTarget.sku})\n- Tên: ${name}\n- SĐT/Zalo: ${phone}${note ? '\n- Ghi chú: ' + note : ''}`;
+      const msg = lang === 'en'
+      ? `Hello Hue Sound Express, please notify me when back in stock:\n- Product: ${waitlistTarget.a} - ${waitlistTarget.t} (${waitlistTarget.sku})\n- Name: ${name}\n- Phone/Zalo: ${phone}${note ? '\n- Note: ' + note : ''}`
+      : `Chào Hue Sound Express, mình đăng ký báo khi hàng về:\n- Sản phẩm: ${waitlistTarget.a} - ${waitlistTarget.t} (${waitlistTarget.sku})\n- Tên: ${name}\n- SĐT/Zalo: ${phone}${note ? '\n- Ghi chú: ' + note : ''}`;
       if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
       closeAllOverlays();
       showToast(L.toastZalo);
@@ -4297,7 +4400,9 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     if (comboSkus) {
       comboSkus.split(',').map(s => s.trim()).filter(Boolean).forEach(s => addToCart(s));
       openCart();
-      showToast('🎁 Đã thêm Full Combo Bộ sưu tập Quỳnh Anh (ưu đãi giảm 8%) vào giỏ!');
+      showToast(lang === 'en'
+        ? '🎁 Added Quynh Anh Full Set (8% OFF) to your cart!'
+        : '🎁 Đã thêm Full Combo Bộ sưu tập Quỳnh Anh (ưu đãi giảm 8%) vào giỏ!');
     } else if (addSku) { addToCart(addSku); openCart(); }
     else if (wlSku) { openWaitlist(wlSku); }
   }

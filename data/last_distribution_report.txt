@@ -1,16 +1,16 @@
-=== BAO CAO PHAN PHOI TU DONG VAO NHOM & BO SUU TAP (2026-11-30 20:02) ===
-Khong co SKU moi trong lan build nay (tong: 1196 san pham).
+=== BAO CAO PHAN PHOI TU DONG VAO NHOM & BO SUU TAP (2026-12-06 00:41) ===
+Khong co SKU moi trong lan build nay (tong: 1192 san pham).
 Thong ke 10 bo suu tap:
   - bo-suu-tap-quynh-anh-bk-production: 4 sp
-  - dia-than-nhac-tet: 41 sp
-  - dia-than-ngay-le: 27 sp
-  - dia-than-nhac-trinh-cong-son: 48 sp
-  - dia-than-studio-ghibli: 8 sp
-  - dia-than-nhac-vang-bolero: 48 sp
-  - dia-than-tinh-khuc-1954-1975: 48 sp
-  - dia-than-nhac-viet-tre: 48 sp
-  - dia-than-instrument-hoa-tau: 36 sp
-  - dia-than-jazz-audiophile: 48 sp
-  - may-hat-dia-than-cho-nguoi-moi: 20 sp
-  - dia-than-nhac-ha-noi-sai-gon: 48 sp
-  - qua-tang-dia-than-cao-cap: 36 sp
+  - dia-than-nhac-tet: 19 sp
+  - dia-than-ngay-le: 13 sp
+  - dia-than-nhac-trinh-cong-son: 32 sp
+  - dia-than-studio-ghibli: 0 sp
+  - dia-than-nhac-vang-bolero: 57 sp
+  - dia-than-tinh-khuc-1954-1975: 19 sp
+  - dia-than-nhac-viet-tre: 49 sp
+  - dia-than-instrument-hoa-tau: 15 sp
+  - dia-than-jazz-audiophile: 86 sp
+  - may-hat-dia-than-cho-nguoi-moi: 10 sp
+  - dia-than-nhac-ha-noi-sai-gon: 28 sp
+  - qua-tang-dia-than-cao-cap: 79 sp

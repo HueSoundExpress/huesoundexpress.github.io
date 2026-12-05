@@ -42,7 +42,7 @@
           "@type": "Offer",
           "priceCurrency": "VND",
           "price": "230000",
-          "priceValidUntil": "2027-02-28",
+          "priceValidUntil": "2027-03-06",
           "itemCondition": "https://schema.org/NewCondition",
           "availability": "https://schema.org/OutOfStock",
           "url": "https://huesoundexpress.github.io/p/dia-cd-xuan-hao-tinh-tram-acoustic-1117/",
@@ -100,17 +100,28 @@
     .desc { font-size:14px; color:var(--ink); opacity:.92; }
     .desc-link { color:var(--copper-dark); font-weight:600; text-decoration:none; border-bottom:1px dotted rgba(181,84,31,.55); transition:all .18s; }
     .desc-link:hover { color:var(--copper); border-bottom-style:solid; }
-    .price-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:16px 0; }
+    .price-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:10px; margin:14px 0 6px; }
+    .price-main-block { min-width:0; }
     .price-label { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
     .price-stack { display:flex; align-items:center; gap:7px; }
     .price-old { font-size:13.5px; color:var(--muted); text-decoration:line-through; opacity:.82; font-weight:500; }
     .price-save { font-size:10.5px; font-weight:700; color:#FFF7E8; background:#B5541F; padding:1px 6px; border-radius:99px; }
     .price { font-size:25px; font-weight:800; color:var(--copper); line-height:1.15; }
     .acc-note { font-size:11.5px; color:#8C3A12; font-weight:600; margin-top:4px; }
-    .status { font-size:12px; font-weight:600; padding:4px 11px; border-radius:99px; background:rgba(201,154,46,.18); border:1px solid rgba(201,154,46,.5); color:var(--ink); text-decoration:none; transition:all .18s; }
+    .status-group { display:inline-flex; align-items:center; justify-content:flex-end; flex-wrap:nowrap; gap:5px; margin-left:auto; flex-shrink:0; }
+    .status { font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:99px; background:rgba(201,154,46,.18); border:1px solid rgba(201,154,46,.5); color:var(--ink); text-decoration:none; white-space:nowrap; transition:all .18s; }
     a.status:hover { background:rgba(201,154,46,.32); border-color:var(--copper); }
-    .cta-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
-    .btn { text-decoration:none; padding:10px 15px; border-radius:10px; font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:6px; transition:all .2s; border:none; cursor:pointer; font-family:inherit; }
+    @media (max-width:640px){ .price { font-size:21px; } .status { font-size:9.8px; padding:2.5px 6.5px; } }
+    .cta-row { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-top:14px; }
+    .btn { text-decoration:none; padding:10px 8px; border-radius:10px; font-weight:700; font-size:12.5px; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:all .2s; border:none; cursor:pointer; font-family:inherit; white-space:nowrap; min-width:0; text-align:center; }
+    .btn-ico { width:15px; height:15px; flex-shrink:0; display:inline-block; }
+    @media (max-width:640px){
+      body { padding:16px 10px 56px; }
+      .hero { padding:16px; gap:18px; }
+      .cta-row { gap:5px; }
+      .btn { padding:9px 4px; font-size:10.5px; gap:3px; border-radius:9px; letter-spacing:-0.015em; }
+      .btn-ico { width:13px; height:13px; }
+    }
     .btn-copper { background:var(--copper-grad); color:#FFF7E8; }
     .btn-wa { background:#25D366; color:#fff; }
     .btn-zalo { background:#0068FF; color:#fff; }
@@ -166,26 +177,30 @@
         <h1>T&#236;nh Trầm Acoustic</h1>
         <div class="sub"><a class="xlink" href="../../?cat=cd&artist=Xu%C3%A2n%20H%E1%BA%A3o" title="Xem tất cả sản phẩm của Xu&#226;n Hảo">Xu&#226;n Hảo</a></div>
         <div class="meta">Mã SKU: <strong>CD-VN-XUANHAO-1117</strong> • Định dạng: CD   • Việt Nam </div>
-        <p class="desc"><a class='desc-link' href='../../?cat=cd' title='Xem danh mục'>Đĩa CD</a> <a class='desc-link' href='../../?cat=cd&artist=Xu%C3%A2n%20H%E1%BA%A3o' title='Xem tất cả sản phẩm của Xu&#226;n Hảo'>Xu&#226;n Hảo</a> - T&#236;nh Trầm Acoustic - Đĩa CD <a class='desc-link' href='../../?cat=cd&origin=VN' title='Xem to&#224;n bộ Nhạc Việt'>nhạc Việt Nam</a> (<a class='desc-link' href='../../?cat=cd&origin=VN&genre=vietnamese_pop_modern' title='Xem thể loại Nhạc Việt trẻ'>Nhạc Việt trẻ</a> • Nhạc sĩ: <a class='desc-link' href='../../?cat=cd&q=Tr%E1%BB%8Bnh%20C%C3%B4ng%20S%C6%A1n' title='T&#236;m c&#225;c ấn phẩm li&#234;n quan Trịnh C&#244;ng Sơn'>Trịnh C&#244;ng Sơn</a>) - Cần mua đĩa than, đĩa CD ch&#237;nh h&#227;ng h&#227;y đến cửa h&#224;ng đĩa than Hue Sound Express nơi b&#225;n đĩa nhạc uy t&#237;n. Hotline: 09323.13918</p>
+        <p class="desc"><a class='desc-link' href='../../?cat=cd' title='Xem danh mục'>Đĩa CD</a> <a class='desc-link' href='../../?cat=cd&q=Xu%C3%A2n%20H%E1%BA%A3o' title='T&#236;m c&#225;c ấn phẩm li&#234;n quan Xu&#226;n Hảo'>Xu&#226;n Hảo</a> - T&#236;nh Trầm Acoustic - Đĩa CD <a class='desc-link' href='../../?cat=cd&origin=VN' title='Xem to&#224;n bộ Nhạc Việt'>nhạc Việt Nam</a> (<a class='desc-link' href='../../?cat=cd&origin=VN&genre=vietnamese_pop_modern' title='Xem thể loại Nhạc Việt trẻ'>Nhạc Việt trẻ</a> • Nhạc sĩ: <a class='desc-link' href='../../?cat=cd&q=Tr%E1%BB%8Bnh%20C%C3%B4ng%20S%C6%A1n' title='T&#236;m c&#225;c ấn phẩm li&#234;n quan Trịnh C&#244;ng Sơn'>Trịnh C&#244;ng Sơn</a>) - Cần mua đĩa than, đĩa CD ch&#237;nh h&#227;ng h&#227;y đến cửa h&#224;ng đĩa than Hue Sound Express nơi b&#225;n đĩa nhạc uy t&#237;n. Hotline: 09323.13918</p>
         <div class="price-row">
-          <div><div class='price-stack'><span class='price-label'>Giá</span><span class='price-old'>250,000 đ</span><span class='price-save' id='priceSaveEl'>-20k</span></div><div class='price' id='priceMainEl'>230,000 đ</div></div>
-          <a class="status" href="../../?cat=cd&cond=mint_sealed" title="Lọc theo tình trạng Mới 100% (M)">Mới 100% (M)</a>
-          <a class="status" href="../../?cat=cd&status=out_of_stock" title="Lọc theo trạng thái Hết h&#224;ng">Hết h&#224;ng</a>
+          <div class="price-main-block"><div class='price-stack'><span class='price-label'>Giá</span><span class='price-old'>250,000 đ</span><span class='price-save' id='priceSaveEl'>-20k</span></div><div class='price' id='priceMainEl'>230,000 đ</div></div>
+          <div class="status-group">
+            <a class="status" href="../../?cat=cd&cond=mint_sealed" title="Lọc theo tình trạng Mới 100% (M)">Mới 100% (M)</a>
+            <a class="status" href="../../?cat=cd&status=out_of_stock" title="Lọc theo trạng thái Hết h&#224;ng">Hết h&#224;ng</a>
+          </div>
         </div>
+        
         <div class="cta-row">
-          <a class='btn btn-copper' href='../../?waitlist=CD-VN-XUANHAO-1117'>🔔 Báo khi về</a>
-          <button class="btn btn-zalo" type="button" onclick="openZaloPopup()">💬 Chat Zalo</button>
+          <a class='btn btn-copper' href='../../?waitlist=CD-VN-XUANHAO-1117'>🔔 Báo về</a>
+          <button class="btn btn-zalo" type="button" onclick="openZaloPopup()">💬 Zalo</button>
           <a class="btn btn-wa" href="https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%20s%E1%BA%A3n%20ph%E1%BA%A9m%3A%20%C4%90%C4%A9a%20CD%20%2F%20SACD%20Xu%C3%A2n%20H%E1%BA%A3o%20-%20T%C3%ACnh%20Tr%E1%BA%A7m%20Acoustic%20(M%C3%A3%3A%20CD-VN-XUANHAO-1117%20%7C%20T%C3%ACnh%20tr%E1%BA%A1ng%20%C4%91%C4%A9a%3A%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20230%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fdia-cd-xuan-hao-tinh-tram-acoustic-1117%2F" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-          <button class="btn btn-share" type="button" onclick="shareProduct()">📤 Chia sẻ link</button>
+          <button class="btn btn-share" type="button" onclick="shareProduct()"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Chia sẻ</span></button>
         </div>
         
       </div>
     </div>
     <section class='box'><h2>Danh sách bài hát (Tracklist)</h2><ol class='tracks'><li>Gọi t&#234;n bốn m&#249;a</li><li>Những con mắt trần gian</li><li>T&#236;nh sầu</li><li>Ru em từng ng&#243;n xu&#226;n hồng</li><li>Nh&#236;n những m&#249;a thu đi</li><li>Đ&#234;m thấy ta l&#224; th&#225;c đổ</li><li>Mưa hồng</li><li>T&#236;nh xa</li><li>Chiếc l&#225; thu phai</li><li>Biển nhớ</li><li>Như c&#225;nh vạc bay</li></ol></section>
     
+    <section class='box'><h2>💿 Ấn phẩm liên quan cùng Nghệ sĩ / Thể loại</h2><div class='up-grid'><a class='up-card' href='../dia-cd-xuan-hao-ban-tinh-tram-1146/'><div style='font-size:11px;color:#6F5139;font-weight:600;'>Xu&#226;n Hảo • Hết h&#224;ng</div><strong>Bản T&#236;nh Trầm</strong><span>200,000 đ</span></a><a class='up-card' href='../dia-cd-xuan-hao-de-quen-con-tim-1115/'><div style='font-size:11px;color:#6F5139;font-weight:600;'>Xu&#226;n Hảo • Hết h&#224;ng</div><strong>Để Qu&#234;n Con Tim</strong><span>240,000 đ</span></a><a class='up-card' href='../dia-cd-xuan-hao-tinh-tram-4-1114/'><div style='font-size:11px;color:#6F5139;font-weight:600;'>Xu&#226;n Hảo • Hết h&#224;ng</div><strong>T&#236;nh Trầm 4</strong><span>240,000 đ</span></a><a class='up-card' href='../dia-cd-nhieu-nghe-si-loi-cu-ta-ve-1614/'><div style='font-size:11px;color:#6F5139;font-weight:600;'>Nhiều nghệ sĩ • C&#242;n h&#224;ng</div><strong>Lối Cũ Ta Về</strong><span>230,000 đ</span></a></div></section>
     <section class='box'><h2>Câu hỏi thường gặp (FAQ)</h2><details class='faq-item'><summary>Đĩa CD nhạc Việt tại Hue Sound Express c&#243; phải bản ch&#237;nh h&#227;ng kh&#244;ng?</summary><p>To&#224;n bộ đĩa CD/SACD đều l&#224; ấn phẩm ph&#225;t h&#224;nh ch&#237;nh h&#227;ng. Với c&#225;c tựa CD hiển thị n&#250;t Li&#234;n hệ, bạn chỉ cần nhắn Zalo 09323.13918 hoặc WhatsApp để shop kiểm tra tồn kho v&#224; giữ đĩa ngay. <a class='faq-more' href='../../cam-nang/giai-thich-thang-goldmine-grading/'>Xem bài viết chi tiết →</a></p></details><details class='faq-item'><summary>Giao h&#224;ng đĩa CD đi tỉnh c&#243; sợ vỡ vỏ hộp nhựa (Jewel Case) kh&#244;ng?</summary><p>Mỗi đĩa CD đều được quấn nhiều lớp xốp chống sốc v&#224; đ&#243;ng hộp carton cứng 5 lớp; nếu kh&#244;ng may nứt vỡ do vận chuyển, Hue Sound Express hỗ trợ đổi trả trong 7 ng&#224;y. <a class='faq-more' href='../../cam-nang/dong-goi-dia-than-chong-rach-mep-di-tinh/'>Xem bài viết chi tiết →</a></p></details></section>
     <section class='box'><h2>Gợi ý đi kèm từ Hue Sound Vinyl Care</h2><div class='up-grid'><a class='up-card' href='../phu-kien-analog-audioquest-choi-soi-carbon-chong-tinh-dien-audioquest-3001/'><strong>Chổi sợi Carbon chống tĩnh điện AudioQuest</strong><span>490,000 đ</span></a><a class='up-card' href='../phu-kien-analog-hue-sound-vinyl-care-bo-50-tui-lot-chong-tinh-dien-anti-static-i-3002/'><strong>Bộ 50 t&#250;i l&#243;t chống tĩnh điện (Anti-Static Inner Sleeve)</strong><span>290,000 đ</span></a><a class='up-card' href='../dich-vu-vinyl-care-hue-sound-vinyl-care-dich-vu-rua-dia-sieu-am-chuan-audiophile-ke-3006/'><strong>Dịch vụ Rửa đĩa si&#234;u &#226;m chuẩn Audiophile (K&#232;m t&#250;i l&#243;t mới)</strong><span>40,000 đ</span></a></div></section>
-    <section class='box'><h2>✨ Bộ sưu tập liên quan (Ưu đãi 5%–8%)</h2><div class='up-grid'><a class='up-card' href='../../bo-suu-tap/bo-suu-tap-quynh-anh-bk-production/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 8%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>4 ấn phẩm</span></div><strong>Bộ sưu tập Quỳnh Anh</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a><a class='up-card' href='../../bo-suu-tap/dia-than-nhac-trinh-cong-son/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 5%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>48 ấn phẩm</span></div><strong>Bộ sưu tập Nhạc Trịnh C&#244;ng Sơn</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a><a class='up-card' href='../../bo-suu-tap/dia-than-nhac-ha-noi-sai-gon/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 5%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>48 ấn phẩm</span></div><strong>Bộ sưu tập H&#224; Nội &amp; S&#224;i G&#242;n Xưa</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a><a class='up-card' href='../../bo-suu-tap/qua-tang-dia-than-cao-cap/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 5%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>36 ấn phẩm</span></div><strong>Bộ sưu tập Qu&#224; Tặng Analog Audio</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a></div></section>
+    <section class='box'><h2>✨ Bộ sưu tập liên quan (Ưu đãi 5%–8%)</h2><div class='up-grid'><a class='up-card' href='../../bo-suu-tap/bo-suu-tap-quynh-anh-bk-production/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 8%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>4 ấn phẩm</span></div><strong>Bộ sưu tập Quỳnh Anh</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a><a class='up-card' href='../../bo-suu-tap/dia-than-nhac-trinh-cong-son/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 5%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>32 ấn phẩm</span></div><strong>Bộ sưu tập Nhạc Trịnh C&#244;ng Sơn</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a><a class='up-card' href='../../bo-suu-tap/dia-than-nhac-ha-noi-sai-gon/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 5%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>28 ấn phẩm</span></div><strong>Bộ sưu tập H&#224; Nội &amp; S&#224;i G&#242;n Xưa</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a><a class='up-card' href='../../bo-suu-tap/qua-tang-dia-than-cao-cap/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 5%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>79 ấn phẩm</span></div><strong>Bộ sưu tập Qu&#224; Tặng Analog Audio</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a></div></section>
     <section class="box">
       <h2>Từ khóa &amp; Chủ đề liên quan</h2>
       <div class="kw-cloud"><a class='kw-chip' href='../../?cat=cd&q=Analog%20Audio'>Analog Audio</a><a class='kw-chip' href='../../?cat=cd&q=%C4%90%C4%A9a%20CD'>Đĩa CD</a><a class='kw-chip' href='../../?cat=cd&q=CD%20Nh%E1%BA%A1c%20Vi%E1%BB%87t'>CD Nhạc Việt</a><a class='kw-chip' href='../../?cat=cd&q=Xu%C3%A2n%20H%E1%BA%A3o'>Xu&#226;n Hảo</a><a class='kw-chip' href='../../?cat=cd&q=T%C3%ACnh%20Tr%E1%BA%A7m%20Acoustic'>T&#236;nh Trầm Acoustic</a><a class='kw-chip' href='../../?cat=cd&q=Tr%E1%BB%8Bnh%20C%C3%B4ng%20S%C6%A1n'>Trịnh C&#244;ng Sơn</a><a class='kw-chip' href='../../?cat=cd&q=Acoustic'>Acoustic</a><a class='kw-chip' href='../../?cat=cd&q=Nh%E1%BA%A1c%20T%E1%BA%BFt%20%26%20M%C3%B9a%20Xu%C3%A2n'>Nhạc Tết &amp; M&#249;a Xu&#226;n</a><a class='kw-chip' href='../../?cat=cd&q=Nh%E1%BA%A1c%20M%C3%B9a%20Thu'>Nhạc M&#249;a Thu</a><a class='kw-chip' href='../../?cat=cd&q=Nh%E1%BA%A1c%20Vi%E1%BB%87t%20tr%E1%BA%BB'>Nhạc Việt trẻ</a><a class='kw-chip' href='../../?cat=cd&q=%C4%90%C4%A9a%20CD%20ch%C3%ADnh%20h%C3%A3ng'>Đĩa CD ch&#237;nh h&#227;ng</a><a class='kw-chip' href='../../?cat=cd&q=C%E1%BB%ADa%20h%C3%A0ng%20%C4%91%C4%A9a%20than%20Hue%20Sound%20Express'>Cửa h&#224;ng đĩa than Hue Sound Express</a><a class='kw-chip' href='../../?cat=cd&q=N%C6%A1i%20b%C3%A1n%20%C4%91%C4%A9a%20nh%E1%BA%A1c%20uy%20t%C3%ADn'>Nơi b&#225;n đĩa nhạc uy t&#237;n</a><a class='kw-chip' href='../../?cat=cd&q=G%E1%BB%8Di%20t%C3%AAn%20b%E1%BB%91n%20m%C3%B9a'>Gọi t&#234;n bốn m&#249;a</a></div>
@@ -218,7 +233,7 @@
     }
     function openZaloPopup() { document.getElementById('zaloPopup').classList.add('open'); copyChatMsg(); }
     function shareProduct() {
-      var url = '=share&utm_medium=referral&utm_campaign=product_share';
+      var url = 'https://huesoundexpress.github.io/p/dia-cd-xuan-hao-tinh-tram-acoustic-1117/?utm_source=share&utm_medium=referral&utm_campaign=product_share';
       if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function(){}); }
       else {
         if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){});
@@ -227,6 +242,8 @@
       }
     }
   </script>
+  <script>window.HSE_PAGE_DATA = {"sku":"CD-VN-XUANHAO-1117","cat":"cd","origin":"VN","g":"vietnamese_pop_modern","genres":["vietnamese_pop_modern"],"a":"Xuân Hảo","t":"Tình Trầm Acoustic","f":"CD","w":"","vc":"","l":"Việt Nam","labelUrl":"","y":"","cond":"mint_sealed","s":"out_of_stock","p":230000,"p_orig":250000,"contact_only":true,"force_contact":false,"trackCount":11};</script>
+  <script src="../../assets/hse-i18n.js?v=20261205"></script>
   
 </body>
 </html>

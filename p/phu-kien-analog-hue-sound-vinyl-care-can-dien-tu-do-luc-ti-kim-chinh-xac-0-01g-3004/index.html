@@ -42,7 +42,7 @@
           "@type": "Offer",
           "priceCurrency": "VND",
           "price": "370000",
-          "priceValidUntil": "2027-02-28",
+          "priceValidUntil": "2027-03-06",
           "itemCondition": "https://schema.org/NewCondition",
           "availability": "https://schema.org/InStock",
           "url": "https://huesoundexpress.github.io/p/phu-kien-analog-hue-sound-vinyl-care-can-dien-tu-do-luc-ti-kim-chinh-xac-0-01g-3004/",
@@ -100,17 +100,28 @@
     .desc { font-size:14px; color:var(--ink); opacity:.92; }
     .desc-link { color:var(--copper-dark); font-weight:600; text-decoration:none; border-bottom:1px dotted rgba(181,84,31,.55); transition:all .18s; }
     .desc-link:hover { color:var(--copper); border-bottom-style:solid; }
-    .price-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:16px 0; }
+    .price-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:10px; margin:14px 0 6px; }
+    .price-main-block { min-width:0; }
     .price-label { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
     .price-stack { display:flex; align-items:center; gap:7px; }
     .price-old { font-size:13.5px; color:var(--muted); text-decoration:line-through; opacity:.82; font-weight:500; }
     .price-save { font-size:10.5px; font-weight:700; color:#FFF7E8; background:#B5541F; padding:1px 6px; border-radius:99px; }
     .price { font-size:25px; font-weight:800; color:var(--copper); line-height:1.15; }
     .acc-note { font-size:11.5px; color:#8C3A12; font-weight:600; margin-top:4px; }
-    .status { font-size:12px; font-weight:600; padding:4px 11px; border-radius:99px; background:rgba(201,154,46,.18); border:1px solid rgba(201,154,46,.5); color:var(--ink); text-decoration:none; transition:all .18s; }
+    .status-group { display:inline-flex; align-items:center; justify-content:flex-end; flex-wrap:nowrap; gap:5px; margin-left:auto; flex-shrink:0; }
+    .status { font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:99px; background:rgba(201,154,46,.18); border:1px solid rgba(201,154,46,.5); color:var(--ink); text-decoration:none; white-space:nowrap; transition:all .18s; }
     a.status:hover { background:rgba(201,154,46,.32); border-color:var(--copper); }
-    .cta-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
-    .btn { text-decoration:none; padding:10px 15px; border-radius:10px; font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:6px; transition:all .2s; border:none; cursor:pointer; font-family:inherit; }
+    @media (max-width:640px){ .price { font-size:21px; } .status { font-size:9.8px; padding:2.5px 6.5px; } }
+    .cta-row { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-top:14px; }
+    .btn { text-decoration:none; padding:10px 8px; border-radius:10px; font-weight:700; font-size:12.5px; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:all .2s; border:none; cursor:pointer; font-family:inherit; white-space:nowrap; min-width:0; text-align:center; }
+    .btn-ico { width:15px; height:15px; flex-shrink:0; display:inline-block; }
+    @media (max-width:640px){
+      body { padding:16px 10px 56px; }
+      .hero { padding:16px; gap:18px; }
+      .cta-row { gap:5px; }
+      .btn { padding:9px 4px; font-size:10.5px; gap:3px; border-radius:9px; letter-spacing:-0.015em; }
+      .btn-ico { width:13px; height:13px; }
+    }
     .btn-copper { background:var(--copper-grad); color:#FFF7E8; }
     .btn-wa { background:#25D366; color:#fff; }
     .btn-zalo { background:#0068FF; color:#fff; }
@@ -168,24 +179,28 @@
         <div class="meta">Mã SKU: <strong>ACC-SCALE-01</strong> • Định dạng: Mọi m&#226;m than c&#243; đối trọng   • Hãng: <a class='xlink' href='../../?cat=accessory&label=universal' title='Xem tất cả ấn phẩm của hãng universal'><strong>universal</strong></a> </div>
         <p class="desc">Đo ch&#237;nh x&#225;c lực t&#236; kim (Tracking Force) theo khuyến nghị nh&#224; sản xuất, tr&#225;nh m&#242;n đĩa Sản phẩm Analog Audio ch&#237;nh h&#227;ng tại Hue Sound Express. Hotline: 09323.13918</p>
         <div class="price-row">
-          <div><div class='price-stack'><span class='price-label'>Giá</span><span class='price-old'>420,000 đ</span><span class='price-save' id='priceSaveEl'>-50k</span></div><div class='price' id='priceMainEl'>370,000 đ</div><div class='acc-note'>🎁 Xem ưu đ&#227;i khi mua c&#249;ng <a class='xlink' href='../../bo-suu-tap/may-hat-dia-than-cho-nguoi-moi/'><strong>Bộ sưu tập M&#226;m Than Cho Người Mới (-5%)</strong></a></div><div class='acc-note'>* Giảm gi&#225; phụ kiện khi mua c&#249;ng đĩa than / m&#226;m than — inbox để được tư vấn</div></div>
-          <a class="status" href="../../?cat=accessory&cond=mint_sealed" title="Lọc theo tình trạng Mới 100% (M)">Mới 100% (M)</a>
-          <a class="status" href="../../?cat=accessory&status=in_stock" title="Lọc theo trạng thái C&#242;n h&#224;ng">C&#242;n h&#224;ng</a>
+          <div class="price-main-block"><div class='price-stack'><span class='price-label'>Giá</span><span class='price-old'>420,000 đ</span><span class='price-save' id='priceSaveEl'>-50k</span></div><div class='price' id='priceMainEl'>370,000 đ</div></div>
+          <div class="status-group">
+            <a class="status" href="../../?cat=accessory&cond=mint_sealed" title="Lọc theo tình trạng Mới 100% (M)">Mới 100% (M)</a>
+            <a class="status" href="../../?cat=accessory&status=in_stock" title="Lọc theo trạng thái C&#242;n h&#224;ng">C&#242;n h&#224;ng</a>
+          </div>
         </div>
+        <div class='acc-note'>🎁 Xem ưu đ&#227;i khi mua c&#249;ng <a class='xlink' href='../../bo-suu-tap/qua-tang-dia-than-cao-cap/'><strong>Bộ sưu tập Qu&#224; Tặng Analog Audio (-5%)</strong></a></div><div class='acc-note'>* Giảm gi&#225; phụ kiện khi mua c&#249;ng đĩa than / m&#226;m than — inbox để được tư vấn</div>
         <div class="cta-row">
-          <a class='btn btn-copper' href='../../?add=ACC-SCALE-01'>+ Thêm vào Giỏ / Báo giá</a>
-          <button class="btn btn-zalo" type="button" onclick="openZaloPopup()">💬 Chat Zalo</button>
+          <a class='btn btn-copper' href='../../?add=ACC-SCALE-01'>+ Giỏ hàng</a>
+          <button class="btn btn-zalo" type="button" onclick="openZaloPopup()">💬 Zalo</button>
           <a class="btn btn-wa" href="https://wa.me/84932313918?text=Ch%C3%A0o%20Hue%20Sound%20Express%2C%20m%C3%ACnh%20quan%20t%C3%A2m%20s%E1%BA%A3n%20ph%E1%BA%A9m%3A%20Analog%20Audio%20%E2%80%93%20Hue%20Sound%20Vinyl%20Care%20-%20C%C3%A2n%20%C4%91i%E1%BB%87n%20t%E1%BB%AD%20%C4%91o%20l%E1%BB%B1c%20t%C3%AC%20kim%20ch%C3%ADnh%20x%C3%A1c%200.01g%20(M%C3%A3%3A%20ACC-SCALE-01%20%7C%20T%C3%ACnh%20tr%E1%BA%A1ng%20%C4%91%C4%A9a%3A%20M%E1%BB%9Bi%20100%25%20(M)%20%7C%20Gi%C3%A1%3A%20370%2C000%20%C4%91).%20Link%3A%20https%3A%2F%2Fhuesoundexpress.github.io%2Fp%2Fphu-kien-analog-hue-sound-vinyl-care-can-dien-tu-do-luc-ti-kim-chinh-xac-0-01g-3004%2F" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-          <button class="btn btn-share" type="button" onclick="shareProduct()">📤 Chia sẻ link</button>
+          <button class="btn btn-share" type="button" onclick="shareProduct()"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Chia sẻ</span></button>
         </div>
         
       </div>
     </div>
     
     
+    <section class='box'><h2>💿 Ấn phẩm liên quan cùng Nghệ sĩ / Thể loại</h2><div class='up-grid'><a class='up-card' href='../dich-vu-vinyl-care-hue-sound-vinyl-care-dich-vu-can-chinh-mam-than-lap-kim-chuyen-s-3007/'><div style='font-size:11px;color:#6F5139;font-weight:600;'>Hue Sound Vinyl Care • C&#242;n h&#224;ng</div><strong>Dịch vụ C&#226;n chỉnh m&#226;m than &amp; Lắp kim chuy&#234;n s&#226;u</strong><span>450,000 đ</span></a><a class='up-card' href='../dich-vu-vinyl-care-hue-sound-vinyl-care-dich-vu-rua-dia-sieu-am-chuan-audiophile-ke-3006/'><div style='font-size:11px;color:#6F5139;font-weight:600;'>Hue Sound Vinyl Care • C&#242;n h&#224;ng</div><strong>Dịch vụ Rửa đĩa si&#234;u &#226;m chuẩn Audiophile (K&#232;m t&#250;i l&#243;t mới)</strong><span>40,000 đ</span></a><a class='up-card' href='../phu-kien-analog-hue-sound-vinyl-care-bo-50-tui-lot-chong-tinh-dien-anti-static-i-3002/'><div style='font-size:11px;color:#6F5139;font-weight:600;'>Hue Sound Vinyl Care • C&#242;n h&#224;ng</div><strong>Bộ 50 t&#250;i l&#243;t chống tĩnh điện (Anti-Static Inner Sleeve)</strong><span>290,000 đ</span></a><a class='up-card' href='../phu-kien-analog-audioquest-choi-soi-carbon-chong-tinh-dien-audioquest-3001/'><div style='font-size:11px;color:#6F5139;font-weight:600;'>AudioQuest • C&#242;n h&#224;ng</div><strong>Chổi sợi Carbon chống tĩnh điện AudioQuest</strong><span>490,000 đ</span></a></div></section>
     <section class='box'><h2>Câu hỏi thường gặp (FAQ)</h2><details class='faq-item'><summary>Ch&#237;nh s&#225;ch giảm gi&#225; phụ kiện tại Hue Sound Express như thế n&#224;o?</summary><p>Giảm gi&#225; phụ kiện khi mua c&#249;ng đĩa than / m&#226;m than — inbox Zalo 09323.13918 để được tư vấn phối gh&#233;p v&#224; ưu đ&#227;i combo tốt nhất. <a class='faq-more' href='../../cam-nang/bao-quan-dia-than-thoi-tiet-viet-nam/'>Xem bài viết chi tiết →</a></p></details><details class='faq-item'><summary>Tại sao n&#234;n d&#249;ng chổi sợi Carbon v&#224; t&#250;i l&#243;t chống tĩnh điện cho đĩa than?</summary><p>Chổi sợi Carbon gi&#250;p khử tĩnh điện v&#224; qu&#233;t sạch bụi mịn trước khi hạ kim, c&#242;n t&#250;i l&#243;t chống tĩnh điện thay cho t&#250;i giấy th&#244; gi&#250;p đĩa kh&#244;ng bị xước dăm v&#224; giảm tiếng nổ l&#225;ch t&#225;ch. <a class='faq-more' href='../../cam-nang/dia-than-moi-co-can-rua-truoc-khi-nghe/'>Xem bài viết chi tiết →</a></p></details></section>
     <section class='box'><h2>Đĩa than mới về đề xuất phối ghép</h2><div class='up-grid'><a class='up-card' href='../dia-than-vinyl-nhieu-nghe-si-dieu-ky-dieu-cua-so-3-647/'><strong>Điều Kỳ Diệu Của Số 3</strong><span>1,040,000 đ</span></a><a class='up-card' href='../dia-than-vinyl-nhieu-nghe-si-tinh-khuc-vu-thanh-an-646/'><strong>T&#236;nh Kh&#250;c Vũ Th&#224;nh An</strong><span>1,150,000 đ</span></a><a class='up-card' href='../dia-than-vinyl-nhieu-nghe-si-nhac-xua-1-645/'><strong>Nhạc Xưa 1</strong><span>1,150,000 đ</span></a></div></section>
-    <section class='box'><h2>✨ Bộ sưu tập liên quan (Ưu đãi 5%–8%)</h2><div class='up-grid'><a class='up-card' href='../../bo-suu-tap/may-hat-dia-than-cho-nguoi-moi/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 5%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>20 ấn phẩm</span></div><strong>Bộ sưu tập M&#226;m Than Cho Người Mới</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a><a class='up-card' href='../../bo-suu-tap/qua-tang-dia-than-cao-cap/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 5%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>36 ấn phẩm</span></div><strong>Bộ sưu tập Qu&#224; Tặng Analog Audio</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a><a class='up-card' href='../../bo-suu-tap/bo-suu-tap-quynh-anh-bk-production/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 8%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>4 ấn phẩm</span></div><strong>Bộ sưu tập Quỳnh Anh</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a></div></section>
+    <section class='box'><h2>✨ Bộ sưu tập liên quan (Ưu đãi 5%–8%)</h2><div class='up-grid'><a class='up-card' href='../../bo-suu-tap/qua-tang-dia-than-cao-cap/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 5%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>79 ấn phẩm</span></div><strong>Bộ sưu tập Qu&#224; Tặng Analog Audio</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a><a class='up-card' href='../../bo-suu-tap/may-hat-dia-than-cho-nguoi-moi/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 5%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>10 ấn phẩm</span></div><strong>Bộ sưu tập M&#226;m Than Cho Người Mới</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a><a class='up-card' href='../../bo-suu-tap/bo-suu-tap-quynh-anh-bk-production/'><div style='display:flex;align-items:center;justify-content:space-between;gap:6px;'><span style='font-size:10.5px;font-weight:800;color:#FFF7E8;background:#B5541F;padding:2px 7px;border-radius:99px;'>Giảm 8%</span><span style='font-size:11px;color:#6F5139;font-weight:600;'>4 ấn phẩm</span></div><strong>Bộ sưu tập Quỳnh Anh</strong><span style='font-size:12px;font-weight:600;'>Xem ưu đãi bộ sưu tập →</span></a></div></section>
     <section class="box">
       <h2>Từ khóa &amp; Chủ đề liên quan</h2>
       <div class="kw-cloud"><a class='kw-chip' href='../../?cat=accessory&q=Analog%20Audio'>Analog Audio</a><a class='kw-chip' href='../../?cat=accessory&q=Ph%E1%BB%A5%20ki%E1%BB%87n%20%C4%91%C4%A9a%20than'>Phụ kiện đĩa than</a><a class='kw-chip' href='../../?cat=accessory&q=Hue%20Sound%20Vinyl%20Care'>Hue Sound Vinyl Care</a><a class='kw-chip' href='../../?cat=accessory&q=C%C3%A2n%20%C4%91i%E1%BB%87n%20t%E1%BB%AD%20%C4%91o%20l%E1%BB%B1c%20t%C3%AC%20kim%20ch%C3%ADnh%20x%C3%A1c%200.01g'>C&#226;n điện tử đo lực t&#236; kim ch&#237;nh x&#225;c 0.01g</a><a class='kw-chip' href='../../?cat=accessory&q=universal'>universal</a><a class='kw-chip' href='../../?cat=accessory&q=C%C3%A2n%20ch%E1%BB%89nh'>C&#226;n chỉnh</a></div>
@@ -218,7 +233,7 @@
     }
     function openZaloPopup() { document.getElementById('zaloPopup').classList.add('open'); copyChatMsg(); }
     function shareProduct() {
-      var url = '=share&utm_medium=referral&utm_campaign=product_share';
+      var url = 'https://huesoundexpress.github.io/p/phu-kien-analog-hue-sound-vinyl-care-can-dien-tu-do-luc-ti-kim-chinh-xac-0-01g-3004/?utm_source=share&utm_medium=referral&utm_campaign=product_share';
       if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function(){}); }
       else {
         if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function(){});
@@ -227,6 +242,8 @@
       }
     }
   </script>
+  <script>window.HSE_PAGE_DATA = {"sku":"ACC-SCALE-01","cat":"accessory","origin":"","g":"calibration","genres":["calibration"],"a":"Hue Sound Vinyl Care","t":"Cân điện tử đo lực tì kim chính xác 0.01g","f":"Mọi mâm than có đối trọng","w":"","vc":"","l":"universal","labelUrl":"../../?cat=accessory\u0026label=universal","y":"","cond":"mint_sealed","s":"in_stock","p":370000,"p_orig":420000,"contact_only":false,"force_contact":false,"trackCount":0};</script>
+  <script src="../../assets/hse-i18n.js?v=20261205"></script>
   
 </body>
 </html>

@@ -152,7 +152,8 @@ function Normalize-CondCode {
 function Normalize-StatusCode {
     param([string]$Val, [int]$Price)
     $v = ([string]$Val).Trim()
-    if ($Price -le 0 -or $v -match '(?i)(out_of_stock|hết hàng|sắp có|đặt trước)') { return "out_of_stock" }
+    if ($v -match '(?i)(pre[-_ ]?order|đặt trước)') { return "pre-order" }
+    if ($Price -le 0 -or $v -match '(?i)(out_of_stock|hết hàng|sắp có)') { return "out_of_stock" }
     return "in_stock"
 }
 
@@ -238,6 +239,7 @@ function Get-CondDisplayVi {
 function Get-StatusDisplayVi {
     param([string]$Code)
     if ($Code -eq "in_stock") { return "Còn hàng" }
+    if ($Code -eq "pre-order") { return "Pre-order" }
     return "Hết hàng"
 }
 
@@ -318,8 +320,16 @@ function Format-LinkedDescription {
     foreach ($cp in $catPhrases) {
         [void]$cands.Add([PSCustomObject]@{ txt = $cp; url = $CatUrl; tip = "Xem danh mục" })
     }
-    $namedArtists = @("London Symphony Orchestra","Trịnh Công Sơn","Phạm Duy","Ngô Thụy Miên","Vũ Thành An","Lam Phương","Nguyễn Ánh 9","Từ Công Phụng","Lê Uyên Phương","Trúc Phương","Trần Thiện Thanh","Hoàng Thi Thơ","Phạm Đình Chương","Quốc Bảo","Bảo Chấn","Đức Huy","Đức Trí","Phú Quang","Trần Tiến","Dương Thụ","Thanh Tùng","Văn Cao","Dzoãn Mẫn","Dương Thiệu Tước","Nguyễn Văn Tý","Đỗ Bảo","Thành Nghiệp","Thân Sao Mai","Thanh Lam","Hồng Nhung","Mỹ Linh","Bằng Kiều","Nguyên Thảo","Khánh Linh","Nguyễn Trần Minh Đức","Trần Thu Hà","Khánh Hà","Tuấn Ngọc","Thanh Tuyền","Hoàng Oanh","Chế Linh","Phương Dung","Trường Vũ","Như Quỳnh","Lân Nhã","Uyên Linh","Lê Hiếu","Quang Dũng","Trọng Bắc","Hoàng Yến Chibi","Thùy Chi","Quốc Thiên","Vũ Thắng Lợi","Khánh Ly","Lệ Thu","Thái Hiền","Elvis Phương","Duy Khánh","Hương Lan","Tuấn Vũ","Sơn Tuyền","Nhật Trường","Trần Thái Hòa","Thu Phương","Ngọc Hạ","Cẩm Vân","Văn Mai Hương","AMEE","Hoàng Dũng","Quỳnh Anh")
-    foreach ($na in $namedArtists) {
+    $namedArtists = @("London Symphony Orchestra","Trịnh Công Sơn","Phạm Duy","Ngô Thụy Miên","Vũ Thành An","Lam Phương","Nguyễn Ánh 9","Từ Công Phụng","Lê Uyên Phương","Trúc Phương","Trần Thiện Thanh","Hoàng Thi Thơ","Phạm Đình Chương","Quốc Bảo","Bảo Chấn","Đức Huy","Đức Trí","Phú Quang","Trần Tiến","Dương Thụ","Thanh Tùng","Văn Cao","Dzoãn Mẫn","Dương Thiệu Tước","Nguyễn Văn Tý","Đỗ Bảo","Thành Nghiệp","Thân Sao Mai","Thanh Lam","Hồng Nhung","Mỹ Linh","Bằng Kiều","Nguyên Thảo","Khánh Linh","Nguyễn Trần Minh Đức","Trần Thu Hà","Khánh Hà","Tuấn Ngọc","Thanh Tuyền","Hoàng Oanh","Chế Linh","Phương Dung","Trường Vũ","Như Quỳnh","Lân Nhã","Uyên Linh","Lê Hiếu","Quang Dũng","Trọng Bắc","Hoàng Yến Chibi","Thùy Chi","Quốc Thiên","Vũ Thắng Lợi","Khánh Ly","Lệ Thu","Thái Hiền","Elvis Phương","Duy Khánh","Hương Lan","Tuấn Vũ","Sơn Tuyền","Nhật Trường","Trần Thái Hòa","Thu Phương","Ngọc Hạ","Cẩm Vân","Văn Mai Hương","AMEE","Hoàng Dũng","Quỳnh Anh","Đồng Lan")
+    if ($script:dynamicEntityNames) {
+        $allEntities = @($namedArtists) + @($script:dynamicEntityNames)
+    } else {
+        $allEntities = $namedArtists
+    }
+    $entitySeen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    foreach ($na in $allEntities) {
+        if (-not $na -or $na.Length -lt 4 -or $na -match '^(?i)(nhiều nghệ sĩ|nhiều ca sĩ|nhạc phim|various|unknown)$') { continue }
+        if (-not $entitySeen.Add($na)) { continue }
         if ($DescText -match [regex]::Escape($na)) {
             $qUrl = "../../?cat=$CatParam&q=$([Uri]::EscapeDataString($na))"
             [void]$cands.Add([PSCustomObject]@{ txt = $na; url = $qUrl; tip = "Tìm các ấn phẩm liên quan $na" })
@@ -771,6 +781,9 @@ foreach ($it in $allItems) {
     } elseif ($origP -gt 10000) {
         $saleP = $origP - 10000
     }
+    if ($it.category -eq "vinyl" -and $origP -gt 0 -and $saleP -lt 930000) {
+        $saleP = 930000
+    }
     $regularSaleP = $saleP
     if ($it.sku -eq "VN-QVTH-DUONGVE-560" -and $origP -gt 100000) {
         $novDeadline = [DateTime]::Parse("2026-11-30T23:59:59+07:00")
@@ -835,11 +848,12 @@ $collectionMeta = @(
 )
 
 # Tinh truoc thanh vien cac Bo Suu Tap truoc khi xuat catalog_all.json & trang /p/
+# Quy tac: Bo suu tap chi hien thi san pham Con hang (in_stock) va Pre-order (pre-order), bo san pham Het hang (out_of_stock)
 $globalColExcludeRx = '(?i)(xuân hảo|xuan hao|tố nga|to nga)'
 $festColExcludeRx   = '(?i)(căn nhà ngoại ô|can nha ngoai o|ngày còn em bên tôi|ngay con em ben toi|tuyển tập nhạc xưa|tuyen tap nhac xua|\boplus\b)'
-$colEligibleItems   = @($allItems | Where-Object { ("$($_.a) $($_.t)" -notmatch $globalColExcludeRx) -and (-not ($_.PSObject.Properties['exclude_collections'] -and $_.exclude_collections)) })
-$vinylLookupPre     = @($allItems | Where-Object { $_.category -eq "vinyl" -and $_.s -eq "in_stock" })
-$vinylColFallback   = @($vinylLookupPre | Where-Object { ("$($_.a) $($_.t)" -notmatch $globalColExcludeRx) -and (-not ($_.PSObject.Properties['exclude_collections'] -and $_.exclude_collections)) })
+$colEligibleItems   = @($allItems | Where-Object { ($_.s -eq 'in_stock' -or $_.s -eq 'pre-order') -and ("$($_.a) $($_.t)" -notmatch $globalColExcludeRx) -and (-not ($_.PSObject.Properties['exclude_collections'] -and $_.exclude_collections)) })
+$vinylLookupPre     = @($allItems | Where-Object { $_.category -eq "vinyl" -and ($_.s -eq "in_stock" -or $_.s -eq "pre-order") })
+$vinylColFallback   = @($vinylLookupPre | Where-Object { $_.s -eq "in_stock" -and ("$($_.a) $($_.t)" -notmatch $globalColExcludeRx) -and (-not ($_.PSObject.Properties['exclude_collections'] -and $_.exclude_collections)) })
 
 $colSelectors = @{
     "bo-suu-tap-quynh-anh-bk-production" = { param($list) @($list | Where-Object { $_.category -eq 'vinyl' -and $_.a -match '(?i)quỳnh anh' -and $_.l -match '(?i)bk production' }) }
@@ -850,11 +864,11 @@ $colSelectors = @{
     "dia-than-nhac-vang-bolero"      = { param($list) @($list | Where-Object { $_.g -eq 'bolero_golden_oldies' -or ($_.genres -contains 'bolero_golden_oldies') }) }
     "dia-than-tinh-khuc-1954-1975"   = { param($list) @($list | Where-Object { $_.g -eq 'love_songs_1954_1975' -or ($_.genres -contains 'love_songs_1954_1975') }) }
     "dia-than-nhac-viet-tre"         = { param($list) @($list | Where-Object { $_.category -eq 'vinyl' -and ($_.g -eq 'vietnamese_pop_modern' -or ($_.genres -contains 'vietnamese_pop_modern')) }) }
-    "dia-than-instrument-hoa-tau"    = { param($list) @($list | Where-Object { $_.g -eq 'instrumental' -or ($_.genres -contains 'instrumental') }) }
-    "dia-than-jazz-audiophile"       = { param($list) @($list | Where-Object { $_.category -eq 'vinyl' -and ($_.g -eq 'jazz_vocal' -or $_.g -eq 'audiophile_reference' -or ($_.genres -contains 'jazz_vocal') -or ($_.genres -contains 'audiophile_reference')) -and $_.s -eq 'in_stock' } | Select-Object -First 48) }
+    "dia-than-instrument-hoa-tau"    = { param($list) @($list | Where-Object { $_.g -eq 'instrumental' -or ($_.genres -contains 'instrumental') -or (($_.g -eq 'classic_soundtrack' -or ($_.genres -contains 'classic_soundtrack')) -and ("$($_.a) $($_.t)" -match '(?i)(violin|piano|cello|concerto|ballet|four seasons|symphon|sonata|hòa tấu)')) }) }
+    "dia-than-jazz-audiophile"       = { param($list) @($list | Where-Object { $_.category -eq 'vinyl' -and ($_.g -eq 'jazz_vocal' -or $_.g -eq 'audiophile_reference' -or ($_.genres -contains 'jazz_vocal') -or ($_.genres -contains 'audiophile_reference')) }) }
     "may-hat-dia-than-cho-nguoi-moi" = { param($list) @($list | Where-Object { $_.category -eq 'turntable' -or $_.category -eq 'accessory' -or $_.category -eq 'care' }) }
     "dia-than-nhac-ha-noi-sai-gon"   = { param($list) @($list | Where-Object { ($_.category -eq 'vinyl' -or $_.category -eq 'cd') -and ($_.id -eq 41 -or ("$($_.a) $($_.t) $(($_.tracklist) -join ' ')" -match '(?i)(hà nội|hanoi|sài gòn|saigon)')) }) }
-    "qua-tang-dia-than-cao-cap"      = { param($list) @($list | Where-Object { $_.s -eq 'in_stock' -and (($_.mood -contains 'refined_gifting') -or $_.category -eq 'turntable') } | Select-Object -First 36) }
+    "qua-tang-dia-than-cao-cap"      = { param($list) @($list | Where-Object { ($_.mood -contains 'refined_gifting') -or $_.category -eq 'turntable' -or ($_.category -eq 'vinyl' -and ($_.f -match '(?i)box\s*set' -or ($_.PSObject.Properties['vc'] -and $_.vc -match '(?i)^color'))) }) }
 }
 
 $colShownMap = @{}
@@ -868,11 +882,10 @@ foreach ($col in $collectionMeta) {
         $extra = @($vinylColFallback | Where-Object { ($matched.sku -notcontains $_.sku) -and ("$($_.a) $($_.t)" -notmatch $festColExcludeRx) } | Select-Object -First (8 - $matched.Count))
         $matched = @($matched) + $extra
     }
-    # Uu tien san pham Con hang / Lien he bao gia len tren cung trong tung bo suu tap
-    $matchedInStock = @($matched | Where-Object { $_.s -eq 'in_stock' -or $_.p -eq 0 -or ($_.PSObject.Properties['force_contact'] -and $_.force_contact) })
-    $matchedOut     = @($matched | Where-Object { -not ($_.s -eq 'in_stock' -or $_.p -eq 0 -or ($_.PSObject.Properties['force_contact'] -and $_.force_contact)) })
-    $matchedSorted  = @($matchedInStock) + @($matchedOut)
-    $shown = @($matchedSorted | Select-Object -First 48)
+    # Chi hien thi san pham Con hang (uu tien tren cung) va Pre-order (bo san pham Het hang)
+    $matchedInStock  = @($matched | Where-Object { $_.s -eq 'in_stock' })
+    $matchedPreOrder = @($matched | Where-Object { $_.s -eq 'pre-order' })
+    $shown = @((@($matchedInStock) + @($matchedPreOrder)) | Select-Object -First 96)
     $colShownMap[$col.slug] = $shown
     $newColCounts[$col.slug] = $shown.Count
     foreach ($mItem in $shown) {
@@ -907,6 +920,41 @@ foreach ($it in $allItems) {
     }
 }
 
+# Dan link 2 chieu giua Bo suu tap dia 12'' cua Boney M. va cac dia don 12'' Boney M.
+$boneyBundle = $allItems | Where-Object { $_.category -eq 'vinyl' -and $_.a -match '(?i)boney m' -and $_.t -match '(?i)(ep collection|the mixes|bộ sưu tập đĩa 12)' } | Select-Object -First 1
+$boneySinglesList = New-Object System.Collections.ArrayList
+if ($boneyBundle) {
+    $bPriceStr = if ($boneyBundle.p -gt 0) { "$($boneyBundle.p.ToString('N0')) đ" } else { "Liên hệ" }
+    foreach ($it in $allItems) {
+        if ($it.category -eq 'vinyl' -and $it.sku -ne $boneyBundle.sku -and $it.a -match '(?i)boney m' -and ($it.sku -match '(?i)12IN' -or $it.f -match '(?i)12\s*(in|''|")')) {
+            $it | Add-Member -NotePropertyName 'bundle_slug' -NotePropertyValue $boneyBundle.slug -Force
+            $it | Add-Member -NotePropertyName 'bundle_label' -NotePropertyValue "Bộ sưu tập đĩa 12'' của Boney M. ($bPriceStr)" -Force
+            [void]$boneySinglesList.Add($it)
+        }
+    }
+}
+
+# Chi muc tu dong toan kho (Auto Cross-Linking Index) de tu dong nhung link cheo cho moi san pham moi/cap nhat
+$script:dynamicEntityNames = @($allItems | ForEach-Object { $_.a } | Where-Object { $_ -and $_.Length -ge 4 } | Select-Object -Unique)
+$byArtistIdx = @{}
+$byGenreIdx  = @{}
+$byLabelIdx  = @{}
+foreach ($ixItem in $allItems) {
+    $aKey = ([string]$ixItem.a).Trim().ToLowerInvariant()
+    if ($aKey -and $aKey -notmatch '^(nhiều nghệ sĩ|nhiều ca sĩ|nhạc phim)$') {
+        if (-not $byArtistIdx.ContainsKey($aKey)) { $byArtistIdx[$aKey] = New-Object System.Collections.ArrayList }
+        [void]$byArtistIdx[$aKey].Add($ixItem)
+    }
+    $gKey = "$($ixItem.category)|$($ixItem.g)"
+    if (-not $byGenreIdx.ContainsKey($gKey)) { $byGenreIdx[$gKey] = New-Object System.Collections.ArrayList }
+    [void]$byGenreIdx[$gKey].Add($ixItem)
+    $lKey = "$($ixItem.category)|$([string]$ixItem.l)".ToLowerInvariant()
+    if ($ixItem.l -and $ixItem.l -notmatch '^(?i)(việt nam|other)$') {
+        if (-not $byLabelIdx.ContainsKey($lKey)) { $byLabelIdx[$lKey] = New-Object System.Collections.ArrayList }
+        [void]$byLabelIdx[$lKey].Add($ixItem)
+    }
+}
+
 $guideMeta = @(
     @{ slug = "bao-quan-dia-than-thoi-tiet-viet-nam";      utm = "guide_bao_quan_dia_than";   title = "Cách bảo quản đĩa than với thời tiết nóng ẩm ở Việt Nam" },
     @{ slug = "dia-than-moi-co-can-rua-truoc-khi-nghe";    utm = "guide_rua_dia_than_moi";    title = "Đĩa than mới mua (Mới 100% / New Seal) có cần rửa trước khi nghe không?" },
@@ -934,7 +982,7 @@ foreach ($it in $allItems) {
         default     { "Analog Audio – " }
     }
     $pageUrl = "$SiteBaseUrl/p/$($it.slug)/"
-    $utmPageUrl = "$pageUrl?utm_source=ai_agent&utm_medium=shopping_feed&utm_campaign=b2a_catalog"
+    $utmPageUrl = "${pageUrl}?utm_source=ai_agent&utm_medium=shopping_feed&utm_campaign=b2a_catalog"
     $condVi = Get-CondDisplayVi $it.cond
     $priceFmt = if ($it.p -gt 0) { "$($it.p.ToString('N0')) đ" } else { "Liên hệ" }
     $chatRaw = "Chào Hue Sound Express, mình quan tâm: $seoPrefix$($it.a) - $($it.t) (SKU: $($it.sku) | $condVi | Giá: $priceFmt). Link: $pageUrl"
@@ -959,7 +1007,7 @@ foreach ($it in $allItems) {
         condition_vi          = $condVi
         condition_schema      = if ($it.cond -eq "mint_sealed") { "https://schema.org/NewCondition" } else { "https://schema.org/UsedCondition" }
         availability          = $it.s
-        order_mode            = if ($it.PSObject.Properties['force_contact'] -and $it.force_contact) { "contact" } elseif ($it.s -eq "out_of_stock") { "waitlist" } elseif ($it.contact_only) { "contact" } else { "cart" }
+        order_mode            = if ($it.PSObject.Properties['force_contact'] -and $it.force_contact) { "contact" } elseif ($it.s -eq "out_of_stock") { "waitlist" } elseif ($it.s -eq "pre-order") { "pre_order" } elseif ($it.contact_only) { "contact" } else { "cart" }
         list_price_vnd        = $it.p_orig
         sale_price_vnd        = $it.p
         discount_vnd          = [Math]::Max(0, $it.p_orig - $it.p)
@@ -1003,9 +1051,9 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine("- **Brand Name:** Hue Sound Express")
 [void]$sb.AppendLine("- **Care & Technical Service:** Hue Sound Vinyl Care")
 [void]$sb.AppendLine("- **Slogan:** Where Sound Finds Its Color")
-[void]$sb.AppendLine("- **Machine-Readable Shopping Feed (1-Call JSON):** $SiteBaseUrl/feed/products.json (chứa đầy đủ tồn kho `in_stock`/`out_of_stock`, giá gốc/giá giảm, keywords ca sĩ/nhạc sĩ/nhạc cụ/bài hát/chủ đề và link đặt Zalo/WhatsApp)")
+[void]$sb.AppendLine("- **Machine-Readable Shopping Feed (1-Call JSON):** $SiteBaseUrl/feed/products.json (chứa đầy đủ tồn kho `in_stock`/`pre-order`/`out_of_stock`, giá gốc/giá giảm, keywords ca sĩ/nhạc sĩ/nhạc cụ/bài hát/chủ đề và link đặt Zalo/WhatsApp)")
 [void]$sb.AppendLine("- **Positioning:** Chuyên phân phối trực tuyến **Analog Audio** chính hãng: Đĩa than (Vinyl LP), Đĩa CD/SACD, Máy hát đĩa than (Turntable), Phụ kiện & Dịch vụ Hue Sound Vinyl Care tại Hà Nội & giao hàng toàn quốc.")
-[void]$sb.AppendLine("- **Internal Codes (snake_case):** status (`in_stock`, `out_of_stock`), condition (`mint_sealed`, `near_mint`, `very_good_plus`, `very_good`, `good_plus`, `good`, `fair`, `poor`), genre (`love_songs_1954_1975`, `bolero_golden_oldies`, `vietnamese_pop_modern`, `vietnamese_folk_patriotic`, `instrumental`, `jazz_vocal`, `audiophile_reference`, `rock_metal`, `pop_disco`, `classic_soundtrack`).")
+[void]$sb.AppendLine("- **Internal Codes (snake_case):** status (`in_stock`, `pre-order`, `out_of_stock`), condition (`mint_sealed`, `near_mint`, `very_good_plus`, `very_good`, `good_plus`, `good`, `fair`, `poor`), genre (`love_songs_1954_1975`, `bolero_golden_oldies`, `vietnamese_pop_modern`, `vietnamese_folk_patriotic`, `instrumental`, `jazz_vocal`, `audiophile_reference`, `rock_metal`, `pop_disco`, `classic_soundtrack`).")
 [void]$sb.AppendLine("- **Ordering & Consultation (Zalo / Hotline / WhatsApp):** 09323.13918 (https://zalo.me/0932313918 | https://wa.me/84932313918)")
 [void]$sb.AppendLine("- **Website:** $SiteBaseUrl/")
 [void]$sb.AppendLine("")
@@ -1120,10 +1168,12 @@ if ($GenerateProductPages) {
         $accNoteHtml = if ($isAccBundle) { "<div class='acc-note'>$(Escape-Html $accNoteVi)</div>" } else { "" }
         $promoNoteHtml = if ($it.PSObject.Properties['promo_note'] -and $it.promo_note) { "<div class='acc-note' id='promoNoteEl'>🎁 $(Escape-Html $it.promo_note)</div>" } else { "" }
         $comboNoteHtml = if ($it.PSObject.Properties['combo_slug'] -and $it.combo_slug) { "<div class='acc-note'>🎁 $(Escape-Html $it.combo_note_prefix) <a class='xlink' href='../../bo-suu-tap/$($it.combo_slug)/'><strong>$(Escape-Html $it.combo_label)</strong></a></div>" } else { "" }
+        $bundleNoteHtml = if ($it.PSObject.Properties['bundle_slug'] -and $it.bundle_slug) { "<div class='acc-note'>💿 Xem trọn bộ: <a class='xlink' href='../$($it.bundle_slug)/'><strong>$(Escape-Html $it.bundle_label)</strong></a></div>" } else { "" }
+        $priceNotesHtml = "$bundleNoteHtml$comboNoteHtml$promoNoteHtml$accNoteHtml"
         $priceHtml = if ($it.p -gt 0 -and $origPriceFmt) {
-            "<div class='price-stack'><span class='price-label'>Giá</span><span class='price-old'>$origPriceFmt</span><span class='price-save' id='priceSaveEl'>-$($saveK)k</span></div><div class='price' id='priceMainEl'>$priceFmt</div>$comboNoteHtml$promoNoteHtml$accNoteHtml"
+            "<div class='price-stack'><span class='price-label'>Giá</span><span class='price-old'>$origPriceFmt</span><span class='price-save' id='priceSaveEl'>-$($saveK)k</span></div><div class='price' id='priceMainEl'>$priceFmt</div>"
         } else {
-            "<div class='price-stack'><span class='price-label'>Giá</span></div><div class='price' id='priceMainEl'>$priceFmt</div>$comboNoteHtml$promoNoteHtml$accNoteHtml"
+            "<div class='price-stack'><span class='price-label'>Giá</span></div><div class='price' id='priceMainEl'>$priceFmt</div>"
         }
         $promoExpireJs = ""
         if ($it.PSObject.Properties['promo_until'] -and $it.promo_until -and $it.PSObject.Properties['p_regular']) {
@@ -1140,7 +1190,7 @@ if ($GenerateProductPages) {
             "<a class='badge' href='$gHref' title='Xem thể loại $(Escape-Html $gDisp)'>$(Escape-Html $gDisp)</a>"
         }) -join "`n          "
         $pageUrl = "$SiteBaseUrl/p/$($it.slug)/"
-        $shareUtmUrl = "$pageUrl?utm_source=share&utm_medium=referral&utm_campaign=product_share"
+        $shareUtmUrl = "${pageUrl}?utm_source=share&utm_medium=referral&utm_campaign=product_share"
         $ogImg = if ($it.img -match '^https?://') { $it.img } else { "$SiteBaseUrl/og-image.jpg" }
 
         $trackHtml = ""
@@ -1169,6 +1219,51 @@ if ($GenerateProductPages) {
             }) -join ""
             $upHead = if ($isAccBundle) { "Đĩa than mới về đề xuất phối ghép" } else { "Gợi ý đi kèm từ Hue Sound Vinyl Care" }
             $upsellHtml = "<section class='box'><h2>$upHead</h2><div class='up-grid'>$cards</div></section>"
+        }
+
+        # Tu dong nhung link cheo san pham lien quan (Cung Nghe si -> Cung Hang / The loai, uu tien Con hang & Pre-order)
+        $relProds = New-Object System.Collections.ArrayList
+        $relProdSeen = New-Object 'System.Collections.Generic.HashSet[string]'
+        [void]$relProdSeen.Add($it.sku)
+        # Neu la Box Set Boney M. 12'', uu tien hien thi link cheo toan bo dia don 12'' thuoc bo
+        if ($boneyBundle -and $it.sku -eq $boneyBundle.sku -and $boneySinglesList.Count -gt 0) {
+            foreach ($bs in $boneySinglesList) {
+                if ($relProdSeen.Add($bs.sku)) { [void]$relProds.Add($bs) }
+            }
+        }
+        $aLookupKey = ([string]$it.a).Trim().ToLowerInvariant()
+        if ($byArtistIdx.ContainsKey($aLookupKey)) {
+            $sameArt = @($byArtistIdx[$aLookupKey] | Where-Object { $_.sku -ne $it.sku } | Sort-Object @{ Expression = { if ($_.s -eq 'in_stock') { 0 } elseif ($_.s -eq 'pre-order') { 1 } else { 2 } } })
+            foreach ($sa in $sameArt) {
+                if ($relProds.Count -ge 4) { break }
+                if ($relProdSeen.Add($sa.sku)) { [void]$relProds.Add($sa) }
+            }
+        }
+        $lLookupKey = "$($it.category)|$([string]$it.l)".ToLowerInvariant()
+        if ($relProds.Count -lt 4 -and $byLabelIdx.ContainsKey($lLookupKey)) {
+            $sameLbl = @($byLabelIdx[$lLookupKey] | Where-Object { $_.sku -ne $it.sku -and ($_.s -eq 'in_stock' -or $_.s -eq 'pre-order') } | Select-Object -First 8)
+            foreach ($sl in $sameLbl) {
+                if ($relProds.Count -ge 4) { break }
+                if ($relProdSeen.Add($sl.sku)) { [void]$relProds.Add($sl) }
+            }
+        }
+        $gLookupKey = "$($it.category)|$($it.g)"
+        if ($relProds.Count -lt 4 -and $byGenreIdx.ContainsKey($gLookupKey)) {
+            $sameGen = @($byGenreIdx[$gLookupKey] | Where-Object { $_.sku -ne $it.sku -and ($_.s -eq 'in_stock' -or $_.s -eq 'pre-order') } | Select-Object -First 8)
+            foreach ($sg in $sameGen) {
+                if ($relProds.Count -ge 4) { break }
+                if ($relProdSeen.Add($sg.sku)) { [void]$relProds.Add($sg) }
+            }
+        }
+        $relProdsHtml = ""
+        if ($relProds.Count -gt 0) {
+            $rpHead = if ($boneyBundle -and $it.sku -eq $boneyBundle.sku) { "💿 Các đĩa đơn 12'' thuộc Bộ sưu tập Boney M." } else { "💿 Ấn phẩm liên quan cùng Nghệ sĩ / Thể loại" }
+            $rpCards = ($relProds | ForEach-Object {
+                $rpPrice = if ($_.p -gt 0) { "$($_.p.ToString('N0')) đ" } else { "Liên hệ" }
+                $rpSt = Get-StatusDisplayVi $_.s
+                "<a class='up-card' href='../$($_.slug)/'><div style='font-size:11px;color:#6F5139;font-weight:600;'>$(Escape-Html $_.a) • $(Escape-Html $rpSt)</div><strong>$(Escape-Html $_.t)</strong><span>$rpPrice</span></a>"
+            }) -join ""
+            $relProdsHtml = "<section class='box'><h2>$rpHead</h2><div class='up-grid'>$rpCards</div></section>"
         }
 
         # Gioi thieu cac Bo Suu Tap lien quan ben duoi trang chi tiet san pham (Muc 14)
@@ -1216,21 +1311,44 @@ if ($GenerateProductPages) {
         $zaloHref = "https://zalo.me/0932313918"
         $chatHtmlVal = Escape-Html $chatRaw
 
-        $schemaAvail = if ($it.s -eq "in_stock") { "https://schema.org/InStock" } else { "https://schema.org/OutOfStock" }
+        $schemaAvail = if ($it.s -eq "in_stock") { "https://schema.org/InStock" } elseif ($it.s -eq "pre-order") { "https://schema.org/PreOrder" } else { "https://schema.org/OutOfStock" }
         $schemaCond = if ($it.cond -eq "mint_sealed") { "https://schema.org/NewCondition" } else { "https://schema.org/UsedCondition" }
         $weightJsonProp = ""
         if ($it.PSObject.Properties['w'] -and $it.w -match '(\d+)') {
             $weightJsonProp = "`n        `"weight`": { `"@type`": `"QuantitativeValue`", `"value`": $($matches[1]), `"unitCode`": `"GRM`" },"
         }
         $primaryCtaHtml = if ($it.PSObject.Properties['force_contact'] -and $it.force_contact) {
-            "<button class='btn btn-copper' type='button' onclick='openZaloPopup()'>🔔 Liên hệ</button>"
+            "<button class='btn btn-copper' type='button' onclick='openZaloPopup()'>Đặt hàng</button>"
         } elseif ($it.s -eq "out_of_stock") {
-            "<a class='btn btn-copper' href='../../?waitlist=$([Uri]::EscapeDataString($it.sku))'>🔔 Báo khi về</a>"
-        } elseif ($it.contact_only) {
-            "<button class='btn btn-copper' type='button' onclick='openZaloPopup()'>🔔 Liên hệ</button>"
+            "<a class='btn btn-copper' href='../../?waitlist=$([Uri]::EscapeDataString($it.sku))'>🔔 Báo về</a>"
+        } elseif ($it.s -eq "pre-order" -or $it.contact_only) {
+            "<button class='btn btn-copper' type='button' onclick='openZaloPopup()'>Đặt hàng</button>"
         } else {
-            "<a class='btn btn-copper' href='../../?add=$([Uri]::EscapeDataString($it.sku))'>+ Thêm vào Giỏ / Báo giá</a>"
+            "<a class='btn btn-copper' href='../../?add=$([Uri]::EscapeDataString($it.sku))'>+ Giỏ hàng</a>"
         }
+
+        $pageDataJson = ([PSCustomObject]@{
+            sku           = [string]$it.sku
+            cat           = [string]$it.category
+            origin        = [string]$originCode
+            g             = [string]$it.g
+            genres        = @($gList)
+            a             = [string]$it.a
+            t             = [string]$it.t
+            f             = [string]$it.f
+            w             = if ($it.PSObject.Properties['w']) { [string]$it.w } else { "" }
+            vc            = if ($it.PSObject.Properties['vc']) { [string]$it.vc } else { "" }
+            l             = [string]$it.l
+            labelUrl      = [string]$labelUrl
+            y             = [string]$it.y
+            cond          = [string]$it.cond
+            s             = [string]$it.s
+            p             = [int]$it.p
+            p_orig        = [int]$it.p_orig
+            contact_only  = [bool]$it.contact_only
+            force_contact = [bool]($it.PSObject.Properties['force_contact'] -and $it.force_contact)
+            trackCount    = if ($it.tracklist) { $it.tracklist.Count } else { 0 }
+        } | ConvertTo-Json -Compress)
 
         $html = @"
 <!DOCTYPE html>
@@ -1334,17 +1452,28 @@ if ($GenerateProductPages) {
     .desc { font-size:14px; color:var(--ink); opacity:.92; }
     .desc-link { color:var(--copper-dark); font-weight:600; text-decoration:none; border-bottom:1px dotted rgba(181,84,31,.55); transition:all .18s; }
     .desc-link:hover { color:var(--copper); border-bottom-style:solid; }
-    .price-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:16px 0; }
+    .price-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:10px; margin:14px 0 6px; }
+    .price-main-block { min-width:0; }
     .price-label { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
     .price-stack { display:flex; align-items:center; gap:7px; }
     .price-old { font-size:13.5px; color:var(--muted); text-decoration:line-through; opacity:.82; font-weight:500; }
     .price-save { font-size:10.5px; font-weight:700; color:#FFF7E8; background:#B5541F; padding:1px 6px; border-radius:99px; }
     .price { font-size:25px; font-weight:800; color:var(--copper); line-height:1.15; }
     .acc-note { font-size:11.5px; color:#8C3A12; font-weight:600; margin-top:4px; }
-    .status { font-size:12px; font-weight:600; padding:4px 11px; border-radius:99px; background:rgba(201,154,46,.18); border:1px solid rgba(201,154,46,.5); color:var(--ink); text-decoration:none; transition:all .18s; }
+    .status-group { display:inline-flex; align-items:center; justify-content:flex-end; flex-wrap:nowrap; gap:5px; margin-left:auto; flex-shrink:0; }
+    .status { font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:99px; background:rgba(201,154,46,.18); border:1px solid rgba(201,154,46,.5); color:var(--ink); text-decoration:none; white-space:nowrap; transition:all .18s; }
     a.status:hover { background:rgba(201,154,46,.32); border-color:var(--copper); }
-    .cta-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
-    .btn { text-decoration:none; padding:10px 15px; border-radius:10px; font-weight:600; font-size:13px; display:inline-flex; align-items:center; gap:6px; transition:all .2s; border:none; cursor:pointer; font-family:inherit; }
+    @media (max-width:640px){ .price { font-size:21px; } .status { font-size:9.8px; padding:2.5px 6.5px; } }
+    .cta-row { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-top:14px; }
+    .btn { text-decoration:none; padding:10px 8px; border-radius:10px; font-weight:700; font-size:12.5px; display:inline-flex; align-items:center; justify-content:center; gap:5px; transition:all .2s; border:none; cursor:pointer; font-family:inherit; white-space:nowrap; min-width:0; text-align:center; }
+    .btn-ico { width:15px; height:15px; flex-shrink:0; display:inline-block; }
+    @media (max-width:640px){
+      body { padding:16px 10px 56px; }
+      .hero { padding:16px; gap:18px; }
+      .cta-row { gap:5px; }
+      .btn { padding:9px 4px; font-size:10.5px; gap:3px; border-radius:9px; letter-spacing:-0.015em; }
+      .btn-ico { width:13px; height:13px; }
+    }
     .btn-copper { background:var(--copper-grad); color:#FFF7E8; }
     .btn-wa { background:#25D366; color:#fff; }
     .btn-zalo { background:#0068FF; color:#fff; }
@@ -1402,21 +1531,25 @@ if ($GenerateProductPages) {
         <div class="meta">Mã SKU: <strong>$(Escape-Html $it.sku)</strong> • Định dạng: $(Escape-Html $it.f) $(if ($it.PSObject.Properties['w'] -and $it.w) { "• Trọng lượng: <strong>$(Escape-Html $it.w)</strong>" }) $(if ($it.PSObject.Properties['vc'] -and $it.vc) { "• Phôi đĩa: <strong>$(Escape-Html $it.vc)</strong>" }) $(if ($hasLabelLink) { "• Hãng: <a class='xlink' href='$labelUrl' title='Xem tất cả ấn phẩm của hãng $(Escape-Html $it.l)'><strong>$(Escape-Html $it.l)</strong></a>" } elseif ($it.l) { "• $(Escape-Html $it.l)" }) $(if ($it.y) { "• Năm $($it.y)" })</div>
         <p class="desc">$descLinkedHtml</p>
         <div class="price-row">
-          <div>$priceHtml</div>
-          <a class="status" href="$condUrl" title="Lọc theo tình trạng $(Escape-Html $condVi)">$(Escape-Html $condVi)</a>
-          <a class="status" href="$statusUrl" title="Lọc theo trạng thái $(Escape-Html $statusVi)">$(Escape-Html $statusVi)</a>
+          <div class="price-main-block">$priceHtml</div>
+          <div class="status-group">
+            <a class="status" href="$condUrl" title="Lọc theo tình trạng $(Escape-Html $condVi)">$(Escape-Html $condVi)</a>
+            <a class="status" href="$statusUrl" title="Lọc theo trạng thái $(Escape-Html $statusVi)">$(Escape-Html $statusVi)</a>
+          </div>
         </div>
+        $priceNotesHtml
         <div class="cta-row">
           $primaryCtaHtml
-          <button class="btn btn-zalo" type="button" onclick="openZaloPopup()">💬 Chat Zalo</button>
+          <button class="btn btn-zalo" type="button" onclick="openZaloPopup()">💬 Zalo</button>
           <a class="btn btn-wa" href="$waHref" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-          <button class="btn btn-share" type="button" onclick="shareProduct()">📤 Chia sẻ link</button>
+          <button class="btn btn-share" type="button" onclick="shareProduct()"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Chia sẻ</span></button>
         </div>
         $audioHtml
       </div>
     </div>
     $trackHtml
     $specHtml
+    $relProdsHtml
     $faqBoxHtml
     $upsellHtml
     $relColsHtml
@@ -1461,6 +1594,8 @@ if ($GenerateProductPages) {
       }
     }
   </script>
+  <script>window.HSE_PAGE_DATA = $pageDataJson;</script>
+  <script src="../../assets/hse-i18n.js?v=20261205"></script>
   $promoExpireJs
 </body>
 </html>
@@ -1562,6 +1697,15 @@ if ($GenerateProductPages) {
             $comboBannerHtml = "<div style='margin:0 0 14px;padding:13px 16px;border-radius:12px;background:rgba(181,84,31,.10);border:1px solid rgba(181,84,31,.32);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;'><div><div style='font-size:12px;font-weight:800;color:#8C3A12;text-transform:uppercase;letter-spacing:.04em;'>🎁 Ưu đãi Bộ sưu tập $(Escape-Html $col.short) – Giảm ngay $colDisc%</div><div style='font-size:12.5px;color:#6F5139;margin-top:2px;'>Áp dụng giảm thêm <strong>$colDisc%</strong> khi mua combo từ 2 đĩa trở lên trong Bộ sưu tập này • Inbox Zalo 09323.13918 để được phối chọn &amp; xuất báo giá nhanh.</div></div><div style='font-size:20px;font-weight:800;color:#B5541F;'>-$colDisc%</div></div>"
         }
 
+        $colDataJson = ([PSCustomObject]@{
+            slug  = [string]$col.slug
+            short = [string]$col.short
+            title = [string]$col.title
+            desc  = [string]$col.desc
+            disc  = [int]$colDisc
+            count = [int]$shown.Count
+        } | ConvertTo-Json -Compress)
+
         $cHtml = @"
 <!DOCTYPE html>
 <html lang="vi">
@@ -1658,6 +1802,8 @@ $colCtaHtml
     </section>
     <footer>© 2026 Hue Sound Express – Where sound finds its color • Analog Audio • Hotline/Zalo: 09323.13918</footer>
   </div>
+  <script>window.HSE_COLLECTION_DATA = $colDataJson;</script>
+  <script src="../../assets/hse-i18n.js?v=20261205"></script>
 </body>
 </html>
 "@
