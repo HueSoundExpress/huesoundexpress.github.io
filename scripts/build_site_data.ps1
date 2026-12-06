@@ -65,6 +65,110 @@ function Escape-JsonStr {
     return ($Text -replace '\\', '\\' -replace '"', '\"' -replace "`r", ' ' -replace "`n", ' ')
 }
 
+function Resolve-MediaSrc {
+    param([string]$RawUrl, [string]$RelPrefix = "")
+    if ([string]::IsNullOrWhiteSpace($RawUrl)) { return "" }
+    $u = $RawUrl.Trim()
+    if ($u -match '^https?://') { return $u }
+    $clean = $u.TrimStart('/', '\').Replace('\', '/')
+    if (-not $clean) { return "" }
+    return "$RelPrefix$clean"
+}
+
+function Resolve-AbsoluteMediaUrl {
+    param([string]$RawUrl, [string]$BaseUrl, [string]$Fallback = "")
+    if ([string]::IsNullOrWhiteSpace($RawUrl)) { return $Fallback }
+    $u = $RawUrl.Trim()
+    if ($u -match '^https?://') { return $u }
+    $clean = $u.TrimStart('/', '\').Replace('\', '/')
+    if (-not $clean) { return $Fallback }
+    return "$BaseUrl/$clean"
+}
+
+function Resolve-OgImageUrl {
+    param([string]$RawUrl, [string]$BaseUrl)
+    $abs = Resolve-AbsoluteMediaUrl -RawUrl $RawUrl -BaseUrl $BaseUrl -Fallback "$BaseUrl/og-image.jpg"
+    return $abs
+}
+
+function Get-CondDisplayEn {
+    param([string]$Code)
+    switch ($Code) {
+        "mint_sealed"    { return "M (New seal)" }
+        "near_mint"      { return "NM" }
+        "very_good_plus" { return "VG+" }
+        "very_good"      { return "VG" }
+        "good_plus"      { return "G+" }
+        "good"           { return "G" }
+        "fair"           { return "F" }
+        "poor"           { return "P" }
+        default          { return "M (New seal)" }
+    }
+}
+
+function Get-StatusDisplayEn {
+    param([string]$Code)
+    if ($Code -eq "in_stock") { return "In Stock" }
+    if ($Code -eq "pre-order") { return "Pre-order" }
+    return "Out of Stock"
+}
+
+function Get-DescriptiveImageAlt {
+    param($Item)
+    $lq = [char]0x201C
+    $rq = [char]0x201D
+    $title  = ([string]$Item.t).Trim()
+    $artist = ([string]$Item.a).Trim()
+    $isVA   = ($artist -match '^(?i)(nhiều nghệ sĩ|nhiều ca sĩ|various artists)$')
+    $artBit = if (-not $isVA -and $artist) { " của $artist" } else { "" }
+    $firstTrack = ""
+    if ($Item.PSObject.Properties['tracklist'] -and $Item.tracklist -and $Item.tracklist.Count -gt 0) {
+        $ft = ([string]$Item.tracklist[0]).Trim()
+        if ($ft -and $ft.Length -le 45) { $firstTrack = " (gồm bài hát $ft)" }
+    }
+
+    if ($Item.category -eq "vinyl") {
+        $vc = if ($Item.PSObject.Properties['vc'] -and $Item.vc) { [string]$Item.vc } else { "Black" }
+        $w  = if ($Item.PSObject.Properties['w'] -and $Item.w) { [string]$Item.w } else { "180g" }
+        $discLook = if ($vc -match '(?i)^color') {
+            "phôi đĩa màu $vc nổi bật cùng mặt bìa giấy mỹ thuật sắc nét"
+        } else {
+            "thiết kế cổ điển, mặt bìa màu trầm tinh tế và phôi đĩa đen $w"
+        }
+        $scene = switch ($Item.g) {
+            "bolero_golden_oldies"      { "họa tiết hoài niệm, đặt trên bàn gỗ phong cách vintage dưới ánh đèn vàng ấm" }
+            "love_songs_1954_1975"      { "phong vị phòng trà xưa thanh lịch, đặt bên mâm đĩa than trong ánh sáng ấm áp, gợi cảm xúc lắng đọng" }
+            "vietnamese_pop_modern"     { "phong cách thẩm mỹ đương đại, đặt gọn trên kệ gỗ tối giản trong không gian phòng nghe sáng tự nhiên" }
+            "jazz_vocal"                { "phong cách jazz cổ điển sang trọng, đặt trên bàn gỗ trầm dưới ánh đèn dịu gợi không khí thư giãn đêm muộn" }
+            "audiophile_reference"      { "thiết kế chuẩn mực audiophile tinh tế, đặt cạnh mâm đĩa than trong phòng nghe ấm cúng" }
+            "instrumental"              { "màu sắc trang nhã, đặt trên mặt gỗ mộc bên tách trà ấm gợi cảm giác tĩnh tại" }
+            "classic_soundtrack"        { "bìa minh họa nghệ thuật giàu chất điện ảnh, đặt nổi bật trên nền gỗ ấm áp" }
+            default                     { "họa tiết hoài niệm, đặt trên bàn gỗ phong cách vintage dưới ánh sáng ấm dịu" }
+        }
+        return "Đĩa than ${lq}$title${rq}$artBit$firstTrack với $discLook, $scene. Sản phẩm được phân phối bởi Shop Hue Sound Express phù hợp cho người yêu nhạc vinyl, thích sưu tầm và tìm kiếm trải nghiệm nghe nhạc mộc mạc, chân thật."
+    }
+    elseif ($Item.category -eq "cd") {
+        return "Đĩa CD ${lq}$title${rq}$artBit$firstTrack với vỏ hộp chỉnh chu, bìa in sắc nét phong cách cổ điển, đặt trên mặt bàn gỗ ấm áp trong phòng nghe nhạc tại gia. Sản phẩm được phân phối bởi Shop Hue Sound Express phù hợp cho người yêu âm thanh hi-fi, thích sưu tầm bản thu chính hãng và tìm kiếm trải nghiệm nghe nhạc mộc mạc, chân thật."
+    }
+    elseif ($Item.category -eq "turntable") {
+        return "Máy hát đĩa than $title chính hãng $artist với thân máy hoàn thiện sắc sảo, mâm xoay và cần đọc cân đối, đặt trên kệ gỗ phòng nghe dưới ánh sáng ấm sang trọng. Sản phẩm được phân phối bởi Shop Hue Sound Express phù hợp cho người yêu nhạc vinyl và tìm kiếm trải nghiệm nghe nhạc mộc mạc, chân thật."
+    }
+    else {
+        return "Phụ kiện Analog Audio $title của $artist với thiết kế gọn gàng, chất liệu bền bỉ đặt cạnh mâm đĩa than trên bàn gỗ ấm áp. Sản phẩm được phân phối bởi Shop Hue Sound Express phù hợp cho người yêu nhạc vinyl, thích chăm sóc bộ sưu tập và tìm kiếm trải nghiệm nghe nhạc mộc mạc, chân thật."
+    }
+}
+
+function Get-ProductRelatedGuides {
+    param([string]$Category)
+    switch ($Category) {
+        "turntable" { return @("cach-chon-mam-than-dau-tien", "phan-biet-kim-mm-va-mc", "bao-quan-dia-than-thoi-tiet-viet-nam") }
+        "cd"        { return @("giai-thich-thang-goldmine-grading", "dong-goi-dia-than-chong-rach-mep-di-tinh", "bao-quan-dia-than-thoi-tiet-viet-nam") }
+        "accessory" { return @("bao-quan-dia-than-thoi-tiet-viet-nam", "dia-than-moi-co-can-rua-truoc-khi-nghe", "phan-biet-kim-mm-va-mc") }
+        "care"      { return @("dia-than-moi-co-can-rua-truoc-khi-nghe", "bao-quan-dia-than-thoi-tiet-viet-nam", "cach-chon-mam-than-dau-tien") }
+        default     { return @("bao-quan-dia-than-thoi-tiet-viet-nam", "dia-than-moi-co-can-rua-truoc-khi-nghe", "dong-goi-dia-than-chong-rach-mep-di-tinh") }
+    }
+}
+
 function Get-VinylFallbackSvg {
     param([string]$Title, [string]$Artist, [string]$Fmt, [string]$Uid = "vf1", [bool]$Hidden = $false)
     $tRaw = ([string]$Title).Trim()
@@ -811,6 +915,10 @@ foreach ($it in $allItems) {
     $peopleList = @(Get-ItemPeople -Item $it)
     if ($it.PSObject.Properties['people']) { $it.people = $peopleList }
     else { $it | Add-Member -NotePropertyName 'people' -NotePropertyValue $peopleList }
+
+    $altTxt = Get-DescriptiveImageAlt -Item $it
+    if ($it.PSObject.Properties['alt']) { $it.alt = $altTxt }
+    else { $it | Add-Member -NotePropertyName 'alt' -NotePropertyValue $altTxt }
 }
 
 # Sap xep uu tien san pham moi them len tren cung (giu nguyen thu tu cu)
@@ -1014,8 +1122,9 @@ foreach ($it in $allItems) {
         accessory_bundle_only = ($it.category -eq "accessory" -or $it.category -eq "care")
         url                   = $utmPageUrl
         canonical_url         = $pageUrl
-        image_url             = if ($it.img -match '^https?://') { $it.img } else { "$SiteBaseUrl/og-image.jpg" }
-        audio_preview_url     = if ($it.aud -match '^https?://') { $it.aud } else { "" }
+        image_url             = Resolve-AbsoluteMediaUrl -RawUrl $it.img -BaseUrl $SiteBaseUrl -Fallback "$SiteBaseUrl/og-image.jpg"
+        image_alt             = $it.alt
+        audio_preview_url     = Resolve-AbsoluteMediaUrl -RawUrl $it.aud -BaseUrl $SiteBaseUrl -Fallback ""
         zalo_url              = "https://zalo.me/0932313918"
         whatsapp_order_url    = $waUrl
     })
@@ -1055,7 +1164,9 @@ $sb = New-Object System.Text.StringBuilder
 [void]$sb.AppendLine("- **Positioning:** Chuyên phân phối trực tuyến **Analog Audio** chính hãng: Đĩa than (Vinyl LP), Đĩa CD/SACD, Máy hát đĩa than (Turntable), Phụ kiện & Dịch vụ Hue Sound Vinyl Care tại Hà Nội & giao hàng toàn quốc.")
 [void]$sb.AppendLine("- **Internal Codes (snake_case):** status (`in_stock`, `pre-order`, `out_of_stock`), condition (`mint_sealed`, `near_mint`, `very_good_plus`, `very_good`, `good_plus`, `good`, `fair`, `poor`), genre (`love_songs_1954_1975`, `bolero_golden_oldies`, `vietnamese_pop_modern`, `vietnamese_folk_patriotic`, `instrumental`, `jazz_vocal`, `audiophile_reference`, `rock_metal`, `pop_disco`, `classic_soundtrack`).")
 [void]$sb.AppendLine("- **Ordering & Consultation (Zalo / Hotline / WhatsApp):** 09323.13918 (https://zalo.me/0932313918 | https://wa.me/84932313918)")
-[void]$sb.AppendLine("- **Website:** $SiteBaseUrl/")
+[void]$sb.AppendLine("- **Website (VI / EN):** $SiteBaseUrl/ | $SiteBaseUrl/en/")
+[void]$sb.AppendLine("- **Collections Hub:** $SiteBaseUrl/bo-suu-tap/ | $SiteBaseUrl/en/bo-suu-tap/")
+[void]$sb.AppendLine("- **Guides & FAQs Hub:** $SiteBaseUrl/cam-nang/ | $SiteBaseUrl/en/cam-nang/")
 [void]$sb.AppendLine("")
 [void]$sb.AppendLine("## 2. Operational, Pricing & Quoting Policies")
 [void]$sb.AppendLine("- **Online-First Experience:** Giao hỏa tốc 2H nội thành Hà Nội & chuyển phát nhanh toàn quốc với quy chuẩn đóng gói 3 lớp chống rách mép (Seam Splits Prevention). Nếu khách có nhu cầu hẹn bàn giao trực tiếp, chuyển qua nhân sự tại Zalo 09323.13918.")
@@ -1119,10 +1230,12 @@ if ($GenerateProductPages) {
     $pRoot = Join-Path (Get-Location) "p"
     if (-not (Test-Path $pRoot)) { New-Item -ItemType Directory -Path $pRoot -Force | Out-Null }
 
+    $todayIso = (Get-Date).ToString("yyyy-MM-dd")
     $sm = New-Object System.Text.StringBuilder
     [void]$sm.AppendLine('<?xml version="1.0" encoding="UTF-8"?>')
-    [void]$sm.AppendLine('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-    [void]$sm.AppendLine("  <url><loc>$SiteBaseUrl/</loc><priority>1.0</priority></url>")
+    [void]$sm.AppendLine('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">')
+    [void]$sm.AppendLine("  <url><loc>$SiteBaseUrl/</loc><lastmod>$todayIso</lastmod><priority>1.0</priority><xhtml:link rel=`"alternate`" hreflang=`"vi`" href=`"$SiteBaseUrl/`"/><xhtml:link rel=`"alternate`" hreflang=`"en`" href=`"$SiteBaseUrl/en/`"/><xhtml:link rel=`"alternate`" hreflang=`"x-default`" href=`"$SiteBaseUrl/`"/></url>")
+    [void]$sm.AppendLine("  <url><loc>$SiteBaseUrl/en/</loc><lastmod>$todayIso</lastmod><priority>0.95</priority><xhtml:link rel=`"alternate`" hreflang=`"vi`" href=`"$SiteBaseUrl/`"/><xhtml:link rel=`"alternate`" hreflang=`"en`" href=`"$SiteBaseUrl/en/`"/><xhtml:link rel=`"alternate`" hreflang=`"x-default`" href=`"$SiteBaseUrl/`"/></url>")
 
     $accLookup = @($allItems | Where-Object { $_.category -eq "accessory" -or $_.category -eq "care" })
     $vinylLookup = @($allItems | Where-Object { $_.category -eq "vinyl" -and $_.s -eq "in_stock" })
@@ -1191,7 +1304,10 @@ if ($GenerateProductPages) {
         }) -join "`n          "
         $pageUrl = "$SiteBaseUrl/p/$($it.slug)/"
         $shareUtmUrl = "${pageUrl}?utm_source=share&utm_medium=referral&utm_campaign=product_share"
-        $ogImg = if ($it.img -match '^https?://') { $it.img } else { "$SiteBaseUrl/og-image.jpg" }
+        $ogImg = Resolve-OgImageUrl -RawUrl $it.img -BaseUrl $SiteBaseUrl
+        $prodImgSrc = Resolve-MediaSrc -RawUrl $it.img -RelPrefix "../../"
+        $prodAudSrc = Resolve-MediaSrc -RawUrl $it.aud -RelPrefix "../../"
+        $altEsc = Escape-Html $it.alt
 
         $trackHtml = ""
         if ($it.tracklist -and $it.tracklist.Count -gt 0) {
@@ -1204,9 +1320,18 @@ if ($GenerateProductPages) {
             $specHtml = "<section class='box'><h2>Thông số nổi bật</h2><ul class='tracks'>$li</ul></section>"
         }
         $audioHtml = ""
-        if ($it.aud -match '^https?://') {
-            $audioHtml = "<div class='audio-box'><div class='small'>Nghe thử 30s: <strong>$(Escape-Html $it.aud_track)</strong></div><audio controls preload='none' src='$(Escape-Html $it.aud)' style='width:100%;margin-top:8px;'></audio></div>"
+        if ($prodAudSrc) {
+            $audioHtml = "<div class='audio-box'><div class='small'>Nghe thử 30s: <strong>$(Escape-Html $it.aud_track)</strong></div><audio controls preload='none' src='$(Escape-Html $prodAudSrc)' style='width:100%;margin-top:8px;'></audio></div>"
         }
+
+        $relGuideSlugs = Get-ProductRelatedGuides -Category $it.category
+        $relGuideCards = ($relGuideSlugs | ForEach-Object {
+            $gm = $guideMeta | Where-Object { $_.slug -eq $_ } | Select-Object -First 1
+            if ($gm) {
+                "<a class='up-card' href='../../cam-nang/$($gm.slug)/'><strong>$(Escape-Html $gm.title)</strong><span>Đọc cẩm nang →</span></a>"
+            }
+        }) -join ""
+        $relGuidesBoxHtml = if ($relGuideCards) { "<section class='box'><h2>📖 Cẩm nang Analog Audio &amp; Hue Sound Vinyl Care liên quan</h2><div class='up-grid'>$relGuideCards</div></section>" } else { "" }
 
         $upsellItems = @()
         if ($it.category -eq "turntable") { $upsellItems = $accLookup | Where-Object { $_.sku -in @("ACC-AQ-CARBON","ACC-AT607A","ACC-SCALE-01","CARE-SETUP-01") } | Select-Object -First 3 }
@@ -1361,19 +1486,45 @@ if ($GenerateProductPages) {
   <meta name="keywords" content="$kwEsc">
   <meta name="theme-color" content="#E8D9B6">
   <link rel="canonical" href="$pageUrl">
+  <link rel="alternate" hreflang="vi" href="$pageUrl">
+  <link rel="alternate" hreflang="x-default" href="$pageUrl">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23EADBB8'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23B5541F' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23C99A2E' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23B5541F'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta property="og:site_name" content="Hue Sound Express">
+  <meta property="og:locale" content="vi_VN">
   <meta property="og:title" content="$seoTitleEsc – $priceFmt | Hue Sound Express">
   <meta property="og:description" content="$descEsc">
   <meta property="og:image" content="$ogImg">
+  <meta property="og:image:alt" content="$altEsc">
   <meta property="og:url" content="$pageUrl">
   <meta property="og:type" content="product">
+  <meta property="product:price:amount" content="$($it.p)">
+  <meta property="product:price:currency" content="VND">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$seoTitleEsc – $priceFmt | Hue Sound Express">
+  <meta name="twitter:description" content="$descEsc">
+  <meta name="twitter:image" content="$ogImg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": ["MusicStore", "Organization"],
+        "@id": "$SiteBaseUrl/#organization",
+        "name": "Hue Sound Express",
+        "alternateName": "Hue Sound Vinyl Care",
+        "url": "$SiteBaseUrl/",
+        "logo": "$SiteBaseUrl/og-image.jpg",
+        "telephone": "+84932313918",
+        "sameAs": [
+          "https://www.facebook.com/HueSoundExpress",
+          "https://www.instagram.com/huesoundexpress/",
+          "https://zalo.me/0932313918",
+          "https://wa.me/84932313918"
+        ]
+      },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -1386,11 +1537,17 @@ if ($GenerateProductPages) {
         "@type": "Product",
         "name": "$(Escape-JsonStr "$seoPrefix$($it.a) - $($it.t)")",
         "sku": "$(Escape-JsonStr $it.sku)",
+        "mpn": "$(Escape-JsonStr $it.sku)",
         "category": "$(Escape-JsonStr "$catLabel / $genreDisplay")",
         "keywords": "$(Escape-JsonStr $kwJoined)",
         "image": "$ogImg",
         "description": "$(Escape-JsonStr $fullDescRaw)",
         "brand": { "@type": "Brand", "name": "$(Escape-JsonStr $(if ($it.l) { $it.l } else { 'Hue Sound Express' }))" },$weightJsonProp
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "Nghệ sĩ / Thương hiệu", "value": "$(Escape-JsonStr $it.a)" },
+          { "@type": "PropertyValue", "name": "Định dạng", "value": "$(Escape-JsonStr $it.f)" },
+          { "@type": "PropertyValue", "name": "Tình trạng (Goldmine)", "value": "$(Escape-JsonStr $condVi)" }
+        ],
         "offers": {
           "@type": "Offer",
           "priceCurrency": "VND",
@@ -1399,6 +1556,7 @@ if ($GenerateProductPages) {
           "itemCondition": "$schemaCond",
           "availability": "$schemaAvail",
           "url": "$pageUrl",
+          "seller": { "@id": "$SiteBaseUrl/#organization" },
           "shippingDetails": {
             "@type": "OfferShippingDetails",
             "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "VN" },
@@ -1518,7 +1676,7 @@ if ($GenerateProductPages) {
     </nav>
     <div class="hero">
       <div class="cover">
-        $(if ($it.img -match '^https?://') { "<img src='$(Escape-Html $it.img)' alt='$seoTitleEsc' onerror=`"this.style.display='none';this.nextElementSibling.style.display='flex';`">$(Get-VinylFallbackSvg -Title $it.t -Artist $it.a -Fmt $it.f -Uid "p$($it.id)" -Hidden $true)" } else { Get-VinylFallbackSvg -Title $it.t -Artist $it.a -Fmt $it.f -Uid "p$($it.id)" -Hidden $false })
+        $(if ($prodImgSrc) { "<img src='$(Escape-Html $prodImgSrc)' alt='$altEsc' loading='lazy' decoding='async' onerror=`"this.style.display='none';this.nextElementSibling.style.display='flex';`">$(Get-VinylFallbackSvg -Title $it.t -Artist $it.a -Fmt $it.f -Uid "p$($it.id)" -Hidden $true)" } else { Get-VinylFallbackSvg -Title $it.t -Artist $it.a -Fmt $it.f -Uid "p$($it.id)" -Hidden $false })
       </div>
       <div>
         <div class="badge-row">
@@ -1553,6 +1711,7 @@ if ($GenerateProductPages) {
     $faqBoxHtml
     $upsellHtml
     $relColsHtml
+    $relGuidesBoxHtml
     <section class="box">
       <h2>Từ khóa &amp; Chủ đề liên quan</h2>
       <div class="kw-cloud">$(($it.kw | Select-Object -First 14 | ForEach-Object { "<a class='kw-chip' href='../../?cat=$catParam&q=$([Uri]::EscapeDataString($_))'>$(Escape-Html $_)</a>" }) -join "")</div>
@@ -1601,7 +1760,7 @@ if ($GenerateProductPages) {
 </html>
 "@
         [System.IO.File]::WriteAllText((Join-Path $dir "index.html"), $html, $utf8NoBom)
-        [void]$sm.AppendLine("  <url><loc>$pageUrl</loc><priority>0.8</priority></url>")
+        [void]$sm.AppendLine("  <url><loc>$pageUrl</loc><lastmod>$todayIso</lastmod><priority>0.8</priority></url>")
 
         if ($it.legacy_slug -and ($it.legacy_slug -ne $it.slug)) {
             $oldDir = Join-Path $pRoot $it.legacy_slug
@@ -1643,174 +1802,6 @@ if ($GenerateProductPages) {
         } catch {}
     }
 
-    foreach ($col in $collectionMeta) {
-        $cDir = Join-Path $colRoot $col.slug
-        if (-not (Test-Path $cDir)) { New-Item -ItemType Directory -Path $cDir -Force | Out-Null }
-        $cUrl = "$SiteBaseUrl/bo-suu-tap/$($col.slug)/"
-        $cTitleEsc = Escape-Html $col.title
-        $cDescEsc  = Escape-Html $col.desc
-
-        $shown = @($colShownMap[$col.slug])
-
-        $itemCardsHtml = ($shown | ForEach-Object {
-            $fbUid = "c$($col.utm.Substring(0,[Math]::Min(6,$col.utm.Length)))$($_.id)"
-            $imgTag = if ($_.img -match '^https?://') { "<img src='$(Escape-Html $_.img)' alt='$(Escape-Html "$($_.a) - $($_.t)")' loading='lazy' onerror=`"this.style.display='none';this.nextElementSibling.style.display='flex';`">$(Get-VinylFallbackSvg -Title $_.t -Artist $_.a -Fmt $_.f -Uid $fbUid -Hidden $true)" } else { Get-VinylFallbackSvg -Title $_.t -Artist $_.a -Fmt $_.f -Uid $fbUid -Hidden $false }
-            $pTxt = if ($_.p -gt 0) { "$($_.p.ToString('N0')) đ" } else { "Liên hệ" }
-            $oldTxt = if ($_.p_orig -gt $_.p -and $_.p -gt 0) { "<span class='old'>$($_.p_orig.ToString('N0')) đ</span>" } else { "" }
-            $prodLink = "../../p/$($_.slug)/"
-            $wTag = if ($_.PSObject.Properties['w'] -and $_.w) { " • $(Escape-Html $_.w)" } else { "" }
-            "<a class='prod-card' href='$prodLink'><div class='thumb'>$imgTag</div><div class='p-body'><div class='p-title'>$(Escape-Html $_.t)</div><div class='p-art'>$(Escape-Html $_.a)</div><div class='p-meta'>$(Escape-Html (Get-CondDisplayVi $_.cond)) • $(Escape-Html (Get-StatusDisplayVi $_.s))$wTag</div><div class='p-price'>$oldTxt <strong>$pTxt</strong></div></div></a>"
-        }) -join ""
-
-        $listJson = ($shown | Select-Object -First 15 | ForEach-Object -Begin { $pos = 1 } -Process {
-            $u = "$SiteBaseUrl/p/$($_.slug)/"
-            "{ `"@type`": `"ListItem`", `"position`": $pos, `"url`": `"$u`", `"name`": `"$(Escape-JsonStr "$($_.a) - $($_.t)")`" }"
-            $pos++
-        }) -join ",`n      "
-
-        $otherColsHtml = ($collectionMeta | Where-Object { $_.slug -ne $col.slug } | ForEach-Object {
-            "<a class='col-chip' href='../$($_.slug)/'>$(Escape-Html $_.title)</a>"
-        }) -join ""
-
-        $colDisc = [int]$col.disc
-        $comboBannerHtml = ""
-        $colCtaHtml = @"
-        <a class="btn" href="https://zalo.me/0932313918" target="_blank" rel="noopener noreferrer">💬 Đặt Bộ Sưu Tập (-$colDisc%) qua Zalo (09323.13918)</a>
-        <a class="btn btn-wa" href="https://wa.me/84932313918?text=$([Uri]::EscapeDataString("Chào Hue Sound Express, mình muốn đặt ưu đãi giảm $colDisc% khi mua cùng Bộ sưu tập $($col.short) ($cUrl)."))" target="_blank" rel="noopener noreferrer">💬 Đặt qua WhatsApp</a>
-"@
-        if ($col.slug -eq "bo-suu-tap-quynh-anh-bk-production" -and $shown.Count -gt 0) {
-            $sumOrig = 0
-            foreach ($ci in $shown) { $sumOrig += [int]$ci.p_orig }
-            $comboFinal = [int][Math]::Round($sumOrig * 0.92)
-            $comboSave = $sumOrig - $comboFinal
-            $comboSkus = ($shown | ForEach-Object { $_.sku }) -join ","
-            $comboTitles = ($shown | ForEach-Object { $_.t }) -join ", "
-            $comboMsg = "Chào Hue Sound Express, mình muốn đặt Full Combo $($shown.Count) đĩa than Bộ sưu tập Quỳnh Anh – BK Production (giảm 8% còn $($comboFinal.ToString('N0')) đ): $comboTitles."
-            $comboWaUrl = "https://wa.me/84932313918?text=$([Uri]::EscapeDataString($comboMsg))"
-            $comboBannerHtml = "<div style='margin:0 0 14px;padding:14px 16px;border-radius:12px;background:rgba(181,84,31,.11);border:1px solid rgba(181,84,31,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;'><div><div style='font-size:12px;font-weight:800;color:#8C3A12;text-transform:uppercase;letter-spacing:.04em;'>🎁 Ưu đãi Bộ sưu tập Quỳnh Anh – BK Production (Giảm 8%)</div><div style='font-size:12.5px;color:#6F5139;margin-top:2px;'>Ưu đãi giảm ngay <strong>8%</strong> khi mua cùng trọn bộ $($shown.Count) đĩa than Quỳnh Anh • Tổng niêm yết <span style='text-decoration:line-through;'>$($sumOrig.ToString('N0')) đ</span> (Tiết kiệm <strong>-$($comboSave.ToString('N0')) đ</strong>)</div></div><div style='font-size:22px;font-weight:800;color:#B5541F;'>$($comboFinal.ToString('N0')) đ</div></div>"
-            $colCtaHtml = @"
-        <a class="btn" href="../../?combo=$([Uri]::EscapeDataString($comboSkus))">+ Thêm Full Combo $($shown.Count) đĩa (-8%) vào Giỏ / Báo giá</a>
-        <a class="btn" href="https://zalo.me/0932313918" target="_blank" rel="noopener noreferrer" style="background:#0068FF;">💬 Đặt Bộ Sưu Tập (-8%) qua Zalo</a>
-        <a class="btn btn-wa" href="$comboWaUrl" target="_blank" rel="noopener noreferrer">💬 Đặt qua WhatsApp</a>
-"@
-        } else {
-            $comboBannerHtml = "<div style='margin:0 0 14px;padding:13px 16px;border-radius:12px;background:rgba(181,84,31,.10);border:1px solid rgba(181,84,31,.32);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;'><div><div style='font-size:12px;font-weight:800;color:#8C3A12;text-transform:uppercase;letter-spacing:.04em;'>🎁 Ưu đãi Bộ sưu tập $(Escape-Html $col.short) – Giảm ngay $colDisc%</div><div style='font-size:12.5px;color:#6F5139;margin-top:2px;'>Áp dụng giảm thêm <strong>$colDisc%</strong> khi mua combo từ 2 đĩa trở lên trong Bộ sưu tập này • Inbox Zalo 09323.13918 để được phối chọn &amp; xuất báo giá nhanh.</div></div><div style='font-size:20px;font-weight:800;color:#B5541F;'>-$colDisc%</div></div>"
-        }
-
-        $colDataJson = ([PSCustomObject]@{
-            slug  = [string]$col.slug
-            short = [string]$col.short
-            title = [string]$col.title
-            desc  = [string]$col.desc
-            disc  = [int]$colDisc
-            count = [int]$shown.Count
-        } | ConvertTo-Json -Compress)
-
-        $cHtml = @"
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>$cTitleEsc | Hue Sound Express</title>
-  <meta name="description" content="$cDescEsc">
-  <meta name="theme-color" content="#E8D9B6">
-  <link rel="canonical" href="$cUrl">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23EADBB8'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23B5541F' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23C99A2E' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23B5541F'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Hue Sound Express", "item": "$SiteBaseUrl/" },
-          { "@type": "ListItem", "position": 2, "name": "Bộ sưu tập Analog Audio", "item": "$SiteBaseUrl/" },
-          { "@type": "ListItem", "position": 3, "name": "$(Escape-JsonStr $col.title)", "item": "$cUrl" }
-        ]
-      },
-      {
-        "@type": "CollectionPage",
-        "name": "$(Escape-JsonStr $col.title)",
-        "description": "$(Escape-JsonStr $col.desc)",
-        "url": "$cUrl",
-        "mainEntity": {
-          "@type": "ItemList",
-          "numberOfItems": $($shown.Count),
-          "itemListElement": [
-      $listJson
-          ]
-        }
-      }
-    ]
-  }
-  </script>
-  <style>
-    :root { --copper:#B5541F; --copper-dark:#7E3210; --ink:#4A2312; --muted:#6F5139; --card:rgba(250,242,222,.85); --border:rgba(142,66,24,.27); --sans:"Montserrat",system-ui,sans-serif; --serif:"Lora",Georgia,serif; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:var(--sans); color:var(--ink); line-height:1.6; background:radial-gradient(ellipse at 50% 18%, #F4E9CC 0%, #E7D5AE 44%, #C5AC7E 85%, #AA9062 100%); background-attachment:fixed; padding:24px 16px 64px; }
-    .wrap { max-width:1040px; margin:0 auto; }
-    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
-    .back { color:var(--copper-dark); text-decoration:none; font-size:13px; font-weight:600; background:var(--card); border:1px solid var(--border); padding:8px 14px; border-radius:99px; }
-    .hero-col { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:24px; margin-bottom:18px; }
-    h1 { font-family:var(--serif); font-size:26px; color:var(--ink); margin-bottom:8px; }
-    .hero-col p { font-size:14px; color:var(--muted); margin-bottom:14px; }
-    .cta-bar { display:flex; flex-wrap:wrap; gap:9px; }
-    .btn { text-decoration:none; padding:9px 15px; border-radius:10px; font-weight:600; font-size:13px; color:#FFF7E8; background:linear-gradient(135deg,#DC8644,#B85922,#8C3A12); }
-    .btn-wa { background:#25D366; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; margin-bottom:22px; }
-    .prod-card { text-decoration:none; background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; color:var(--ink); display:flex; flex-direction:column; transition:all .2s; }
-    .prod-card:hover { transform:translateY(-3px); border-color:var(--copper); }
-    .thumb { aspect-ratio:1/1; background:#E7D5AE; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-    .thumb img { width:100%; height:100%; object-fit:cover; }
-    .thumb .fb { font-weight:800; color:var(--copper); font-size:13px; }
-    .p-body { padding:12px; display:flex; flex-direction:column; gap:4px; }
-    .p-title { font-family:var(--serif); font-weight:600; font-size:14.5px; line-height:1.3; }
-    .p-art { font-size:12.5px; font-weight:600; color:var(--copper-dark); }
-    .p-meta { font-size:11px; color:var(--muted); }
-    .p-price { margin-top:4px; font-size:14px; color:var(--copper); }
-    .p-price .old { font-size:11.5px; color:var(--muted); text-decoration:line-through; margin-right:5px; }
-    .box { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin-bottom:16px; }
-    .box h2 { font-family:var(--serif); font-size:17px; color:var(--copper-dark); margin-bottom:10px; }
-    .col-chips { display:flex; flex-wrap:wrap; gap:8px; }
-    .col-chip { text-decoration:none; font-size:12px; font-weight:600; color:var(--ink); background:rgba(255,251,240,.85); border:1px solid var(--border); padding:6px 12px; border-radius:99px; }
-    .col-chip:hover { border-color:var(--copper); color:var(--copper-dark); }
-    footer { text-align:center; font-size:12px; color:var(--muted); margin-top:20px; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="../../">← Quay lại Phòng Nghe Số Hue Sound Express</a>
-      <span style="font-weight:800;font-size:13px;color:var(--copper);">BỘ SƯU TẬP ANALOG AUDIO</span>
-    </div>
-    <header class="hero-col">
-      <h1>$cTitleEsc</h1>
-      <p>$cDescEsc Hiển thị <strong>$($shown.Count)</strong> sản phẩm tuyển chọn (tự động cập nhật khi có đĩa mới).</p>
-      $comboBannerHtml
-      <div class="cta-bar">
-$colCtaHtml
-      </div>
-    </header>
-    <section class="grid">$itemCardsHtml</section>
-    <section class="box">
-      <h2>✨ Khám phá các Bộ Sưu Tập Analog Audio khác</h2>
-      <div class="col-chips">$otherColsHtml</div>
-    </section>
-    <footer>© 2026 Hue Sound Express – Where sound finds its color • Analog Audio • Hotline/Zalo: 09323.13918</footer>
-  </div>
-  <script>window.HSE_COLLECTION_DATA = $colDataJson;</script>
-  <script src="../../assets/hse-i18n.js?v=20261205"></script>
-</body>
-</html>
-"@
-        [System.IO.File]::WriteAllText((Join-Path $cDir "index.html"), $cHtml, $utf8NoBom)
-        [void]$sm.AppendLine("  <url><loc>$cUrl</loc><priority>0.9</priority></url>")
-    }
-
     # Bao cao tu dong phan phoi san pham moi vao Nhom & Bo Suu Tap
     $newItemsAdded = @($allItems | Where-Object { $prevSkus.Count -gt 0 -and (-not $prevSkus.Contains($_.sku)) })
     $reportSb = New-Object System.Text.StringBuilder
@@ -1847,170 +1838,17 @@ $colCtaHtml
     }
     [System.IO.File]::WriteAllText($snapPath, ($snapObj | ConvertTo-Json -Depth 3), $utf8NoBom)
 
-    # 6. SINH 6 BAI VIET TINH CAM NANG ANALOG AUDIO (/cam-nang/<slug>/index.html)
-    $guideRoot = Join-Path (Get-Location) "cam-nang"
-    if (-not (Test-Path $guideRoot)) { New-Item -ItemType Directory -Path $guideRoot -Force | Out-Null }
 
-    $guideDefs = @(
-        @{
-            slug = "bao-quan-dia-than-thoi-tiet-viet-nam"; utm = "guide_bao_quan_dia_than"
-            title = "Cách bảo quản đĩa than với thời tiết nóng ẩm ở Việt Nam"
-            desc = "Hướng dẫn chi tiết từ Hue Sound Vinyl Care về cách chống mốc bìa, chống cong vênh và giữ rãnh đĩa than bền đẹp hàng chục năm trong khí hậu nhiệt đới gió mùa Việt Nam."
-            body = "<p>Khí hậu Việt Nam đặc trưng bởi <strong>mùa hè nắng nóng trên 38°C</strong> và <strong>mùa nồm ẩm miền Bắc có lúc vượt 85–90%</strong>. Đây là hai kẻ thù lớn nhất khiến đĩa than (Vinyl LP) bị cong vênh phôi PVC và mốc loang bìa giấy.</p><h2>1. Kiểm soát nhiệt độ &amp; độ ẩm phòng nghe</h2><ul><li><strong>Độ ẩm lý tưởng:</strong> duy trì trong khoảng <strong>45% – 55%</strong> bằng máy hút ẩm hoặc điều hòa chế độ Dry vào mùa nồm.</li><li><strong>Nhiệt độ an toàn:</strong> giữ dưới 30°C, tuyệt đối tránh đặt kệ đĩa cạnh cửa sổ nắng chiếu trực tiếp hoặc gần ampli đèn tỏa nhiệt mạnh.</li></ul><h2>2. Luôn xếp đĩa thẳng đứng &amp; nâng cấp bao lót</h2><ul><li>Xếp đĩa thẳng đứng như xếp sách, không xếp chồng ngang quá 3 đĩa để tránh lực nén gây cong vênh rãnh đĩa.</li><li>Thay thế túi giấy nguyên bản bằng <strong>túi lót chống tĩnh điện (Anti-Static Inner Sleeve)</strong> và bọc áo nilon ngoài để tránh mốc bìa giấy.</li></ul><h2>3. Vệ sinh định kỳ bằng chổi Carbon &amp; rửa siêu âm</h2><p>Trước mỗi lần hạ kim, lướt nhẹ chổi sợi Carbon 2–3 vòng để triệt tiêu bụi mịn và tĩnh điện. Với đĩa lâu ngày, sử dụng <strong>dịch vụ rửa đĩa siêu âm tại Hue Sound Vinyl Care</strong>.</p>"
-            related = @($accLookup | Where-Object { $_.sku -in @("ACC-SLEEVE-50","ACC-AQ-CARBON","CARE-ULTRASONIC-01") }) + @($vinylLookup | Select-Object -First 3)
-        },
-        @{
-            slug = "dia-than-moi-co-can-rua-truoc-khi-nghe"; utm = "guide_rua_dia_than_moi"
-            title = "Đĩa than mới mua (Mới 100% / New Seal) có cần rửa trước khi nghe không?"
-            desc = "Giải đáp thắc mắc phổ biến nhất của người chơi Analog Audio: Vì sao đĩa than nguyên seal vừa bóc vẫn có tiếng nổ lách tách và cách xử lý chuẩn Hue Sound Vinyl Care."
-            body = "<p>Rất nhiều người mới chơi bất ngờ khi bóc một chiếc đĩa than <strong>Mới 100% (M / New Seal)</strong> nhưng đặt lên mâm vẫn nghe vài tiếng nổ lách tách nhẹ. Nguyên nhân đến từ quy trình ép đĩa tại nhà máy:</p><h2>1. Hai nguyên nhân đĩa mới vẫn bám bụi vi mô</h2><ul><li><strong>Lớp chất tách khuôn (Mold Release Compound):</strong> một lượng nhỏ dầu/sáp công nghiệp giúp tách đĩa PVC khỏi khuôn ép vẫn có thể sót lại dưới đáy rãnh sâu.</li><li><strong>Bụi giấy &amp; tĩnh điện:</strong> trong quá trình đóng gói bằng túi giấy thô và vận chuyển đường dài, ma sát tạo ra tĩnh điện hút vụn giấy vào mặt đĩa.</li></ul><h2>2. Quy trình 2 bước chuẩn trước lần nghe đầu tiên</h2><ol><li><strong>Cơ bản tại nhà:</strong> Quét sạch mặt đĩa bằng chổi sợi Carbon chống tĩnh điện (AudioQuest) và thay ngay bằng túi lót chống tĩnh điện mới.</li><li><strong>Chuẩn Audiophile:</strong> Rửa đĩa bằng máy rửa siêu âm (Ultrasonic Cleaning) giúp đẩy sạch 100% lớp dầu khuôn ép, làm nền âm tĩnh lặng và kéo dài tuổi thọ đầu kim.</li></ol>"
-            related = @($accLookup | Where-Object { $_.sku -in @("CARE-ULTRASONIC-01","ACC-AQ-CARBON","ACC-SLEEVE-50","ACC-AT607A") }) + @($vinylLookup | Select-Object -First 2)
-        },
-        @{
-            slug = "dong-goi-dia-than-chong-rach-mep-di-tinh"; utm = "guide_dong_goi_3_lop"
-            title = "Đóng gói đĩa than gửi đi tỉnh có sợ cong vênh hay rách mép (Seam Splits) không?"
-            desc = "Quy chuẩn đóng gói 3 lớp Seam Splits Prevention độc quyền tại Hue Sound Express giúp bảo vệ góc bìa và phôi đĩa than an toàn tuyệt đối khi vận chuyển toàn quốc."
-            body = "<p>Nỗi lo lớn nhất khi mua đĩa than online ở xa là tình trạng <strong>rách mép bìa (Seam Splits)</strong> do phôi đĩa bên trong trượt mạnh khi vận chuyển, hoặc <strong>gãy góc bìa</strong> do hộp đóng gói mỏng.</p><h2>Quy chuẩn đóng gói 3 lớp tại Hue Sound Express</h2><ol><li><strong>Lớp 1 – Cố định &amp; chống sốc:</strong> Bọc đĩa trong nhiều lớp xốp nổ dày, chèn đệm cố định để phôi đĩa không bị xê dịch va đập vào mép bìa.</li><li><strong>Lớp 2 – Tấm bìa carton cứng bảo vệ 4 góc:</strong> Ép kẹp hai mặt bằng bìa carton cứng kích thước lớn hơn bìa đĩa giúp phân tán lực khi va chạm.</li><li><strong>Lớp 3 – Hộp Mailer 12-inch chuyên dụng:</strong> Đóng trong hộp carton 5 lớp chuyên biệt cho đĩa than, dán nhãn hàng dễ vỡ và hỗ trợ đổi trả miễn phí trong 7 ngày nếu phát sinh sự cố vận chuyển.</li></ol>"
-            related = @($vinylLookup | Select-Object -First 4) + @($accLookup | Where-Object { $_.sku -in @("ACC-SLEEVE-50","ACC-AQ-CARBON") })
-        },
-        @{
-            slug = "cach-chon-mam-than-dau-tien"; utm = "guide_chon_mam_than"
-            title = "Cách chọn mâm đĩa than (Turntable) đầu tiên cho người mới bắt đầu"
-            desc = "Cẩm nang chọn mua máy hát đĩa than đầu tiên: phân biệt truyền động Belt-Drive vs Direct-Drive, Phono tích hợp, Bluetooth và ngân sách hợp lý."
-            body = "<p>Bước vào thế giới <strong>Analog Audio</strong> rất đơn giản nếu bạn nắm vững 4 tiêu chí chọn mâm than đầu tiên:</p><h2>1. Tránh xa các máy hát vali giá rẻ không chỉnh được lực tì kim</h2><p>Các máy hát vali không có đối trọng (Counterweight) thường đè lực kim quá nặng (5–6 gram), rất nhanh làm mòn rãnh đĩa quý.</p><h2>2. Ưu tiên mâm có Phono Preamp tích hợp (Built-in Phono)</h2><p>Chọn mâm tích hợp sẵn Phono giúp bạn cắm thẳng vào loa active / loa Bluetooth có cổng AUX/RCA là nghe được ngay, sau này vẫn dễ nâng cấp Phono rời.</p><h2>3. Belt-Drive hay Direct-Drive?</h2><ul><li><strong>Belt-Drive (dây curoa):</strong> cách ly rung động motor cực tốt, nền âm êm ấm — lựa chọn hàng đầu cho nghe nhạc gia đình và Audiophile.</li><li><strong>Direct-Drive (truyền động trực tiếp):</strong> tốc độ ổn định tức thì, bền bỉ.</li></ul><p><em>Lưu ý: Giảm giá phụ kiện khi mua cùng đĩa than / mâm than — inbox Zalo 09323.13918 để được tư vấn combo tối ưu.</em></p>"
-            related = @($ttLookup) + @($accLookup | Where-Object { $_.sku -in @("ACC-SCALE-01","CARE-SETUP-01") })
-        },
-        @{
-            slug = "phan-biet-kim-mm-va-mc"; utm = "guide_kim_mm_mc"
-            title = "Phân biệt kim đĩa than MM và MC – Nên chọn loại nào cho dàn Analog Audio?"
-            desc = "So sánh chi tiết cấu tạo, chất âm, chi phí thay mũi kim và yêu cầu phối ghép Phono giữa kim Moving Magnet (MM) và Moving Coil (MC)."
-            body = "<p>Đầu kim (Cartridge) là trái tim chuyển đổi rung động trong rãnh đĩa thành tín hiệu âm thanh. Có hai chuẩn phổ biến nhất là <strong>MM</strong> và <strong>MC</strong>:</p><h2>1. Kim MM (Moving Magnet – Nam châm động)</h2><ul><li><strong>Ưu điểm:</strong> Điện áp ra cao (3–5mV), tương thích mọi Phono tích hợp; <strong>thay riêng mũi kim (Stylus) rất dễ và tiết kiệm</strong>; chất âm dày ấm.</li><li><strong>Phù hợp:</strong> Người mới chơi đến trung cấp, nghe đa dạng từ Nhạc Việt trẻ, Tình khúc 1954–1975 đến Bolero, Jazz.</li></ul><h2>2. Kim MC (Moving Coil – Cuộn dây động)</h2><ul><li><strong>Ưu điểm:</strong> Khối lượng chuyển động siêu nhẹ giúp bắt chi tiết vi mô, dải cao tơi mịn và âm hình sân khấu 3D vượt trội.</li><li><strong>Lưu ý:</strong> Cần Phono Preamp hỗ trợ MC hoặc Step-up Transformer (SUT).</li></ul>"
-            related = @($ttLookup | Select-Object -First 3) + @($accLookup | Where-Object { $_.sku -in @("ACC-AT607A","ACC-SCALE-01","CARE-SETUP-01") })
-        },
-        @{
-            slug = "giai-thich-thang-goldmine-grading"; utm = "guide_goldmine_grading"
-            title = "Giải thích thang đánh giá tình trạng đĩa Goldmine Grading Standard (M, NM, VG+, VG...)"
-            desc = "Cách đọc hiểu chuẩn phân loại tình trạng đĩa than quốc tế Goldmine Grading Standard được áp dụng minh bạch trên toàn bộ sản phẩm tại Hue Sound Express."
-            body = "<p>Để đảm bảo minh bạch tuyệt đối khi mua đĩa than trực tuyến, <strong>Hue Sound Express</strong> áp dụng chuẩn quốc tế <strong>Goldmine Grading Standard</strong>:</p><ul><li><strong>Mới 100% (M / New Seal):</strong> Nguyên seal nhà sản xuất, chưa từng bóc mở hay hạ kim.</li><li><strong>NM (Near Mint):</strong> Gần như mới hoàn hảo, bề mặt đĩa bóng sạch, bìa nguyên vẹn.</li><li><strong>VG+ (Very Good Plus):</strong> Đĩa đã qua sử dụng cẩn thận, phát sạch không ảnh hưởng thưởng thức.</li><li><strong>VG (Very Good):</strong> Có tiếng lách tách nhẹ ở đoạn tĩnh, vẫn nghe mượt mà không vấp đĩa.</li><li><strong>G+ / G / F / P:</strong> Các cấp đĩa sưu tầm sâu, có dấu ấn thời gian rõ rệt.</li></ul>"
-            related = @($vinylLookup | Select-Object -First 6)
-        }
-    )
-
-    foreach ($gd in $guideDefs) {
-        $gDir = Join-Path $guideRoot $gd.slug
-        if (-not (Test-Path $gDir)) { New-Item -ItemType Directory -Path $gDir -Force | Out-Null }
-        $gUrl = "$SiteBaseUrl/cam-nang/$($gd.slug)/"
-        $gTitleEsc = Escape-Html $gd.title
-        $gDescEsc  = Escape-Html $gd.desc
-
-        $relCards = ($gd.related | Select-Object -First 6 | ForEach-Object {
-            $pStr = if ($_.p -gt 0) { "$($_.p.ToString('N0')) đ" } else { "Liên hệ" }
-            "<a class='up-card' href='../../p/$($_.slug)/'><strong>$(Escape-Html $_.t)</strong><small style='color:#6F5139;'>$(Escape-Html $_.a)</small><span>$pStr</span></a>"
-        }) -join ""
-
-        $otherLinks = ($guideMeta | Where-Object { $_.slug -ne $gd.slug } | ForEach-Object {
-            "<li><a href='../$($_.slug)/'>$(Escape-Html $_.title)</a></li>"
-        }) -join ""
-
-        $gHtml = @"
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>$gTitleEsc | Cẩm Nang Analog Audio – Hue Sound Express</title>
-  <meta name="description" content="$gDescEsc">
-  <meta name="theme-color" content="#E8D9B6">
-  <link rel="canonical" href="$gUrl">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23EADBB8'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23B5541F' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23C99A2E' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23B5541F'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Hue Sound Express", "item": "$SiteBaseUrl/" },
-          { "@type": "ListItem", "position": 2, "name": "Cẩm nang FAQ và giao vận", "item": "$SiteBaseUrl/?cat=guide" },
-          { "@type": "ListItem", "position": 3, "name": "$(Escape-JsonStr $gd.title)", "item": "$gUrl" }
-        ]
-      },
-      {
-        "@type": "Article",
-        "headline": "$(Escape-JsonStr $gd.title)",
-        "description": "$(Escape-JsonStr $gd.desc)",
-        "author": { "@type": "Organization", "name": "Hue Sound Express – Hue Sound Vinyl Care" },
-        "publisher": { "@type": "Organization", "name": "Hue Sound Express" },
-        "mainEntityOfPage": "$gUrl"
-      }
-    ]
-  }
-  </script>
-  <style>
-    :root { --copper:#B5541F; --copper-dark:#7E3210; --ink:#4A2312; --muted:#6F5139; --card:rgba(250,242,222,.86); --border:rgba(142,66,24,.27); --sans:"Montserrat",system-ui,sans-serif; --serif:"Lora",Georgia,serif; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:var(--sans); color:var(--ink); line-height:1.7; background:radial-gradient(ellipse at 50% 18%, #F4E9CC 0%, #E7D5AE 44%, #C5AC7E 85%, #AA9062 100%); background-attachment:fixed; padding:24px 16px 64px; }
-    .wrap { max-width:860px; margin:0 auto; }
-    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
-    .back { color:var(--copper-dark); text-decoration:none; font-size:13px; font-weight:600; background:var(--card); border:1px solid var(--border); padding:8px 14px; border-radius:99px; }
-    .article-box, .box { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px; margin-bottom:18px; }
-    h1 { font-family:var(--serif); font-size:26px; line-height:1.3; color:var(--ink); margin-bottom:10px; }
-    .meta { font-size:12.5px; color:var(--muted); margin-bottom:16px; padding-bottom:12px; border-bottom:1px dashed var(--border); }
-    h2 { font-family:var(--serif); font-size:18px; color:var(--copper-dark); margin:18px 0 8px; }
-    p { font-size:14.5px; margin-bottom:10px; }
-    ul, ol { padding-left:22px; margin-bottom:12px; font-size:14px; }
-    li { margin-bottom:6px; }
-    .up-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:10px; }
-    .up-card { text-decoration:none; background:rgba(255,251,240,.8); border:1px solid var(--border); padding:14px; border-radius:12px; color:var(--ink); display:flex; flex-direction:column; gap:4px; }
-    .up-card span { color:var(--copper); font-weight:800; font-size:14px; margin-top:4px; }
-    .other-list a { color:var(--copper-dark); text-decoration:none; font-weight:600; }
-    .cta-bar { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-    .btn { text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:600; font-size:13px; color:#FFF7E8; background:linear-gradient(135deg,#DC8644,#B85922,#8C3A12); }
-    .btn-wa { background:#25D366; }
-    footer { text-align:center; font-size:12px; color:var(--muted); margin-top:24px; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="topbar">
-      <a class="back" href="../../">← Quay lại Hue Sound Express</a>
-      <span style="font-weight:800;font-size:13px;color:var(--copper);">CẨM NANG ANALOG AUDIO • HUE SOUND VINYL CARE</span>
-    </div>
-    <article class="article-box">
-      <h1>$gTitleEsc</h1>
-      <div class="meta">Biên soạn bởi <strong>Hue Sound Vinyl Care</strong> • Cập nhật tự động cùng danh mục sản phẩm mới nhất</div>
-      $($gd.body)
-      <div class="cta-bar">
-        <a class="btn" href="https://zalo.me/0932313918" target="_blank" rel="noopener noreferrer">💬 Tư vấn kỹ thuật qua Zalo (09323.13918)</a>
-        <a class="btn btn-wa" href="https://wa.me/84932313918" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-      </div>
-    </article>
-    <section class="box">
-      <h2>🎵 Sản phẩm liên quan tại Hue Sound Express</h2>
-      <div class="up-grid">$relCards</div>
-    </section>
-    <section class="box">
-      <h2>📖 Các bài Cẩm nang &amp; FAQ Analog Audio khác</h2>
-      <ul class="other-list">$otherLinks</ul>
-    </section>
-    <footer>© 2026 Hue Sound Express – Where sound finds its color • Analog Audio • Hotline/Zalo: 09323.13918</footer>
-  </div>
-</body>
-</html>
-"@
-        [System.IO.File]::WriteAllText((Join-Path $gDir "index.html"), $gHtml, $utf8NoBom)
-        [void]$sm.AppendLine("  <url><loc>$gUrl</loc><priority>0.85</priority></url>")
-    }
+    # 5 & 6. SINH TOAN BO HUB + BO SUU TAP (VI/EN) + CAM NANG (VI/EN) + TRANG CHU /en/ TU build_editorial_pages.ps1
+    $editorialScript = Join-Path $PSScriptRoot 'build_editorial_pages.ps1'
+    if (Test-Path $editorialScript) { . $editorialScript }
 
     [void]$sm.AppendLine('</urlset>')
-    [System.IO.File]::WriteAllText((Join-Path (Get-Location) "sitemap.xml"), $sm.ToString(), $utf8NoBom)
-    Write-Host "Da sinh $($allItems.Count) trang SEO /p/, $redirectCount redirect URL cu, $($collectionMeta.Count) /bo-suu-tap/, $($guideDefs.Count) /cam-nang/ va sitemap.xml!" -ForegroundColor Green
+    [System.IO.File]::WriteAllText((Join-Path (Get-Location) 'sitemap.xml'), $sm.ToString(), $utf8NoBom)
+    Write-Host "Da sinh $($allItems.Count) trang SEO /p/, $redirectCount redirect URL cu, $($collectionMeta.Count) /bo-suu-tap/ (VI+EN + Hub), 6 /cam-nang/ (VI+EN + Hub), /en/ va sitemap.xml!" -ForegroundColor Green
 }
 
 Write-Host "Build hoan tat! Tong so san pham hop nhat: $($allItems.Count)" -ForegroundColor Green
-Write-Host " - data\catalog_all.json"
-Write-Host " - feed\products.json"
-Write-Host " - llms.txt"
+Write-Host ' - data\catalog_all.json'
+Write-Host ' - feed\products.json'
+Write-Host ' - llms.txt'

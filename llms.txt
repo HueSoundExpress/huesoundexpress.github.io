@@ -9,7 +9,9 @@
 - **Internal Codes (snake_case):** status (in_stock, pre-order, out_of_stock), condition (mint_sealed, 
 ear_mint, ery_good_plus, ery_good, good_plus, good, air, poor), genre (love_songs_1954_1975, olero_golden_oldies, ietnamese_pop_modern, ietnamese_folk_patriotic, instrumental, jazz_vocal, udiophile_reference, ock_metal, pop_disco, classic_soundtrack).
 - **Ordering & Consultation (Zalo / Hotline / WhatsApp):** 09323.13918 (https://zalo.me/0932313918 | https://wa.me/84932313918)
-- **Website:** https://huesoundexpress.github.io/
+- **Website (VI / EN):** https://huesoundexpress.github.io/ | https://huesoundexpress.github.io/en/
+- **Collections Hub:** https://huesoundexpress.github.io/bo-suu-tap/ | https://huesoundexpress.github.io/en/bo-suu-tap/
+- **Guides & FAQs Hub:** https://huesoundexpress.github.io/cam-nang/ | https://huesoundexpress.github.io/en/cam-nang/
 
 ## 2. Operational, Pricing & Quoting Policies
 - **Online-First Experience:** Giao hỏa tốc 2H nội thành Hà Nội & chuyển phát nhanh toàn quốc với quy chuẩn đóng gói 3 lớp chống rách mép (Seam Splits Prevention). Nếu khách có nhu cầu hẹn bàn giao trực tiếp, chuyển qua nhân sự tại Zalo 09323.13918.

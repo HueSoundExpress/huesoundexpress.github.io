@@ -24,5 +24,5 @@ jobs:
         run: |
           git config user.name "Hue Sound Express Bot"
           git config user.email "bot@huesoundexpress.github.io"
-          git add data/catalog_all.json llms.txt sitemap.xml p/
+          git add data/catalog_all.json feed/products.json llms.txt sitemap.xml p/ bo-suu-tap/ cam-nang/ en/
           git diff --staged --quiet || (git commit -m "chore: sync catalog, llms.txt and SEO pages" && git push)
