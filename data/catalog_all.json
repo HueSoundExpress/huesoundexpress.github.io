@@ -2338,7 +2338,7 @@
         "c":  "Limited Edition",
         "y":  "2024",
         "p":  1940000,
-        "s":  "out_of_stock",
+        "s":  "pre-order",
         "contact_only":  false,
         "force_contact":  false,
         "pin_in_stock_bottom":  false,
@@ -2354,7 +2354,7 @@
                           "Cỏ Xót Xa Đưa",
                           "Hành Hương Trên Đồi Cao"
                       ],
-        "img":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e0/15/c8/e015c89e-709d-6917-3992-634bc1c81003/4070335223197.jpg/600x600bb.jpg",
+        "img":  "https://bizweb.dktcdn.net/100/425/674/products/attt1-1670462291661.jpg?v=1670462295053",
         "aud":  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/55/13/b7/5513b767-3ecc-6081-111c-9e5af1875503/mzaf_12490670205762044394.plus.aac.p.m4a",
         "aud_track":  "Hạ Trắng",
         "missing_fields":  {
@@ -2390,8 +2390,34 @@
                        "Trịnh Công Sơn"
                    ],
         "collections":  [
-
-                        ]
+                            {
+                                "slug":  "dia-than-tinh-khuc-1954-1975",
+                                "short":  "Tình Khúc 1954–1975",
+                                "title":  "Đĩa Than Tình Khúc 1954–1975 \u0026 Nhạc Tiền Chiến (Giảm 5%)",
+                                "disc":  5
+                            },
+                            {
+                                "slug":  "dia-than-jazz-audiophile",
+                                "short":  "Jazz \u0026 Audiophile",
+                                "title":  "Đĩa Than Jazz, Vocal \u0026 Audiophile Tham Chiếu (Giảm 5%)",
+                                "disc":  5
+                            },
+                            {
+                                "slug":  "dia-than-nhac-trinh-cong-son",
+                                "short":  "Nhạc Trịnh Công Sơn",
+                                "title":  "Đĩa Than \u0026 CD Nhạc Trịnh Công Sơn (Giảm 5%)",
+                                "disc":  5
+                            },
+                            {
+                                "slug":  "dia-than-nhac-vang-bolero",
+                                "short":  "Nhạc Vàng \u0026 Bolero",
+                                "title":  "Đĩa Than Nhạc Vàng, Bolero \u0026 Trữ Tình (Giảm 5%)",
+                                "disc":  5
+                            }
+                        ],
+        "combo_note_prefix":  "Xem ưu đãi khi mua cùng",
+        "combo_label":  "Bộ sưu tập Tình Khúc 1954–1975 (-5%)",
+        "combo_slug":  "dia-than-tinh-khuc-1954-1975"
     },
     {
         "id":  655,
@@ -3096,7 +3122,7 @@
         "vc":  "Black",
         "c":  "M (New seal)",
         "y":  "2022",
-        "p":  1040000,
+        "p":  1150000,
         "s":  "in_stock",
         "contact_only":  false,
         "force_contact":  false,
@@ -3122,7 +3148,7 @@
 
                            },
         "cond":  "mint_sealed",
-        "p_orig":  1090000,
+        "p_orig":  1200000,
         "kw":  [
                    "Analog Audio",
                    "Đĩa than",
@@ -11803,7 +11829,7 @@
         "w":  "180g",
         "vc":  "Black",
         "c":  "mint_sealed",
-        "y":  "",
+        "y":  "2016",
         "p":  1190000,
         "s":  "in_stock",
         "contact_only":  false,
@@ -12071,7 +12097,7 @@
         "w":  "180g",
         "vc":  "Black",
         "c":  "mint_sealed",
-        "y":  "",
+        "y":  "2008",
         "p":  1150000,
         "s":  "in_stock",
         "contact_only":  false,
@@ -12901,7 +12927,7 @@
         "vc":  "Black",
         "c":  "mint_sealed",
         "y":  "2024",
-        "p":  1290000,
+        "p":  1150000,
         "s":  "in_stock",
         "contact_only":  false,
         "force_contact":  false,
@@ -12926,7 +12952,7 @@
 
                            },
         "cond":  "mint_sealed",
-        "p_orig":  1350000,
+        "p_orig":  1200000,
         "kw":  [
                    "Analog Audio",
                    "Đĩa than",
@@ -13149,7 +13175,7 @@
     {
         "id":  19,
         "sku":  "VN-NHIEU-MOTCHIEU-19",
-        "slug":  "dia-than-vinyl-nhieu-nghe-si-mot-chieu-thu-19",
+        "slug":  "dia-than-vinyl-nhieu-nghe-si-mot-chieu-thu-r-19",
         "legacy_slug":  "nhieu-ca-si-mot-chieu-thu-19",
         "category":  "vinyl",
         "g":  "vietnamese_pop_modern",
@@ -13161,7 +13187,7 @@
                      "nostalgic_classic"
                  ],
         "a":  "Nhiều nghệ sĩ",
-        "t":  "Một chiều thu",
+        "t":  "Một chiều thu [R]",
         "l":  "Gia Định Audio",
         "f":  "LP",
         "w":  "180g",
@@ -13200,7 +13226,7 @@
                    "Đĩa than",
                    "Vinyl LP",
                    "Nhiều nghệ sĩ",
-                   "Một chiều thu",
+                   "Một chiều thu [R]",
                    "Gia Định Audio",
                    "Trịnh Công Sơn",
                    "Ngô Thụy Miên",
@@ -13541,7 +13567,7 @@
         "w":  "180g",
         "vc":  "Black",
         "c":  "mint_sealed",
-        "y":  "",
+        "y":  "2020",
         "p":  1150000,
         "s":  "in_stock",
         "contact_only":  false,
