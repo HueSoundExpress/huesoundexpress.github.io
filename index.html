@@ -270,6 +270,16 @@ button, input, select, textarea { font-family: inherit; }
   box-shadow: inset 0 1px 0 rgba(244, 219, 141, .42), 0 8px 20px -6px rgba(126, 50, 16, .52);
 }
 .fab-cart:hover { color: #FFF7E8; background: var(--copper-grad-hover); }
+.fab-ch-pill {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: rgba(255, 251, 240, 0.94);
+  color: #6F5139;
+  padding: 1px 6px; border-radius: 99px;
+  font-size: .72rem; font-weight: 800; line-height: 1.25;
+  margin-left: 3px;
+}
+.fab-zalo-txt { color: #0068FF; font-weight: 800; }
+.fab-wa-txt { color: #16A34A; font-weight: 800; }
 .fab-top-row {
   display: flex; align-items: center; gap: .34rem;
 }
@@ -1452,7 +1462,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
   <button class="fab-btn fab-cart" type="button" onclick="openCart()" aria-label="Mở giỏ hàng và báo giá">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-    <span id="fabCartText">Giỏ & Báo giá</span>
+    <span id="fabCartText">Giỏ / Báo giá <span class="fab-ch-pill"><span class="fab-zalo-txt">Zalo</span>/<span class="fab-wa-txt">WhatsApp</span></span></span>
     <span class="cart-badge" id="cartCount">0</span>
   </button>
 </div>
@@ -2004,9 +2014,9 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
     <div class="form-box">
       <h3 id="formHeading">Thông tin đặt hàng / nhận báo giá (Không cần đăng nhập)</h3>
-      <input type="text" id="custName" class="field" placeholder="Họ tên người nhận / Tên đơn vị *">
-      <input type="tel" id="custPhone" class="field" placeholder="Số điện thoại / Zalo *">
-      <input type="text" id="custAddress" class="field" placeholder="Địa chỉ nhận hàng (hoặc để trống nếu chỉ xuất báo giá)">
+      <input type="text" id="custName" class="field" required placeholder="Họ tên người nhận / Tên đơn vị *">
+      <input type="tel" id="custPhone" class="field" required placeholder="Số điện thoại / Zalo *">
+      <input type="text" id="custAddress" class="field" required placeholder="Địa chỉ nhận hàng *">
       <textarea id="custNote" class="field" rows="2" placeholder="Ghi chú thêm (vd: nội dung thiệp tặng, khung giờ nhận...)"></textarea>
       <label class="check-row">
         <input type="checkbox" id="custGiftWrap">
@@ -2138,7 +2148,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
   const I18N = {
     vi: {
-      fabCart: 'Giỏ & Báo giá',
+      fabCart: 'Giỏ / Báo giá <span class="fab-ch-pill"><span class="fab-zalo-txt">Zalo</span>/<span class="fab-wa-txt">WhatsApp</span></span>',
       tlLine1: 'Phòng nghe số & Kho đĩa than, Đĩa CD, Máy hát và Phụ kiện Audiophile chính hãng',
       tlLine2: 'Có Audio nghe thử 30s, giá minh bạch, xuất báo giá nhanh & đóng gói chuyên dụng, giao hàng toàn quốc',
       usp1: 'Đóng gói 3 lớp chống rách mép',
@@ -2210,7 +2220,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       cartEmpty: 'Chưa có sản phẩm nào trong giỏ. Hãy chọn đĩa hoặc phụ kiện bạn yêu thích trên kệ.',
       formHeading: 'Thông tin đặt hàng / nhận báo giá (Không cần đăng nhập)',
       phName: 'Họ tên người nhận / Tên đơn vị *', phPhone: 'Số điện thoại / Zalo *',
-      phAddr: 'Địa chỉ nhận hàng (hoặc để trống nếu chỉ xuất báo giá)',
+      phAddr: 'Địa chỉ nhận hàng *',
       phNote: 'Ghi chú thêm (vd: nội dung thiệp tặng, khung giờ nhận...)',
       giftWrap: '🎁 Kèm gói quà nghệ thuật & viết thiệp tay',
       btnOrderSub: 'Đặt qua',
@@ -2231,6 +2241,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       toastAdded: t => `Đã thêm “${t}” vào Giỏ / Báo giá`,
       toastEmptyCart: 'Vui lòng thêm ít nhất 1 sản phẩm vào giỏ trước!',
       toastNeedInfo: 'Vui lòng nhập Họ tên và SĐT/Zalo!',
+      toastNeedOrderInfo: 'Vui lòng nhập đầy đủ Họ tên, SĐT/Zalo và Địa chỉ nhận hàng *!',
       toastOrderSent: c => `Đã gửi đơn ${c}! Hue Sound Express sẽ liên hệ ngay.`,
       toastZalo: 'Đã sao chép danh sách! Đang mở Zalo Hue Sound Express...',
       toastWa: 'Đang mở WhatsApp Hue Sound Express kèm sẵn nội dung đơn hàng...',
@@ -2321,7 +2332,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       boleroDetail: 'Thể loại chi tiết: Bolero / Nhạc Vàng / Trữ Tình'
     },
     en: {
-      fabCart: 'Cart & Quote',
+      fabCart: 'Cart / Quote <span class="fab-ch-pill"><span class="fab-zalo-txt">Zalo</span>/<span class="fab-wa-txt">WhatsApp</span></span>',
       tlLine1: 'Digital Listening Lounge & Authentic Vinyl LP, CD, Turntables & Audiophile Accessories',
       tlLine2: '30s audio previews, transparent prices, instant quotes & protective 3-layer nationwide shipping',
       usp1: '3-Layer Seam-Split Protection',
@@ -2393,7 +2404,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       cartEmpty: 'Your cart is empty. Browse our shelves to add vinyl, CDs, turntables or accessories.',
       formHeading: 'Order / Quote Details (No Login Required)',
       phName: 'Full Name / Organization *', phPhone: 'Phone Number / Zalo *',
-      phAddr: 'Delivery Address (optional for PDF Quote only)',
+      phAddr: 'Delivery Address *',
       phNote: 'Additional notes (gift card message, preferred delivery window...)',
       giftWrap: '🎁 Add artistic gift wrapping & handwritten card',
       btnOrderSub: 'Order via',
@@ -2414,6 +2425,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       toastAdded: t => `Added “${t}” to Cart / Quote`,
       toastEmptyCart: 'Please add at least 1 item to your cart first!',
       toastNeedInfo: 'Please enter your Name and Phone/Zalo!',
+      toastNeedOrderInfo: 'Please enter Full Name, Phone/Zalo and Delivery Address *!',
       toastOrderSent: c => `Order ${c} submitted! Hue Sound Express will contact you shortly.`,
       toastZalo: 'Order summary copied! Opening Hue Sound Express Zalo...',
       toastWa: 'Opening Hue Sound Express WhatsApp with pre-filled order...',
@@ -2592,7 +2604,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     enOpt.innerText = (lang === 'vi') ? 'English' : 'EN';
     viOpt.classList.toggle('active', lang === 'vi');
     enOpt.classList.toggle('active', lang === 'en');
-    document.getElementById('fabCartText').innerText = L.fabCart;
+    document.getElementById('fabCartText').innerHTML = L.fabCart;
     document.getElementById('scrollBubbleText').innerText = L.scrollBubble;
     document.getElementById('scrollBubble').title = L.scrollBubbleTitle;
     document.getElementById('tlLine1').innerText = L.tlLine1;
@@ -4383,16 +4395,34 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     ].filter(Boolean).join('\n');
   }
 
+  function validateOrderCustomerInfo(L) {
+    const nameEl = document.getElementById('custName');
+    const phoneEl = document.getElementById('custPhone');
+    const addrEl = document.getElementById('custAddress');
+    const name = nameEl.value.trim();
+    const phone = phoneEl.value.trim();
+    const addr = addrEl.value.trim();
+    if (!name || !phone || !addr) {
+      showToast(L.toastNeedOrderInfo || L.toastNeedInfo);
+      if (!name) nameEl.focus();
+      else if (!phone) phoneEl.focus();
+      else addrEl.focus();
+      return null;
+    }
+    return { name, phone, addr };
+  }
+
   // ===== GOP DAT HANG + ZALO = PLACE ORDER VIA ZALO (Dong thoi gui Webhook neu da cau hinh) =====
   window.placeOrderViaZalo = function() {
     const L = t();
     const items = getEnrichedCart();
     if (items.length === 0) { showToast(L.toastEmptyCart); return; }
+    const info = validateOrderCustomerInfo(L);
+    if (!info) return;
 
     const orderCode = 'HSE-' + Date.now().toString().slice(-6);
     const total = items.reduce((s, x) => s + x.effPrice * x.qty, 0);
-    const name = document.getElementById('custName').value.trim();
-    const phone = document.getElementById('custPhone').value.trim();
+    const { name, phone, addr } = info;
     const itemsText = items.map(it => `- ${it.a} - ${it.t} (${it.sku})${it.s === 'pre-order' ? ' [Pre-order]' : ''} x${it.qty}`).join('\n');
 
     if (WEBHOOK_URL) {
@@ -4404,7 +4434,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
           type: 'order',
           mode: 'order_zalo',
           orderCode, name, phone,
-          address: document.getElementById('custAddress').value.trim(),
+          address: addr,
           note: document.getElementById('custNote').value.trim(),
           giftWrap: document.getElementById('custGiftWrap').checked,
           itemsText, total,
@@ -4424,11 +4454,12 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     const L = t();
     const items = getEnrichedCart();
     if (items.length === 0) { showToast(L.toastEmptyCart); return; }
+    const info = validateOrderCustomerInfo(L);
+    if (!info) return;
 
     const orderCode = 'HSE-' + Date.now().toString().slice(-6);
     const total = items.reduce((s, x) => s + x.effPrice * x.qty, 0);
-    const name = document.getElementById('custName').value.trim();
-    const phone = document.getElementById('custPhone').value.trim();
+    const { name, phone, addr } = info;
     const itemsText = items.map(it => `- ${it.a} - ${it.t} (${it.sku})${it.s === 'pre-order' ? ' [Pre-order]' : ''} x${it.qty}`).join('\n');
 
     if (WEBHOOK_URL) {
@@ -4440,7 +4471,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
           type: 'order',
           mode: 'order_whatsapp',
           orderCode, name, phone,
-          address: document.getElementById('custAddress').value.trim(),
+          address: addr,
           note: document.getElementById('custNote').value.trim(),
           giftWrap: document.getElementById('custGiftWrap').checked,
           itemsText, total,
@@ -4460,15 +4491,9 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     const L = t();
     const items = getEnrichedCart();
     if (items.length === 0) { showToast(L.toastEmptyCart); return; }
-
-    const name = document.getElementById('custName').value.trim();
-    const phone = document.getElementById('custPhone').value.trim();
-    if (!name || !phone) {
-      showToast(L.toastNeedInfo);
-      if (!name) document.getElementById('custName').focus();
-      else document.getElementById('custPhone').focus();
-      return;
-    }
+    const info = validateOrderCustomerInfo(L);
+    if (!info) return;
+    const { name, phone, addr } = info;
 
     const orderCode = 'HSE-' + Date.now().toString().slice(-6);
     const total = items.reduce((s, x) => s + x.effPrice * x.qty, 0);
@@ -4483,7 +4508,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
           type: 'order',
           mode: 'order_direct',
           orderCode, name, phone,
-          address: document.getElementById('custAddress').value.trim(),
+          address: addr,
           note: document.getElementById('custNote').value.trim(),
           giftWrap: document.getElementById('custGiftWrap').checked,
           itemsText, total,
