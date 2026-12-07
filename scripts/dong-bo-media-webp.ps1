@@ -17,6 +17,7 @@ param(
     [switch]$ConvertLocalOnly,
     [switch]$DownloadAll,
     [switch]$SkipAudio,
+    [switch]$RestoreOriginalLinks,
     [int]$MaxItems = 0,
     [int]$Quality = 82,
     [int]$MaxSizePx = 600
@@ -87,6 +88,42 @@ function Convert-ToWebp {
     return $false
 }
 
+$csvSpecs = @(
+    @{ path = "data\vinyl_lp_enriched.csv";                  prefix = "dia-than";  cat = "vinyl";     hasAudio = $true  },
+    @{ path = "data\templates\cd_sacd_template.csv";         prefix = "dia-cd";    cat = "cd";        hasAudio = $true  },
+    @{ path = "data\templates\turntables_template.csv";      prefix = "mam-than";  cat = "turntable"; hasAudio = $false },
+    @{ path = "data\templates\accessories_care_template.csv";prefix = "phu-kien";  cat = "accessory"; hasAudio = $false }
+)
+
+if ($RestoreOriginalLinks) {
+    $restoredImg = 0; $restoredAud = 0
+    foreach ($spec in $csvSpecs) {
+        if (-not (Test-Path $spec.path)) { continue }
+        $rows = @(Import-Csv -Path $spec.path -Encoding UTF8)
+        $changed = $false
+        foreach ($r in $rows) {
+            if ($r.PSObject.Properties['cover_url_orig'] -and -not [string]::IsNullOrWhiteSpace($r.cover_url_orig)) {
+                if ($r.cover_url -ne $r.cover_url_orig) {
+                    $r.cover_url = $r.cover_url_orig
+                    $changed = $true; $restoredImg++
+                }
+            }
+            if ($r.PSObject.Properties['audio_url'] -and $r.PSObject.Properties['audio_url_orig'] -and -not [string]::IsNullOrWhiteSpace($r.audio_url_orig)) {
+                if ($r.audio_url -ne $r.audio_url_orig) {
+                    $r.audio_url = $r.audio_url_orig
+                    $changed = $true; $restoredAud++
+                }
+            }
+        }
+        if ($changed) {
+            $lines = $rows | ConvertTo-Csv -NoTypeInformation
+            [System.IO.File]::WriteAllLines((Resolve-Path $spec.path).Path, $lines, $utf8NoBom)
+        }
+    }
+    Write-Host "Da khoi phuc link goc truoc WebP: $restoredImg anh, $restoredAud audio. Hay chay .\dong-bo.ps1 de cap nhat website." -ForegroundColor Green
+    exit 0
+}
+
 $toolInfo = Find-WebpTool
 if (-not $toolInfo) {
     Write-Host "[CHUA CO CONG CU CHUYEN WEBP] Khong tim thay cwebp / ffmpeg / magick tren may." -ForegroundColor Yellow
@@ -133,22 +170,36 @@ if (-not (Test-Path $audioDir)) { New-Item -ItemType Directory -Path $audioDir -
 $tmpDir = Join-Path $env:TEMP "hse_media_tmp"
 if (-not (Test-Path $tmpDir)) { New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null }
 
-$csvSpecs = @(
-    @{ path = "data\vinyl_lp_enriched.csv";                  prefix = "dia-than";  hasAudio = $true  },
-    @{ path = "data\templates\cd_sacd_template.csv";         prefix = "dia-cd";    hasAudio = $true  },
-    @{ path = "data\templates\turntables_template.csv";      prefix = "mam-than";  hasAudio = $false },
-    @{ path = "data\templates\accessories_care_template.csv";prefix = "phu-kien";  hasAudio = $false }
-)
-
 $processed = 0; $imgOk = 0; $audOk = 0; $failed = 0
+$backupRows = New-Object System.Collections.ArrayList
+$backupTs = (Get-Date).ToString("yyyy-MM-ddTHH:mm:ss+07:00")
 
 foreach ($spec in $csvSpecs) {
     if (-not (Test-Path $spec.path)) { continue }
     $rows = @(Import-Csv -Path $spec.path -Encoding UTF8)
     $changed = $false
     foreach ($r in $rows) {
-        if ($MaxItems -gt 0 -and $processed -ge $MaxItems) { break }
         $artistCol = if ($r.PSObject.Properties['artist']) { [string]$r.artist } elseif ($r.PSObject.Properties['brand']) { [string]$r.brand } else { "" }
+        $curCov = ([string]$r.cover_url).Trim()
+        $curAud = if ($r.PSObject.Properties['audio_url']) { ([string]$r.audio_url).Trim() } else { "" }
+
+        # Luon bao toan nguon/link & trang thai anh/audio goc truoc khi chuyen sang .webp
+        if (-not $r.PSObject.Properties['cover_url_orig'] -or [string]::IsNullOrWhiteSpace($r.cover_url_orig)) {
+            $origStatusVal = if ($curCov -match '^https?://') { "external_url" } elseif ([string]::IsNullOrWhiteSpace($curCov)) { "empty" } else { "local_file" }
+            $r | Add-Member -NotePropertyName 'cover_url_orig'    -NotePropertyValue $curCov        -Force
+            $r | Add-Member -NotePropertyName 'cover_status_orig' -NotePropertyValue $origStatusVal -Force
+            $changed = $true
+        } elseif (-not $r.PSObject.Properties['cover_status_orig']) {
+            $origStatusVal = if ($r.cover_url_orig -match '^https?://') { "external_url" } elseif ([string]::IsNullOrWhiteSpace($r.cover_url_orig)) { "empty" } else { "local_file" }
+            $r | Add-Member -NotePropertyName 'cover_status_orig' -NotePropertyValue $origStatusVal -Force
+            $changed = $true
+        }
+        if ($r.PSObject.Properties['audio_url'] -and (-not $r.PSObject.Properties['audio_url_orig'] -or [string]::IsNullOrWhiteSpace($r.audio_url_orig))) {
+            $r | Add-Member -NotePropertyName 'audio_url_orig' -NotePropertyValue $curAud -Force
+            $changed = $true
+        }
+
+        if ($MaxItems -gt 0 -and $processed -ge $MaxItems) { continue }
         $slugBase = Get-SeoFileSlug -Prefix $spec.prefix -Artist $artistCol -Title ([string]$r.title) -Id ([string]$r.id)
 
         # Tai & chuyen anh bia -> WebP
@@ -205,9 +256,31 @@ foreach ($spec in $csvSpecs) {
     if ($changed) {
         $lines = $rows | ConvertTo-Csv -NoTypeInformation
         [System.IO.File]::WriteAllLines((Resolve-Path $spec.path).Path, $lines, $utf8NoBom)
-        Write-Host "Da cap nhat duong dan cuc bo vao $($spec.path)" -ForegroundColor Green
+        Write-Host "Da cap nhat duong dan cuc bo (giu nguyen cover_url_orig & audio_url_orig) vao $($spec.path)" -ForegroundColor Green
+    }
+    foreach ($r in $rows) {
+        $artistCol = if ($r.PSObject.Properties['artist']) { [string]$r.artist } elseif ($r.PSObject.Properties['brand']) { [string]$r.brand } else { "" }
+        [void]$backupRows.Add([PSCustomObject]@{
+            source_csv        = $spec.path
+            category          = $spec.cat
+            id                = [string]$r.id
+            sku               = [string]$r.sku
+            artist            = $artistCol
+            title             = [string]$r.title
+            cover_url_orig    = if ($r.PSObject.Properties['cover_url_orig']) { [string]$r.cover_url_orig } else { "" }
+            cover_status_orig = if ($r.PSObject.Properties['cover_status_orig']) { [string]$r.cover_status_orig } else { "" }
+            cover_url_webp    = [string]$r.cover_url
+            audio_url_orig    = if ($r.PSObject.Properties['audio_url_orig']) { [string]$r.audio_url_orig } else { "" }
+            audio_url_local   = if ($r.PSObject.Properties['audio_url']) { [string]$r.audio_url } else { "" }
+            media_source      = if ($r.PSObject.Properties['media_source']) { [string]$r.media_source } else { "" }
+            backed_up_at      = $backupTs
+        })
     }
 }
+
+$bkPath = Join-Path (Get-Location) "data\media_source_backup.csv"
+[System.IO.File]::WriteAllLines($bkPath, ($backupRows | ConvertTo-Csv -NoTypeInformation), $utf8NoBom)
+Write-Host "Da cap nhat bang sao luu nguon anh/audio goc: data\media_source_backup.csv ($($backupRows.Count) san pham)" -ForegroundColor Cyan
 
 Write-Host "`n=== HOAN TAT DONG BO MEDIA WEBP & AUDIO ===" -ForegroundColor Cyan
 Write-Host "Anh bia WebP tai moi: $imgOk | Audio tai moi: $audOk | Loi mang bo qua: $failed" -ForegroundColor Green
