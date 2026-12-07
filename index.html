@@ -1078,6 +1078,15 @@ body.player-open .fab-scroll-bubble { bottom: 4.5rem; }
 }
 .cart-bundle-note.warn { background: rgba(207, 160, 66, .2); color: var(--copper-dark); border: 1px dashed rgba(181, 84, 31, .45); }
 .cart-bundle-note.ok { background: rgba(61, 107, 79, .14); color: #29523A; border: 1px solid rgba(61, 107, 79, .3); }
+.cart-preorder-note {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 4px; font-size: .71rem; font-weight: 700; color: var(--copper-dark);
+}
+.cart-preorder-tag {
+  display: inline-block; padding: 1px 7px; border-radius: 99px;
+  background: rgba(207, 160, 66, .26); border: 1px solid rgba(181, 84, 31, .45);
+  color: var(--copper-dark); font-size: .66rem; font-weight: 800; letter-spacing: .02em;
+}
 
 /* ===== Lưới Sản phẩm ===== */
 .catalog-grid {
@@ -3706,14 +3715,8 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     const clickHint = lang === 'en' ? 'Click to filter' : 'Bấm để lọc nhanh';
 
     let actionBtnHtml = '';
-    if (item.force_contact) {
-      actionBtnHtml = `<button class="btn btn-contact-order" type="button" onclick="openContactOrder('${skuEsc}')">${L.btnContactOrder}</button>`;
-    } else if (isWaitlist) {
+    if (isWaitlist) {
       actionBtnHtml = `<button class="btn btn-wait" type="button" onclick="openWaitlist('${skuEsc}')">${L.btnWait}</button>`;
-    } else if (isPreOrder) {
-      actionBtnHtml = `<button class="btn btn-contact-order" type="button" onclick="openContactOrder('${skuEsc}')">${L.btnPreOrder}</button>`;
-    } else if (isContactOnly) {
-      actionBtnHtml = `<button class="btn btn-contact-order" type="button" onclick="openContactOrder('${skuEsc}')">${L.btnContactOrder}</button>`;
     } else {
       actionBtnHtml = `<button class="btn btn-add" type="button" onclick="addToCart('${skuEsc}')">${L.btnAdd}</button>`;
     }
@@ -4182,7 +4185,8 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     else cart.push({ sku: item.sku, qty: 1 });
     saveCart();
     updateCartUI();
-    showToast(t().toastAdded(item.t));
+    const toastTitle = (item.s === 'pre-order') ? `${item.t} (Pre-order)` : item.t;
+    showToast(t().toastAdded(toastTitle));
   };
 
   window.changeQty = function(sku, delta) {
@@ -4229,20 +4233,33 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
     const hasAcc = items.some(x => x.isAcc);
     const hasMain = items.some(x => x.hasMainBundle);
+    const hasPreOrder = items.some(x => x.s === 'pre-order');
+    const noticeParts = [];
     if (hasAcc) {
-      noticeEl.innerHTML = hasMain
+      noticeParts.push(hasMain
         ? `<div class="cart-bundle-note ok">${escHtml(L.cartBundleApplied)}</div>`
-        : `<div class="cart-bundle-note warn">${escHtml(L.cartBundleNeed)}</div>`;
-    } else {
-      noticeEl.innerHTML = '';
+        : `<div class="cart-bundle-note warn">${escHtml(L.cartBundleNeed)}</div>`);
     }
+    if (hasPreOrder) {
+      const preNote = (lang === 'en')
+        ? '📌 Your cart contains Pre-order item(s) — Hue Sound Express will confirm estimated arrival time when processing your order.'
+        : '📌 Giỏ hàng có sản phẩm đặt trước (Pre-order) — Hue Sound Express sẽ xác nhận lịch hàng về cụ thể khi chốt đơn / báo giá.';
+      noticeParts.push(`<div class="cart-bundle-note warn">${escHtml(preNote)}</div>`);
+    }
+    noticeEl.innerHTML = noticeParts.join('');
 
     const I = window.HSE_I18N;
-    listEl.innerHTML = items.map(it => `
+    listEl.innerHTML = items.map(it => {
+      const isPre = (it.s === 'pre-order');
+      const preBadgeHtml = isPre
+        ? `<div class="cart-preorder-note"><span class="cart-preorder-tag">Pre-order</span><span>${lang === 'en' ? 'Pre-order item' : 'Ghi chú: Pre-order (Đặt trước)'}</span></div>`
+        : '';
+      return `
       <div class="cart-item">
         <div>
           <div class="cart-item-title">${escHtml(I ? I.translateArtist(it.a, lang) : it.a)} – ${escHtml(I ? I.translateTitle(it.t, it.sku, lang) : it.t)}</div>
           <div class="cart-item-sub">${escHtml(I ? I.translateFormat(it.f, it.sku, lang) : it.f)} • ${escHtml(it.sku)} • ${escHtml(L.statusMap[it.s] || it.s)}</div>
+          ${preBadgeHtml}
           <div class="qty-ctrl">
             <button class="qty-btn" type="button" onclick="changeQty('${escHtml(it.sku)}', -1)">−</button>
             <span style="font-size:.82rem; font-weight:700; min-width:20px; text-align:center;">${it.qty}</span>
@@ -4252,8 +4269,8 @@ footer a { color: var(--copper-dark); font-weight: 600; }
         <div style="text-align:right; font-weight:700; font-size:.84rem; color:var(--copper); white-space:nowrap;">
           ${it.effPrice > 0 ? formatVnd(it.effPrice * it.qty) : L.contactPrice}
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
   }
 
   window.openCart = function() {
@@ -4326,7 +4343,8 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.getElementById('qTableBody').innerHTML = items.map((it, idx) => {
       const sub = it.effPrice * it.qty;
       total += sub;
-      const detailNote = `${it.a} – ${it.t} (${it.f}${it.l ? ', ' + it.l : ''} • SKU: ${it.sku} • ${L.condMap[it.cond] || it.cond})`;
+      const preSuffix = (it.s === 'pre-order') ? ' • Pre-order' : '';
+      const detailNote = `${it.a} – ${it.t} (${it.f}${it.l ? ', ' + it.l : ''} • SKU: ${it.sku} • ${L.condMap[it.cond] || it.cond}${preSuffix})`;
       return `<tr>
         <td>${idx + 1}</td>
         <td><strong>${getGenericQuoteName(it.category)}</strong></td>
@@ -4344,7 +4362,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
   function buildOrderText(orderCode) {
     const items = getEnrichedCart();
     const total = items.reduce((s, x) => s + x.effPrice * x.qty, 0);
-    const lines = items.map((it, i) => `${i+1}. ${it.a} - ${it.t} [${it.sku}] x${it.qty} (${formatVnd(it.effPrice)})`);
+    const lines = items.map((it, i) => `${i+1}. ${it.a} - ${it.t} [${it.sku}]${it.s === 'pre-order' ? ' [Pre-order]' : ''} x${it.qty} (${formatVnd(it.effPrice)})`);
     const name = document.getElementById('custName').value.trim();
     const phone = document.getElementById('custPhone').value.trim();
     const addr = document.getElementById('custAddress').value.trim();
@@ -4375,7 +4393,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     const total = items.reduce((s, x) => s + x.effPrice * x.qty, 0);
     const name = document.getElementById('custName').value.trim();
     const phone = document.getElementById('custPhone').value.trim();
-    const itemsText = items.map(it => `- ${it.a} - ${it.t} (${it.sku}) x${it.qty}`).join('\n');
+    const itemsText = items.map(it => `- ${it.a} - ${it.t} (${it.sku})${it.s === 'pre-order' ? ' [Pre-order]' : ''} x${it.qty}`).join('\n');
 
     if (WEBHOOK_URL) {
       fetch(WEBHOOK_URL, {
@@ -4411,7 +4429,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     const total = items.reduce((s, x) => s + x.effPrice * x.qty, 0);
     const name = document.getElementById('custName').value.trim();
     const phone = document.getElementById('custPhone').value.trim();
-    const itemsText = items.map(it => `- ${it.a} - ${it.t} (${it.sku}) x${it.qty}`).join('\n');
+    const itemsText = items.map(it => `- ${it.a} - ${it.t} (${it.sku})${it.s === 'pre-order' ? ' [Pre-order]' : ''} x${it.qty}`).join('\n');
 
     if (WEBHOOK_URL) {
       fetch(WEBHOOK_URL, {
@@ -4454,7 +4472,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
 
     const orderCode = 'HSE-' + Date.now().toString().slice(-6);
     const total = items.reduce((s, x) => s + x.effPrice * x.qty, 0);
-    const itemsText = items.map(it => `- ${it.a} - ${it.t} (${it.sku}) x${it.qty}`).join('\n');
+    const itemsText = items.map(it => `- ${it.a} - ${it.t} (${it.sku})${it.s === 'pre-order' ? ' [Pre-order]' : ''} x${it.qty}`).join('\n');
 
     if (WEBHOOK_URL) {
       fetch(WEBHOOK_URL, {

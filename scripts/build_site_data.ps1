@@ -1442,14 +1442,10 @@ if ($GenerateProductPages) {
         if ($it.PSObject.Properties['w'] -and $it.w -match '(\d+)') {
             $weightJsonProp = "`n        `"weight`": { `"@type`": `"QuantitativeValue`", `"value`": $($matches[1]), `"unitCode`": `"GRM`" },"
         }
-        $primaryCtaHtml = if ($it.PSObject.Properties['force_contact'] -and $it.force_contact) {
-            "<button class='btn btn-copper' type='button' onclick='openZaloPopup()'>Đặt hàng</button>"
-        } elseif ($it.s -eq "out_of_stock") {
+        $primaryCtaHtml = if ($it.s -eq "out_of_stock") {
             "<a class='btn btn-copper' href='../../?waitlist=$([Uri]::EscapeDataString($it.sku))'>🔔 Báo về</a>"
-        } elseif ($it.s -eq "pre-order" -or $it.contact_only) {
-            "<button class='btn btn-copper' type='button' onclick='openZaloPopup()'>Đặt hàng</button>"
         } else {
-            "<a class='btn btn-copper' href='../../?add=$([Uri]::EscapeDataString($it.sku))'>+ Giỏ hàng</a>"
+            "<a class='btn btn-copper' href='../../?add=$([Uri]::EscapeDataString($it.sku))'>+ Giỏ / Báo giá</a>"
         }
 
         $pageDataJson = ([PSCustomObject]@{

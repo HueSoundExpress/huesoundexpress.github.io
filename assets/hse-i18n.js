@@ -587,9 +587,8 @@
       if (ctaRow) {
         const primary = ctaRow.querySelector('.btn-copper');
         if (primary) {
-          if (d.force_contact || d.s === 'pre-order' || d.contact_only) primary.textContent = 'Order';
-          else if (d.s === 'out_of_stock') primary.textContent = '🔔 Notify';
-          else primary.textContent = '+ Cart';
+          if (d.s === 'out_of_stock') primary.textContent = '🔔 Notify';
+          else primary.textContent = '+ Cart / Quote';
         }
         const shareSpan = ctaRow.querySelector('.btn-share span');
         if (shareSpan) shareSpan.textContent = 'Share';
