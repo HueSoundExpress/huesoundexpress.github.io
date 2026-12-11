@@ -826,52 +826,90 @@ body.player-open .fab-scroll-bubble { bottom: 4.5rem; }
   display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: center;
 }
 
-/* ===== Khu vực Gợi ý tuyển chọn (Curated Picks Carousel) ngay trước kho tổng ===== */
+/* ===== Khu vực Gợi ý tuyển chọn (Curated Picks Horizontal Slider) ngay trước kho tổng ===== */
 .curated-section {
   margin-bottom: .95rem;
-  background: linear-gradient(145deg, rgba(252, 246, 232, .88) 0%, rgba(242, 228, 198, .8) 100%);
+  background: linear-gradient(145deg, rgba(252, 246, 232, .9) 0%, rgba(242, 228, 198, .82) 100%);
   border: 1px solid rgba(181, 84, 31, .34);
   border-radius: 16px;
-  padding: .82rem .9rem .9rem;
+  padding: .82rem .92rem .78rem;
   backdrop-filter: blur(8px);
   box-shadow: inset 0 1px 0 rgba(255, 253, 245, .82), 0 10px 26px -14px rgba(110, 52, 16, .28);
 }
 .curated-head {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: .6rem;
-  margin-bottom: .65rem;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem;
+  margin-bottom: .62rem;
 }
+.curated-head-text { min-width: 0; flex: 1; }
 .curated-head-text h2 {
   font-family: var(--serif); font-size: 1.02rem; font-weight: 700; color: var(--ink);
   line-height: 1.25;
 }
 .curated-head-text p {
-  font-size: .73rem; color: var(--muted); margin-top: 2px;
+  font-size: .73rem; color: var(--muted); margin-top: 2px; line-height: 1.38;
 }
-.curated-nav {
-  display: none; gap: .32rem; flex-shrink: 0;
+.curated-count-pill {
+  flex-shrink: 0; align-self: center;
+  padding: .24rem .6rem; border-radius: 999px;
+  font-size: .7rem; font-weight: 800; letter-spacing: .01em;
+  color: var(--copper-dark);
+  background: rgba(255, 251, 240, .88);
+  border: 1px solid rgba(181, 84, 31, .32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
+  white-space: nowrap;
 }
-.curated-nav-btn {
-  width: 30px; height: 30px; border-radius: 50%;
-  border: 1px solid rgba(181, 84, 31, .35);
-  background: rgba(255, 251, 240, .92);
-  color: var(--copper-dark); font-size: 1rem; font-weight: 700;
-  display: inline-flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: all .18s;
+.curated-track-shell {
+  position: relative;
 }
-.curated-nav-btn:hover { background: var(--copper); color: #FFF7E8; border-color: var(--copper-dark); }
-/* Desktop / Laptop: shrink-fit đủ cả 5 đĩa trên 1 hàng, không cần thanh cuộn ngang */
+.curated-track-shell::before,
+.curated-track-shell::after {
+  content: '';
+  position: absolute; top: 0; bottom: 4px; width: 32px;
+  z-index: 3; pointer-events: none;
+  transition: opacity .22s ease;
+}
+.curated-track-shell::before {
+  left: 0;
+  background: linear-gradient(90deg, rgba(249, 241, 223, .92) 0%, rgba(249, 241, 223, 0) 100%);
+}
+.curated-track-shell::after {
+  right: 0;
+  background: linear-gradient(270deg, rgba(245, 233, 207, .94) 0%, rgba(245, 233, 207, 0) 100%);
+}
+.curated-track-shell.at-start::before { opacity: 0; }
+.curated-track-shell.at-end::after { opacity: 0; }
+
+/* Thanh trượt ngang mượt trên cả Desktop, Tablet & Mobile (hiển thị ~4.65 đĩa trên desktop để lộ mép đĩa kế tiếp) */
 .curated-track {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: .58rem;
-  overflow: visible;
+  display: flex;
+  gap: .66rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: .16rem .1rem .32rem;
+  cursor: grab;
 }
-.curated-track::-webkit-scrollbar { height: 5px; }
-.curated-track::-webkit-scrollbar-thumb { background: rgba(181, 84, 31, .32); border-radius: 99px; }
+.curated-track::-webkit-scrollbar { display: none; }
+.curated-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+.curated-track.is-scrubbing {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
 .curated-card {
-  min-width: 0; width: 100%;
+  flex: 0 0 calc((100% - 2.64rem) / 4.65);
+  min-width: 184px;
+  max-width: 214px;
   scroll-snap-align: start;
-  background: rgba(255, 252, 244, .95);
+  background: rgba(255, 252, 244, .96);
   border: 1px solid rgba(142, 66, 24, .24);
   border-radius: 13px; padding: .52rem;
   display: flex; flex-direction: column; justify-content: space-between;
@@ -895,20 +933,21 @@ body.player-open .fab-scroll-bubble { bottom: 4.5rem; }
   position: absolute; inset: 0;
   width: 100%; height: 100%; object-fit: cover; display: block;
   transition: transform .3s ease;
+  -webkit-user-drag: none;
 }
 .curated-card:hover .curated-cover-wrap img { transform: scale(1.03); }
 .curated-tag {
   position: absolute; top: 5px; left: 5px; z-index: 2;
   font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
-  background: rgba(74, 35, 18, .82); color: #F8E29B;
+  background: rgba(74, 35, 18, .86); color: #F8E29B;
   backdrop-filter: blur(4px); pointer-events: none;
   max-width: calc(100% - 10px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .curated-play-fab {
   position: absolute; right: 6px; bottom: 6px; z-index: 2;
   display: inline-flex; align-items: center; gap: .22rem;
-  padding: .3rem .54rem; border-radius: 999px; border: 1.5px solid rgba(255, 247, 232, .9);
-  background: rgba(181, 84, 31, .94); color: #FFF7E8;
+  padding: .3rem .56rem; border-radius: 999px; border: 1.5px solid rgba(255, 247, 232, .92);
+  background: rgba(181, 84, 31, .95); color: #FFF7E8;
   font-size: .67rem; font-weight: 800; cursor: pointer;
   box-shadow: 0 6px 14px rgba(58, 28, 10, .42);
   transition: transform .18s, background-color .18s;
@@ -919,12 +958,12 @@ body.player-open .fab-scroll-bubble { bottom: 4.5rem; }
 }
 .curated-title {
   font-family: var(--serif); font-size: .82rem; font-weight: 700; color: var(--ink);
-  line-height: 1.26; cursor: pointer;
+  line-height: 1.26; min-height: 2.52em; cursor: pointer;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .curated-title:hover { color: var(--copper); }
 .curated-artist { font-size: .72rem; font-weight: 600; color: var(--copper-dark); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.curated-track-preview { font-size: .66rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.curated-track-preview { font-size: .66rem; color: var(--muted); margin-top: 2px; min-height: 1.25em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .curated-bottom {
   display: flex; align-items: center; justify-content: space-between; gap: .28rem;
   margin-top: .45rem; padding-top: .4rem;
@@ -932,9 +971,75 @@ body.player-open .fab-scroll-bubble { bottom: 4.5rem; }
 }
 .curated-price { font-size: .79rem; font-weight: 800; color: var(--copper); line-height: 1.15; white-space: nowrap; }
 .curated-add-btn {
-  padding: .28rem .46rem; border-radius: 7px; font-size: .67rem; font-weight: 700;
+  padding: .28rem .48rem; border-radius: 7px; font-size: .67rem; font-weight: 700;
   white-space: nowrap; flex-shrink: 0;
 }
+
+/* Thanh trượt điều khiển kiểu Hi-Fi đồng ấm (Analog Slider Bar) */
+.curated-slider-controls {
+  display: flex; align-items: center; gap: .55rem;
+  margin-top: .48rem; padding-top: .46rem;
+  border-top: 1px dashed rgba(181, 84, 31, .22);
+}
+.curated-nav-btn {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  border: 1px solid rgba(181, 84, 31, .38);
+  background: rgba(255, 251, 240, .94);
+  color: var(--copper-dark); font-size: 1.1rem; font-weight: 700; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .18s ease;
+  box-shadow: 0 2px 6px rgba(110, 52, 16, .12);
+}
+.curated-nav-btn:hover:not(:disabled) {
+  background: var(--copper); color: #FFF7E8; border-color: var(--copper-dark);
+  transform: translateY(-1px);
+}
+.curated-nav-btn:disabled,
+.curated-nav-btn.is-disabled {
+  opacity: .34; cursor: default; pointer-events: none;
+  box-shadow: none;
+}
+.curated-scrubber-wrap {
+  flex: 1; min-width: 80px;
+  display: flex; align-items: center; height: 34px;
+}
+.curated-scrubber {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 6px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--copper) 0%, var(--copper) var(--curated-prog, 0%), rgba(181, 84, 31, .18) var(--curated-prog, 0%), rgba(181, 84, 31, .18) 100%);
+  outline: none; cursor: pointer;
+  transition: background .08s linear;
+}
+.curated-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 46px; height: 12px; border-radius: 999px;
+  background: linear-gradient(180deg, #D97A3E 0%, #B5541F 55%, #8E4218 100%);
+  border: 1.5px solid #FFF7E8;
+  box-shadow: 0 2px 6px rgba(90, 40, 12, .38);
+  cursor: grab;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.curated-scrubber::-webkit-slider-thumb:hover {
+  transform: scaleY(1.16);
+  box-shadow: 0 3px 10px rgba(143, 62, 20, .48);
+}
+.curated-scrubber:active::-webkit-slider-thumb { cursor: grabbing; }
+.curated-scrubber::-moz-range-thumb {
+  width: 46px; height: 12px; border-radius: 999px;
+  background: linear-gradient(180deg, #D97A3E 0%, #B5541F 55%, #8E4218 100%);
+  border: 1.5px solid #FFF7E8;
+  box-shadow: 0 2px 6px rgba(90, 40, 12, .38);
+  cursor: grab;
+}
+.curated-scrubber::-moz-range-track {
+  height: 6px; border-radius: 999px; background: transparent;
+}
+.curated-range-label {
+  font-size: .7rem; font-weight: 800; color: var(--copper-dark);
+  white-space: nowrap; flex-shrink: 0; min-width: 3.5rem; text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .catalog-all-head {
   display: flex; align-items: center; justify-content: space-between; gap: .5rem;
   margin: .2rem 0 .5rem;
@@ -942,26 +1047,32 @@ body.player-open .fab-scroll-bubble { bottom: 4.5rem; }
 .catalog-all-head h2 {
   font-family: var(--serif); font-size: .96rem; font-weight: 700; color: var(--ink);
 }
-/* Tablet / Mobile (< 900px): chuyển về thanh trượt ngang mượt, cố định kích thước đồng đều cả 5 đĩa */
+/* Tablet (641px - 899px) */
 @media (max-width: 899px) {
-  .curated-nav { display: inline-flex; }
-  .curated-track {
-    display: flex; gap: .6rem;
-    overflow-x: auto; scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin; scrollbar-color: rgba(181, 84, 31, .35) transparent;
-    padding-bottom: .25rem;
-  }
-  .curated-card { flex: 0 0 176px; width: 176px; max-width: 176px; }
+  .curated-track { gap: .6rem; }
+  .curated-card { flex: 0 0 182px; min-width: 182px; max-width: 182px; }
 }
+/* Mobile (<= 640px): giữ vùng chạm >= 44px cho nút trượt & thanh kéo, lộ mép đĩa thứ 3 */
 @media (max-width: 640px) {
-  .curated-section { padding: .66rem .65rem .72rem; margin-bottom: .75rem; border-radius: 13px; }
+  .curated-section { padding: .66rem .65rem .62rem; margin-bottom: .75rem; border-radius: 13px; }
+  .curated-head { gap: .45rem; margin-bottom: .52rem; }
   .curated-head-text h2 { font-size: .9rem; }
   .curated-head-text p { font-size: .68rem; }
-  .curated-nav { display: none; }
-  .curated-card { flex: 0 0 162px; width: 162px; max-width: 162px; padding: .48rem; }
+  .curated-count-pill { font-size: .65rem; padding: .2rem .48rem; align-self: flex-start; margin-top: 2px; }
+  .curated-track-shell::before,
+  .curated-track-shell::after { width: 20px; }
+  .curated-track { gap: .54rem; scroll-snap-type: x mandatory; }
+  .curated-card { flex: 0 0 162px; min-width: 162px; max-width: 162px; padding: .48rem; }
   .curated-title { font-size: .78rem; }
-  .curated-price { font-size: .76rem; }
+  .curated-price { font-size: .75rem; }
+  .curated-play-fab { padding: .34rem .58rem; font-size: .68rem; }
+  .curated-add-btn { min-height: 32px; padding: .3rem .52rem; font-size: .68rem; }
+  .curated-slider-controls { gap: .4rem; margin-top: .38rem; padding-top: .36rem; }
+  .curated-nav-btn { width: 44px; height: 44px; font-size: 1.25rem; }
+  .curated-scrubber-wrap { height: 44px; }
+  .curated-scrubber::-webkit-slider-thumb { width: 34px; height: 14px; }
+  .curated-scrubber::-moz-range-thumb { width: 34px; height: 14px; }
+  .curated-range-label { font-size: .66rem; min-width: 3.1rem; }
 }
 
 /* Đường ngăn cách Kết thúc danh mục & Vòng lặp vô tận */
@@ -1742,14 +1853,21 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       <div class="curated-head">
         <div class="curated-head-text">
           <h2 id="curatedHeading">✨ Gợi ý tuyển chọn — Bấm nghe thử 30s ngay</h2>
-          <p id="curatedSub">5 đĩa than tiêu biểu có ảnh bìa sắc nét &amp; bản nghe thử 30s tuyển chọn để bạn bắt đầu</p>
+          <p id="curatedSub">11 đĩa than tiêu biểu có ảnh bìa sắc nét &amp; bản nghe thử 30s — kéo thanh trượt hoặc vuốt ngang để khám phá</p>
         </div>
-        <div class="curated-nav" aria-label="Điều hướng gợi ý tuyển chọn">
-          <button type="button" class="curated-nav-btn" onclick="scrollCurated(-1)" aria-label="Cuộn trái">‹</button>
-          <button type="button" class="curated-nav-btn" onclick="scrollCurated(1)" aria-label="Cuộn phải">›</button>
-        </div>
+        <span class="curated-count-pill" id="curatedCountPill">11 đĩa</span>
       </div>
-      <div class="curated-track" id="curatedTrack"></div>
+      <div class="curated-track-shell at-start" id="curatedTrackShell">
+        <div class="curated-track" id="curatedTrack"></div>
+      </div>
+      <div class="curated-slider-controls" id="curatedSliderControls" aria-label="Thanh trượt ngang gợi ý tuyển chọn">
+        <button type="button" class="curated-nav-btn is-disabled" id="curatedPrevBtn" onclick="scrollCurated(-1)" aria-label="Trượt sang trái" disabled>‹</button>
+        <div class="curated-scrubber-wrap">
+          <input type="range" class="curated-scrubber" id="curatedScrubber" min="0" max="1000" value="0" step="1" aria-label="Thanh trượt ngang danh sách đĩa tuyển chọn">
+        </div>
+        <button type="button" class="curated-nav-btn" id="curatedNextBtn" onclick="scrollCurated(1)" aria-label="Trượt sang phải">›</button>
+        <span class="curated-range-label" id="curatedRangeLabel">1–5 / 11</span>
+      </div>
     </div>
 
     <div class="acc-promo-banner" id="accPromoBanner">* Giảm giá phụ kiện khi mua cùng đĩa than / mâm than — inbox để được tư vấn</div>
@@ -2172,8 +2290,14 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       usp2: 'Giao hỏa tốc 2H',
       usp3: 'Bảo dưỡng Hue Sound Vinyl Care',
       curatedHeading: '✨ Gợi ý tuyển chọn — Bấm nghe thử 30s ngay',
-      curatedSub: '5 đĩa than tiêu biểu có ảnh bìa sắc nét & bản nghe thử 30s tuyển chọn để bạn bắt đầu',
+      curatedSub: '11 đĩa than tiêu biểu có ảnh bìa sắc nét & bản nghe thử 30s — kéo thanh trượt hoặc vuốt ngang để khám phá',
       curatedAdd: '+ Giỏ',
+      curatedOrder: 'Đặt hàng',
+      curatedNotify: '🔔 Báo về',
+      curatedCountUnit: 'đĩa',
+      curatedPrevLbl: 'Trượt sang trái',
+      curatedNextLbl: 'Trượt sang phải',
+      curatedScrubLbl: 'Thanh trượt ngang danh sách đĩa tuyển chọn',
       quickAudio: '🎧 Có nghe thử 30s',
       advFilterBtn: '⚙️ Lọc nâng cao',
       filterDrawerTitle: '⚙️ Bộ Lọc Nâng Cao',
@@ -2356,8 +2480,14 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       usp2: '2H Express Delivery',
       usp3: 'Hue Sound Vinyl Care',
       curatedHeading: '✨ Curated Picks — Play 30s Preview Instantly',
-      curatedSub: '5 signature vinyl LPs with crisp covers & 30s audio previews to start your listening session',
+      curatedSub: '11 signature vinyl LPs with crisp covers & 30s audio previews — drag the slider or swipe horizontally to explore',
       curatedAdd: '+ Cart',
+      curatedOrder: 'Order',
+      curatedNotify: '🔔 Notify',
+      curatedCountUnit: 'LPs',
+      curatedPrevLbl: 'Slide left',
+      curatedNextLbl: 'Slide right',
+      curatedScrubLbl: 'Curated picks horizontal slider',
       quickAudio: '🎧 30s Preview',
       advFilterBtn: '⚙️ Advanced Filters',
       filterDrawerTitle: '⚙️ Advanced Filters',
@@ -2631,6 +2761,12 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     document.getElementById('usp3').innerText = L.usp3;
     document.getElementById('curatedHeading').innerText = L.curatedHeading;
     document.getElementById('curatedSub').innerText = L.curatedSub;
+    const cPrev = document.getElementById('curatedPrevBtn');
+    const cNext = document.getElementById('curatedNextBtn');
+    const cScrub = document.getElementById('curatedScrubber');
+    if (cPrev) cPrev.setAttribute('aria-label', L.curatedPrevLbl);
+    if (cNext) cNext.setAttribute('aria-label', L.curatedNextLbl);
+    if (cScrub) cScrub.setAttribute('aria-label', L.curatedScrubLbl);
     document.getElementById('filterDrawerTitle').innerText = L.filterDrawerTitle;
     document.getElementById('filterDrawerGenreLbl').innerText = L.filterDrawerGenreLbl;
     document.getElementById('filterDrawerDetailLbl').innerText = L.filterDrawerDetailLbl;
@@ -3326,14 +3462,147 @@ footer a { color: var(--copper-dark); font-weight: 600; }
     if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  // ===== KHU VUC GOI Y TUYEN CHON (CURATED PICKS CAROUSEL) =====
+  // ===== KHU VUC GOI Y TUYEN CHON (CURATED PICKS HORIZONTAL SLIDER) =====
   const CURATED_PICKS_CONFIG = [
+    { sku: 'VN-QVTH-DUONGVE-560', tagVi: 'Hãng Đĩa Thời Đại', tagEn: 'Thoi Dai Records' },
     { sku: 'VN-QUYNH-19XX-LP-NEW-BK', tagVi: 'BK Production', tagEn: 'BK Production' },
     { sku: 'VN-DONG-L-NAY-E-LP-NEW-NAM', tagVi: 'Trịnh Công Sơn', tagEn: 'Trinh Cong Son' },
     { sku: 'VN-THUY-NOIYEUBE-20', tagVi: 'Gia Định Audio', tagEn: 'Gia Dinh Audio' },
     { sku: 'NN-PINK-F-WISH-LP-BLACK-PIN', tagVi: 'Rock & Metal', tagEn: 'Rock & Metal' },
-    { sku: 'VN-SSS-VOLUME-TWO-2LP', tagVi: 'Nhạc Việt Nam', tagEn: 'Vietnamese Music' }
+    { sku: 'VN-SSS-VOLUME-TWO-2LP', tagVi: 'Nhạc Việt Nam', tagEn: 'Vietnamese Music' },
+    { sku: 'VN-MY-TAM-TAM-9-LP-NEW-VIE', tagVi: 'Nhạc Việt trẻ', tagEn: 'Modern VN Pop' },
+    { sku: 'VN-BOLERO-BONGLAAI-7', tagVi: 'Trịnh Công Sơn', tagEn: 'Trinh Cong Son' },
+    { sku: 'VN-NHIEU-LOICUTAV-13', tagVi: 'Gia Định Audio', tagEn: 'Gia Dinh Audio' },
+    { sku: 'VN-NHIEU-NGUYENAN-15', titleOverride: 'Nguyễn Ánh 9 – Lặng lẽ tiếng dương cầm', tagVi: 'Dương cầm & Vocal', tagEn: 'Piano & Vocal' },
+    { sku: 'VN-QUYNH-EM-OI-LP-NEW-BK', tagVi: 'BK Production', tagEn: 'BK Production' }
   ];
+
+  let curatedSliderBound = false;
+  let curatedScrollRaf = 0;
+
+  function syncCuratedSliderUI() {
+    const track = document.getElementById('curatedTrack');
+    const shell = document.getElementById('curatedTrackShell');
+    const scrubber = document.getElementById('curatedScrubber');
+    const prevBtn = document.getElementById('curatedPrevBtn');
+    const nextBtn = document.getElementById('curatedNextBtn');
+    const rangeLbl = document.getElementById('curatedRangeLabel');
+    const controls = document.getElementById('curatedSliderControls');
+    if (!track) return;
+
+    const cards = track.querySelectorAll('.curated-card');
+    const total = cards.length;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const hasOverflow = maxScroll > 4;
+
+    if (controls) controls.style.display = hasOverflow ? 'flex' : 'none';
+    const ratio = hasOverflow ? Math.min(1, Math.max(0, track.scrollLeft / maxScroll)) : 0;
+    const atStart = !hasOverflow || track.scrollLeft <= 3;
+    const atEnd = !hasOverflow || track.scrollLeft >= maxScroll - 3;
+
+    if (shell) {
+      shell.classList.toggle('at-start', atStart);
+      shell.classList.toggle('at-end', atEnd);
+    }
+    if (prevBtn) {
+      prevBtn.disabled = atStart;
+      prevBtn.classList.toggle('is-disabled', atStart);
+    }
+    if (nextBtn) {
+      nextBtn.disabled = atEnd;
+      nextBtn.classList.toggle('is-disabled', atEnd);
+    }
+    if (scrubber) {
+      if (!track.classList.contains('is-scrubbing')) {
+        scrubber.value = String(Math.round(ratio * 1000));
+      }
+      scrubber.style.setProperty('--curated-prog', (ratio * 100).toFixed(1) + '%');
+    }
+    if (rangeLbl && total > 0) {
+      const firstCard = cards[0];
+      const gap = parseFloat(getComputedStyle(track).gap || '10') || 10;
+      const step = (firstCard ? firstCard.getBoundingClientRect().width : 190) + gap;
+      const visibleCount = Math.max(1, Math.min(total, Math.floor((track.clientWidth + gap * 0.6) / step)));
+      const startIdx = atEnd
+        ? Math.max(1, total - visibleCount + 1)
+        : Math.min(total, Math.max(1, Math.round(track.scrollLeft / step) + 1));
+      const endIdx = Math.min(total, startIdx + visibleCount - 1);
+      rangeLbl.textContent = (startIdx === endIdx) ? `${startIdx} / ${total}` : `${startIdx}–${endIdx} / ${total}`;
+    }
+  }
+
+  function initCuratedSlider() {
+    if (curatedSliderBound) return;
+    const track = document.getElementById('curatedTrack');
+    const scrubber = document.getElementById('curatedScrubber');
+    if (!track || !scrubber) return;
+    curatedSliderBound = true;
+
+    track.addEventListener('scroll', () => {
+      if (curatedScrollRaf) return;
+      curatedScrollRaf = requestAnimationFrame(() => {
+        curatedScrollRaf = 0;
+        syncCuratedSliderUI();
+      });
+    }, { passive: true });
+
+    scrubber.addEventListener('input', () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const ratio = Number(scrubber.value) / 1000;
+      track.classList.add('is-scrubbing');
+      track.scrollLeft = ratio * maxScroll;
+      scrubber.style.setProperty('--curated-prog', (ratio * 100).toFixed(1) + '%');
+      syncCuratedSliderUI();
+    });
+    const endScrub = () => { track.classList.remove('is-scrubbing'); };
+    scrubber.addEventListener('change', endScrub);
+    scrubber.addEventListener('pointerup', endScrub);
+    scrubber.addEventListener('touchend', endScrub);
+
+    // Keo chuot ngang truc tiep tren desktop (giu nguyen click binh thuong len link/nut)
+    let dragActive = false;
+    let dragMoved = false;
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+
+    track.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      dragActive = true;
+      dragMoved = false;
+      dragStartX = e.pageX;
+      dragStartScroll = track.scrollLeft;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragActive) return;
+      const dx = e.pageX - dragStartX;
+      if (!dragMoved && Math.abs(dx) > 6) {
+        dragMoved = true;
+        track.classList.add('is-dragging');
+      }
+      if (dragMoved) {
+        e.preventDefault();
+        track.scrollLeft = dragStartScroll - dx;
+      }
+    });
+    window.addEventListener('mouseup', () => {
+      if (!dragActive) return;
+      dragActive = false;
+      if (dragMoved) {
+        track.classList.remove('is-dragging');
+        setTimeout(() => { dragMoved = false; }, 60);
+      }
+    });
+    track.addEventListener('click', (e) => {
+      if (dragMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    window.addEventListener('resize', () => {
+      syncCuratedSliderUI();
+    }, { passive: true });
+  }
 
   function hasAnyActiveFilter() {
     const q = document.getElementById('searchInput') ? document.getElementById('searchInput').value.trim() : '';
@@ -3356,6 +3625,7 @@ footer a { color: var(--copper-dark); font-weight: 600; }
   function renderCuratedPicks() {
     const sec = document.getElementById('curatedSection');
     const track = document.getElementById('curatedTrack');
+    const countPill = document.getElementById('curatedCountPill');
     if (!sec || !track) return;
     if (activeCategory !== 'vinyl' || hasAnyActiveFilter()) {
       sec.style.display = 'none';
@@ -3374,6 +3644,10 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       return;
     }
 
+    if (countPill) {
+      countPill.textContent = `${picks.length} ${L.curatedCountUnit || (lang === 'en' ? 'LPs' : 'đĩa')}`;
+    }
+
     track.innerHTML = picks.map(({ cfg, item }) => {
       const skuEsc = escHtml(item.sku);
       const I = window.HSE_I18N;
@@ -3387,33 +3661,43 @@ footer a { color: var(--copper-dark); font-weight: 600; }
       const playLbl = L.btnPlay;
       const playingLbl = L.btnPlaying;
       const isPlayingThis = (activeAudioSku === item.sku) && !audioEl.paused;
+      const productHref = item.slug ? (window.HSE_BASE_PREFIX || '') + 'p/' + escHtml(item.slug) + '/' : '#';
+      let ctaBtn = `<button type="button" class="btn btn-add curated-add-btn" onclick="addToCart('${skuEsc}')">${escHtml(L.curatedAdd)}</button>`;
+      if (item.s === 'out_of_stock') {
+        ctaBtn = `<button type="button" class="btn btn-wait curated-add-btn" onclick="openWaitlist('${skuEsc}')">${escHtml(L.curatedNotify || L.btnWait)}</button>`;
+      } else if (item.s === 'pre-order') {
+        ctaBtn = `<button type="button" class="btn btn-add curated-add-btn" onclick="addToCart('${skuEsc}')">${escHtml(L.curatedOrder || L.curatedAdd)}</button>`;
+      }
       return `
         <article class="curated-card">
           <div>
-            <a class="curated-cover-wrap" href="${item.slug ? (window.HSE_BASE_PREFIX || '') + 'p/' + escHtml(item.slug) + '/' : '#'}" style="display:block;text-decoration:none;">
+            <a class="curated-cover-wrap" href="${productHref}" style="display:block;text-decoration:none;">
               ${hasCover
                 ? `<img src="${escHtml(item.img)}" alt="${escHtml(imgAlt)}" data-t="${escHtml(displayTitle)}" data-a="${escHtml(displayArtist)}" data-f="${escHtml(item.f || 'LP')}" loading="lazy" decoding="async" onerror="window.applyVinylFallback(this)">`
                 : coverFallbackSvg(item)}
               <span class="curated-tag">★ ${escHtml(tagLabel)}</span>
               ${hasAudio ? `<button type="button" class="curated-play-fab ${isPlayingThis ? 'playing' : ''}" data-sku="${skuEsc}" data-play-label="${escHtml(playLbl)}" data-playing-label="${escHtml(playingLbl)}" onclick="event.stopPropagation(); event.preventDefault(); toggleSample(this, '${skuEsc}')">${isPlayingThis ? escHtml(playingLbl) : escHtml(playLbl)}</button>` : ''}
             </a>
-            <a class="curated-title" href="${item.slug ? 'p/' + escHtml(item.slug) + '/' : '#'}" style="display:block;text-decoration:none;color:inherit;">${escHtml(displayTitle)}</a>
+            <a class="curated-title" href="${productHref}" style="display:block;text-decoration:none;color:inherit;">${escHtml(displayTitle)}</a>
             <div class="curated-artist">${escHtml(displayArtist)}</div>
-            ${item.aud_track ? `<div class="curated-track-preview" title="${escHtml(item.aud_track)}">♪ ${escHtml(item.aud_track)}</div>` : ''}
+            <div class="curated-track-preview" title="${item.aud_track ? escHtml(item.aud_track) : ''}">${item.aud_track ? '♪ ' + escHtml(item.aud_track) : '&nbsp;'}</div>
           </div>
           <div class="curated-bottom">
             <span class="curated-price">${formatVnd(item.p)}</span>
-            <button type="button" class="btn btn-add curated-add-btn" onclick="addToCart('${skuEsc}')">${escHtml(L.curatedAdd)}</button>
+            ${ctaBtn}
           </div>
         </article>`;
     }).join('');
     sec.style.display = 'block';
+    initCuratedSlider();
+    requestAnimationFrame(() => syncCuratedSliderUI());
   }
 
   window.scrollCurated = function(dir) {
     const track = document.getElementById('curatedTrack');
     if (!track) return;
-    track.scrollBy({ left: dir * 240, behavior: 'smooth' });
+    const step = Math.max(220, Math.round(track.clientWidth * 0.72));
+    track.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
 
   window.setRegion = function(reg) {
