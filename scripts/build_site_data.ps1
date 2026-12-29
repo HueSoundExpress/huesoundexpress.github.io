@@ -1445,7 +1445,7 @@ if ($GenerateProductPages) {
         $primaryCtaHtml = if ($it.s -eq "out_of_stock") {
             "<a class='btn btn-copper' href='../../?waitlist=$([Uri]::EscapeDataString($it.sku))'>🔔 Báo về</a>"
         } else {
-            "<a class='btn btn-copper' href='../../?add=$([Uri]::EscapeDataString($it.sku))'>+ Giỏ / Báo giá</a>"
+            "<a class='btn btn-copper' href='../../?add=$([Uri]::EscapeDataString($it.sku))'>+Giỏ/ Liên hệ</a>"
         }
 
         $pageDataJson = ([PSCustomObject]@{

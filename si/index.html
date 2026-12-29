@@ -1,0 +1,2613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Bảng Đặt Hàng Sỉ Đối Tác • Hue Sound Express</title>
+<meta name="description" content="Trang đặt hàng sỉ nhanh dành riêng cho đối tác Hue Sound Express.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E7D5AE'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23B5541F' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23CFA042' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%237E3210'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #E7D5AE;
+  --paper-light: #F4E9CC;
+  --paper-edge: #B59B6D;
+  --paper-card: rgba(250, 242, 222, 0.92);
+  --paper-card-solid: #FAF2DE;
+  --paper-row-alt: rgba(244, 233, 204, 0.55);
+  --paper-selected: #EFE5C5;
+  --copper: #B5541F;
+  --copper-dark: #7E3210;
+  --copper-light: #DC8644;
+  --copper-grad: linear-gradient(135deg, #DC8644 0%, #B85922 48%, #8C3A12 100%);
+  --copper-grad-hover: linear-gradient(135deg, #E59654 0%, #C66429 48%, #9A4216 100%);
+  --gold: #CFA042;
+  --gold-soft: rgba(207, 160, 66, 0.22);
+  --ink: #4A2312;
+  --muted: #6F5139;
+  --border: rgba(142, 66, 24, 0.22);
+  --border-strong: rgba(142, 66, 24, 0.48);
+  --sage: #2F5E43;
+  --sage-soft: rgba(47, 94, 67, 0.14);
+  --warn-bg: rgba(207, 160, 66, 0.22);
+  --warn-border: rgba(181, 84, 31, 0.42);
+  --danger: #A6342A;
+  --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Lora", Georgia, serif;
+  --shadow-sm: 0 2px 8px rgba(74, 35, 18, 0.08);
+  --shadow-md: 0 8px 24px rgba(74, 35, 18, 0.14);
+  --shadow-lg: 0 14px 40px rgba(74, 35, 18, 0.24);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  background-color: #D2BC92;
+  background-image: radial-gradient(ellipse at 50% 10%, #F4E9CC 0%, #E7D5AE 48%, #C9B184 92%, #B59B6D 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  padding-bottom: 124px;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+
+/* ===== ACCESS GATE (khi không có mã link riêng) ===== */
+.gate-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.gate-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--paper-card-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 32px 26px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+.gate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(207, 160, 66, 0.55);
+  color: var(--copper-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.gate-card h1 {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.gate-card p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.gate-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gate-input {
+  flex: 1;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #FFFDF7;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.gate-input:focus { outline: 2px solid var(--copper); border-color: var(--copper); }
+.gate-err {
+  font-size: 0.78rem;
+  color: var(--danger);
+  font-weight: 600;
+  min-height: 20px;
+  margin-bottom: 10px;
+}
+.gate-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin: 14px 0;
+}
+.gate-divider::before, .gate-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(244, 233, 204, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--paper-card-solid);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.back-link:hover {
+  background: #FFF9EB;
+  border-color: var(--copper);
+  color: var(--copper-dark);
+}
+.back-txt-short { display: none; }
+.brand-center {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand-mark { width: 34px; height: 34px; flex-shrink: 0; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-name {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand-sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.top-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: none;
+  background: var(--copper-grad);
+  color: #FFF9EE;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(140, 58, 18, 0.25);
+  transition: background .15s, transform .15s;
+}
+.top-cart-btn:hover { background: var(--copper-grad-hover); transform: translateY(-1px); }
+.top-cart-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #FFF7E4;
+  color: var(--copper-dark);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 16px 32px;
+}
+
+/* ===== CATEGORY SWITCHER (Đĩa Than LP / Đĩa CD) ===== */
+.cat-switch-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.cat-switch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--paper-card);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all .16s ease;
+}
+.cat-switch-btn:hover { background: #FFFBF0; border-color: var(--copper); }
+.cat-switch-btn.active {
+  background: var(--copper-grad);
+  border-color: var(--copper-dark);
+  color: #FFF9EE;
+  box-shadow: 0 6px 16px -6px rgba(126, 50, 16, 0.45);
+}
+.cat-switch-cnt {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: rgba(74, 35, 18, 0.10);
+  color: var(--copper-dark);
+}
+.cat-switch-btn.active .cat-switch-cnt {
+  background: rgba(255, 247, 228, 0.24);
+  color: #FFF9EE;
+}
+
+/* ===== POLICY STRIP ===== */
+.policy-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--paper-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 14px;
+}
+.policy-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.policy-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.p-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #FFF9EB;
+  border: 1px solid rgba(181, 84, 31, 0.28);
+  color: var(--ink);
+}
+.p-chip strong { color: var(--copper-dark); }
+.p-chip.is-moq {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--copper-dark);
+}
+.p-chip.is-sage {
+  background: var(--sage-soft);
+  border-color: rgba(47, 94, 67, 0.28);
+  color: var(--sage);
+}
+
+/* ===== FILTER TOOLBAR ===== */
+.toolbar {
+  position: sticky;
+  top: 63px;
+  z-index: 30;
+  background: rgba(250, 242, 222, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.search-box {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 200px;
+}
+.search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 36px 9px 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.search-input::placeholder { color: #8B6F56; }
+.search-input:focus { outline: 2px solid var(--copper); border-color: var(--copper); }
+.search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  display: none;
+}
+.search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
+
+.select-label {
+  min-height: 44px;
+  padding: 8px 28px 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 250px;
+}
+.select-label:focus { outline: 2px solid var(--copper); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--paper-light);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-ghost:hover { background: #FFF8E8; border-color: var(--copper); }
+
+.seg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #FFFDF7;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+}
+.seg-btn:hover { border-color: var(--copper); color: var(--ink); }
+.seg-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFF7E4;
+}
+.seg-btn .cnt { font-size: 0.72rem; opacity: 0.85; }
+.seg-btn.is-cart-tab.active { background: var(--sage); border-color: var(--sage); }
+
+.toolbar-meta {
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* ===== REGION & LABEL GROUPS ===== */
+.region-block { margin-bottom: 24px; }
+.region-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #4A2312 0%, #6A341B 100%);
+  color: #FFF7E4;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.region-header h2 {
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.region-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 247, 228, 0.16);
+  color: #F4DB8D;
+  white-space: nowrap;
+}
+
+.label-group {
+  background: var(--paper-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.label-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: rgba(231, 213, 174, 0.65);
+  color: var(--ink);
+  font-family: var(--sans);
+  cursor: pointer;
+  text-align: left;
+  transition: background .15s;
+}
+.label-head:hover { background: rgba(231, 213, 174, 0.92); }
+.label-group.collapsed .label-head { border-bottom: none; }
+.label-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.label-chev {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  color: var(--copper-dark);
+  transition: transform .18s;
+  flex-shrink: 0;
+}
+.label-group.collapsed .label-chev { transform: rotate(-90deg); }
+.label-title { font-family: var(--serif); font-size: 0.98rem; font-weight: 700; color: var(--ink); }
+.label-meta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.label-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #FFF9EB;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.label-badge.has-picked { background: var(--sage); border-color: var(--sage); color: #FFFDF8; }
+
+.label-body { display: block; }
+.label-group.collapsed .label-body { display: none; }
+
+/* ===== DESKTOP TABLE HEADER ===== */
+.sheet-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 115px 145px 132px 124px;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(244, 233, 204, 0.8);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.sheet-head .col-r { text-align: right; }
+.sheet-head .col-c { text-align: center; }
+
+/* ===== ORDER ROW ===== */
+.order-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 115px 145px 132px 124px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(142, 66, 24, 0.13);
+  background: rgba(255, 252, 245, 0.52);
+  transition: background .15s;
+}
+.order-row:nth-child(even) { background: var(--paper-row-alt); }
+.order-row:last-child { border-bottom: none; }
+.order-row:hover { background: rgba(255, 248, 230, 0.95); }
+.order-row.in-cart {
+  background: var(--paper-selected);
+  box-shadow: inset 4px 0 0 var(--sage);
+}
+.order-row.has-draft { box-shadow: inset 4px 0 0 var(--gold); }
+.order-row.in-cart.has-draft { box-shadow: inset 4px 0 0 var(--copper); }
+
+.prod-cell { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.thumb-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #DFC99B;
+  flex-shrink: 0;
+  padding: 0;
+  cursor: zoom-in;
+}
+.thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.prod-info { min-width: 0; flex: 1; }
+.prod-title-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; line-height: 1.3; }
+.prod-title { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+.prod-artist { font-weight: 600; font-size: 0.82rem; color: var(--copper-dark); }
+.prod-sub {
+  margin-top: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.tag-mini {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(142, 66, 24, 0.09);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.69rem;
+}
+.tag-mini.is-cd { background: rgba(47, 94, 67, 0.14); color: var(--sage); }
+.tag-mini.is-sign { background: var(--gold-soft); color: var(--copper-dark); }
+.tag-sku { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.68rem; color: var(--muted); }
+.in-cart-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--sage);
+  color: #FFFDF8;
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+.price-list-cell {
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(111, 81, 57, 0.55);
+}
+.price-list-cell.is-contact { text-decoration: none; font-style: italic; font-size: 0.76rem; }
+.price-ws-cell {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.price-ws-val { font-size: 0.95rem; font-weight: 800; color: var(--copper-dark); }
+.price-ws-val.is-contact { font-size: 0.86rem; color: var(--copper); }
+.disc-pill {
+  display: inline-flex;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+.disc-pill.is-high { background: rgba(181, 84, 31, 0.14); color: var(--copper-dark); }
+
+/* ===== QTY STEPPER ===== */
+.qty-wrap {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: #FFFDF8;
+  overflow: hidden;
+  height: 40px;
+}
+.qty-btn {
+  width: 36px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+.qty-btn:hover { background: var(--paper-light); color: var(--copper-dark); }
+.qty-btn:active { background: var(--paper); }
+.qty-input {
+  width: 52px;
+  height: 100%;
+  border: none;
+  border-left: 1px solid rgba(142, 66, 24, 0.15);
+  border-right: 1px solid rgba(142, 66, 24, 0.15);
+  background: transparent;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  -moz-appearance: textfield;
+}
+.qty-input::-webkit-outer-spin-button,
+.qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty-input:focus { outline: none; background: #FFF5DC; }
+
+/* ===== ADD BUTTON ===== */
+.btn-add-row {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  background: var(--copper-grad);
+  color: #FFF9EE;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(140, 58, 18, 0.22);
+  transition: background .15s, transform .1s;
+}
+.btn-add-row:hover { background: var(--copper-grad-hover); }
+.btn-add-row:active { transform: scale(0.98); }
+.btn-add-row.is-added {
+  background: var(--sage);
+  box-shadow: 0 2px 6px rgba(47, 94, 67, 0.22);
+}
+.btn-add-row.is-added:hover { background: #264F38; }
+
+.mobile-price-row { display: none; }
+
+/* ===== STICKY BOTTOM BAR + MOQ PROGRESS ===== */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: rgba(74, 35, 18, 0.97);
+  color: #FFF7E4;
+  border-top: 2px solid var(--gold);
+  box-shadow: 0 -6px 24px rgba(42, 18, 8, 0.30);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(110%);
+  transition: transform .22s ease;
+}
+.bottom-bar.show { transform: translateY(0); }
+.bottom-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bottom-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.bottom-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.bottom-count { font-size: 0.82rem; font-weight: 700; color: #F4DB8D; }
+.bottom-save { font-size: 0.78rem; font-weight: 600; color: #A8E0BC; }
+.bottom-total { font-size: 1.02rem; font-weight: 800; color: #FFFDF8; }
+.moq-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.moq-track {
+  width: 110px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 247, 228, 0.22);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.moq-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #F4C95D;
+  transition: width .22s ease, background .22s ease;
+}
+.moq-fill.ok { background: #64D28A; }
+.moq-text { color: #FFDFA0; }
+.moq-text.ok { color: #9BE8B7; }
+
+.bottom-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.btn-bulk-add {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid #F4DB8D;
+  background: rgba(244, 219, 141, 0.16);
+  color: #FFF4D4;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-bulk-add:hover { background: rgba(244, 219, 141, 0.28); }
+.btn-open-cart {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #F0C765 0%, #CFA042 100%);
+  color: #3A1A0B;
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+}
+.btn-open-cart:hover { filter: brightness(1.06); }
+
+/* ===== DRAWER & MODAL ===== */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(34, 15, 7, 0.56);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.backdrop.open { opacity: 1; pointer-events: auto; }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  width: min(500px, 100vw);
+  background: var(--paper-card-solid);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(105%);
+  transition: transform .24s ease;
+}
+.drawer.open { transform: translateX(0); }
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--paper-light);
+  border-bottom: 1px solid var(--border-strong);
+}
+.drawer-head h2 { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); }
+.close-x {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #FFFDF7;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.close-x:hover { border-color: var(--copper); color: var(--copper-dark); }
+.drawer-body { flex: 1; overflow-y: auto; padding: 14px 16px 28px; }
+
+.moq-drawer-box {
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.45;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--copper-dark);
+}
+.moq-drawer-box.ok {
+  background: var(--sage-soft);
+  border-color: rgba(47, 94, 67, 0.35);
+  color: var(--sage);
+}
+
+.cart-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.btn-clear-all {
+  border: none;
+  background: transparent;
+  color: var(--danger);
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.cart-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 11px;
+  background: #FFFDF7;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.cart-item-main { min-width: 0; flex: 1; }
+.cart-item-title { font-weight: 700; font-size: 0.84rem; color: var(--ink); line-height: 1.3; }
+.cart-item-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+.cart-item-prices {
+  margin-top: 4px;
+  font-size: 0.76rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.cart-item-prices .old { text-decoration: line-through; color: var(--muted); }
+.cart-item-prices .ws { font-weight: 800; color: var(--copper-dark); }
+.cart-item-ctrl { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.cart-mini-step {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--paper-light);
+  overflow: hidden;
+  height: 34px;
+}
+.cart-mini-step button {
+  width: 30px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cart-mini-step input {
+  width: 40px;
+  height: 100%;
+  border: none;
+  background: #FFFDF8;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.cart-sub-val { font-size: 0.82rem; font-weight: 800; color: var(--ink); }
+
+.summary-card {
+  background: #FFF9EB;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 12px 0 14px;
+}
+.sum-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  padding: 4px 0;
+  color: var(--muted);
+}
+.sum-line.is-save { color: var(--sage); font-weight: 700; }
+.sum-line.is-note { font-size: 0.75rem; color: var(--copper-dark); font-style: italic; }
+.sum-line.is-total {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--copper-dark);
+}
+
+.form-box h3 { font-family: var(--serif); font-size: 0.94rem; margin-bottom: 10px; color: var(--ink); }
+.field {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: #FFFDF8;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.field:focus { outline: 2px solid var(--copper); border-color: var(--copper); }
+
+.cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: none;
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  color: #fff;
+  transition: opacity .15s, filter .15s;
+}
+.btn-cta.is-locked { opacity: 0.52; }
+.btn-zalo { background: #0068FF; }
+.btn-zalo:hover { background: #0057D9; }
+.btn-wa { background: #21B358; }
+.btn-wa:hover { background: #1B994A; }
+
+.sub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+.text-act {
+  border: none;
+  background: transparent;
+  color: var(--copper-dark);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 6px 4px;
+}
+.text-act:hover { color: var(--ink); }
+.quote-hint { margin-top: 10px; font-size: 0.73rem; color: var(--muted); line-height: 1.5; }
+
+/* ===== COVER PREVIEW MODAL ===== */
+.cover-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.94);
+  z-index: 80;
+  width: min(360px, 90vw);
+  background: var(--paper-card-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s, transform .18s;
+}
+.cover-modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+.cover-modal img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 10px;
+  background: #DFC99B;
+}
+.cover-modal-title { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+.cover-modal-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+/* ===== EMPTY / LOADING / TOAST ===== */
+.state-box {
+  background: var(--paper-card);
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.state-box strong { color: var(--ink); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 90;
+  background: #3A1A0B;
+  color: #FFF7E4;
+  border: 1px solid var(--gold);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  max-width: 92vw;
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.page-foot {
+  max-width: 1180px;
+  margin: 18px auto 0;
+  padding: 14px 16px 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.page-foot a { color: var(--copper-dark); font-weight: 700; text-decoration: none; }
+.page-foot a:hover { text-decoration: underline; }
+
+/* ===== PRINT QUOTE PDF (Đúng quy ước Hue Sound Express) ===== */
+#quote-print-sheet { display: none; }
+@media print {
+  body { background: #fff !important; color: #111 !important; padding: 0 !important; }
+  body > *:not(#quote-print-sheet) { display: none !important; }
+  #quote-print-sheet {
+    display: block !important;
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 11px;
+    color: #1A1A1A;
+    padding: 8px;
+  }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #7E3210;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .q-brand h1 { font-family: "Lora", Georgia, serif; font-size: 18px; color: #7E3210; margin-bottom: 3px; }
+  .q-brand p, .q-meta div { font-size: 10.5px; line-height: 1.45; color: #444; }
+  .q-meta { text-align: right; }
+  .q-title { text-align: center; font-size: 15px; font-weight: 800; color: #4A2312; margin: 10px 0 8px; letter-spacing: 0.04em; }
+  .q-cust { background: #FAF6EC; border: 1px solid #D9C8A6; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.5; }
+  .q-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+  .q-table th, .q-table td { border: 1px solid #CBB994; padding: 6px 6px; vertical-align: top; }
+  .q-table th { background: #F4E9CC; color: #4A2312; font-weight: 700; text-align: left; }
+  .q-table .num { text-align: right; white-space: nowrap; }
+  .q-summary { margin-left: auto; width: 340px; border-collapse: collapse; margin-bottom: 12px; }
+  .q-summary td { padding: 4px 6px; font-size: 11.5px; }
+  .q-summary tr.total td { border-top: 2px solid #7E3210; font-weight: 800; font-size: 13px; color: #7E3210; padding-top: 6px; }
+  .q-notes { font-size: 10px; color: #444; line-height: 1.55; border-top: 1px dashed #CBB994; padding-top: 8px; }
+}
+
+/* ===== MOBILE RESPONSIVE (< 860px) ===== */
+@media (max-width: 859px) {
+  .topbar-inner { padding: 8px 12px; gap: 8px; }
+  .back-link { padding: 6px 10px; font-size: 0.76rem; }
+  .back-txt-long { display: none; }
+  .back-txt-short { display: inline; }
+  .brand-mark { width: 28px; height: 28px; }
+  .brand-name { font-size: 0.92rem; }
+  .brand-sub { font-size: 0.62rem; }
+  .top-cart-btn { padding: 8px 10px; font-size: 0.76rem; }
+  .top-cart-lbl { display: none; }
+
+  .container { padding: 12px 10px 28px; }
+  .cat-switch-btn { min-height: 44px; font-size: 0.82rem; padding: 8px 10px; }
+  .policy-strip { padding: 10px 12px; }
+  .policy-title { font-size: 0.9rem; }
+  .p-chip { font-size: 0.71rem; padding: 4px 8px; }
+
+  .toolbar { top: 58px; padding: 10px; border-radius: 12px; }
+  .select-label { max-width: none; flex: 1 1 160px; }
+  .toolbar-meta { width: 100%; margin-left: 0; }
+
+  .sheet-head, .desktop-qty-col, .desktop-btn-col { display: none; }
+
+  .order-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+  .thumb-btn { width: 48px; height: 48px; }
+  .price-list-cell, .price-ws-cell { display: none; }
+
+  .mobile-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(142, 66, 24, 0.16);
+  }
+  .mob-price-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .mob-old { font-size: 0.74rem; color: var(--muted); text-decoration: line-through; }
+  .mob-ws-line { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .mob-ws { font-size: 0.96rem; font-weight: 800; color: var(--copper-dark); }
+
+  .row-actions-mobile { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .qty-wrap { height: 44px; }
+  .qty-btn { width: 38px; font-size: 1.15rem; }
+  .qty-input { width: 44px; font-size: 0.92rem; }
+  .btn-add-row { min-height: 44px; width: auto; padding: 8px 12px; font-size: 0.8rem; }
+
+  .bottom-inner { flex-direction: column; align-items: stretch; gap: 8px; }
+  .bottom-stats { justify-content: space-between; gap: 4px 10px; }
+  .bottom-actions { width: 100%; }
+  .bottom-actions button { flex: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. CỔNG KIỂM TRA LINK RIÊNG (?k=partner) -->
+<main id="accessGate" class="gate-wrap hidden" aria-label="Cổng truy cập đối tác mua sỉ">
+  <div class="gate-card">
+    <div class="gate-badge">🔒 Kênh Đối Tác Mua Sỉ</div>
+    <h1>Trang Đặt Hàng Sỉ Riêng Tư</h1>
+    <p>Bảng giá sỉ <strong>Hue Sound Express</strong> chỉ mở qua đường dẫn riêng gửi trực tiếp cho đối tác. Nếu bạn đã được cấp mã truy cập, hãy nhập bên dưới:</p>
+    <form class="gate-form" id="gateForm">
+      <input type="text" id="gateCodeInput" class="gate-input" placeholder="Nhập mã đối tác..." autocomplete="off" required>
+      <button type="submit" class="btn-add-row" style="width:auto; min-height:44px; padding:0 18px;">Mở bảng sỉ</button>
+    </form>
+    <div class="gate-err" id="gateErr" role="alert"></div>
+    <div class="gate-divider">hoặc</div>
+    <a href="../" class="back-link" style="width:100%; justify-content:center; min-height:44px;">
+      ← Quay lại trang bán lẻ Hue Sound Express
+    </a>
+  </div>
+</main>
+
+<!-- 2. GIAO DIỆN ĐẶT HÀNG SỈ CHÍNH -->
+<div id="wholesaleApp" class="hidden">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../" class="back-link" id="backRetailBtn" title="Quay lại trang bán lẻ Hue Sound Express">
+        ← <span class="back-txt-long">Trang bán lẻ</span><span class="back-txt-short">Bán lẻ</span>
+      </a>
+      <div class="brand-center">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" fill="#FAF2DE" stroke="#B5541F" stroke-width="4.5"/>
+          <circle cx="32" cy="32" r="18" fill="none" stroke="#CFA042" stroke-width="2.5"/>
+          <circle cx="32" cy="32" r="10" fill="none" stroke="#8C3A12" stroke-width="1.6" stroke-dasharray="5 3"/>
+          <circle cx="32" cy="32" r="4.5" fill="#7E3210"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">Hue Sound Express</span>
+          <span class="brand-sub">Đặt Hàng Sỉ Đối Tác • MOQ 5 Đĩa</span>
+        </div>
+      </div>
+      <button type="button" class="top-cart-btn" onclick="openCartDrawer()" aria-label="Mở giỏ hàng sỉ">
+        🛒 <span class="top-cart-lbl">+Giỏ/ Liên hệ</span>
+        <span class="top-cart-pill num" id="topCartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Chuyển đổi tab Đĩa Than (LP) và Đĩa CD -->
+    <nav class="cat-switch-row" aria-label="Chọn dòng đĩa mua sỉ">
+      <button type="button" class="cat-switch-btn active" id="catBtnVinyl" onclick="setCategory('vinyl')">
+        <span>💿 Đĩa Than (LP)</span>
+        <span class="cat-switch-cnt num" id="catCntVinyl">0</span>
+      </button>
+      <button type="button" class="cat-switch-btn" id="catBtnCd" onclick="setCategory('cd')">
+        <span>📀 Đĩa CD</span>
+        <span class="cat-switch-cnt num" id="catCntCd">0</span>
+      </button>
+    </nav>
+
+    <!-- Dải tóm tắt chính sách giá sỉ (tự đổi theo LP / CD, trừ trên giá gốc p_orig) -->
+    <section class="policy-strip" aria-label="Chính sách chiết khấu sỉ">
+      <div class="policy-title" id="policyTitle">📦 Bảng Đặt Sỉ Đĩa Than — Giảm trên Giá Gốc</div>
+      <div class="policy-pills" id="policyPills">
+        <span class="p-chip">LP ≤ 1.600k: <strong>-200k / đĩa</strong></span>
+        <span class="p-chip">LP &gt; 1.600k: <strong>-250k / đĩa</strong></span>
+        <span class="p-chip is-moq">MOQ: <strong>Tối thiểu 5 đĩa</strong> (gộp LP + CD)</span>
+        <span class="p-chip is-sage" id="stockCountBadge">Đang tải kho...</span>
+      </div>
+    </section>
+
+    <!-- Thanh tìm kiếm & lọc nhanh dính trên -->
+    <section class="toolbar" aria-label="Tìm kiếm và lọc danh sách sỉ">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Tìm nhanh tên đĩa, nghệ sĩ, hãng, mã SKU... (nhấn /)" autocomplete="off">
+          <button type="button" id="searchClearBtn" class="search-clear" aria-label="Xóa từ khóa">✕</button>
+        </div>
+        <select id="labelFilter" class="select-label" aria-label="Lọc theo hãng phát hành">
+          <option value="ALL">Tất cả Hãng phát hành</option>
+        </select>
+        <button type="button" id="toggleCollapseBtn" class="btn-ghost" onclick="toggleAllGroups()">Thu gọn Hãng</button>
+      </div>
+      <div class="toolbar-row">
+        <div class="seg-tabs" role="tablist" aria-label="Khu vực đĩa">
+          <button type="button" class="seg-btn active" data-region="ALL" onclick="setRegion('ALL')">
+            Tất cả <span class="cnt num" id="cntAll">(0)</span>
+          </button>
+          <button type="button" class="seg-btn" data-region="VN" onclick="setRegion('VN')">
+            🇻🇳 Việt Nam <span class="cnt num" id="cntVN">(0)</span>
+          </button>
+          <button type="button" class="seg-btn" data-region="INTL" onclick="setRegion('INTL')">
+            🌍 Quốc tế <span class="cnt num" id="cntINTL">(0)</span>
+          </button>
+          <button type="button" class="seg-btn is-cart-tab" data-region="PICKED" onclick="setRegion('PICKED')">
+            ✓ Đã chọn (LP+CD) <span class="cnt num" id="cntPicked">(0)</span>
+          </button>
+        </div>
+        <div class="toolbar-meta" id="resultMeta">Đang tải danh sách...</div>
+      </div>
+    </section>
+
+    <!-- Danh sách đặt hàng sỉ (Việt Nam -> Quốc tế / theo Hãng) -->
+    <div id="catalogContainer">
+      <div class="state-box">Đang tải danh sách đĩa còn hàng từ kho <strong>Hue Sound Express</strong>...</div>
+    </div>
+
+    <footer class="page-foot">
+      <span><strong>Hue Sound Express</strong> • Hotline / Zalo đối tác: <a href="https://zalo.me/0932313918" target="_blank" rel="noopener">09323.13918</a></span>
+      <a href="../">← Quay lại trang bán lẻ đầy đủ</a>
+    </footer>
+  </main>
+
+  <!-- Thanh tổng kết dính đáy kèm tiến độ MOQ 5 đĩa -->
+  <div class="bottom-bar" id="bottomBar" role="region" aria-label="Tóm tắt giỏ sỉ">
+    <div class="bottom-inner">
+      <div class="bottom-left">
+        <div class="bottom-stats">
+          <span class="bottom-count num" id="barCount">0 tựa • 0 đĩa</span>
+          <span class="bottom-save num" id="barSave">Tiết kiệm: 0 đ</span>
+          <span class="bottom-total num" id="barTotal">Tổng sỉ: 0 đ</span>
+        </div>
+        <div class="moq-bar-wrap">
+          <div class="moq-track"><div class="moq-fill" id="barMoqFill" style="width:0%"></div></div>
+          <span class="moq-text num" id="barMoqText">MOQ tối thiểu 5 đĩa (0/5)</span>
+        </div>
+      </div>
+      <div class="bottom-actions">
+        <button type="button" class="btn-bulk-add hidden" id="btnBulkAdd" onclick="addAllDraftsToCart()">+ Thêm dòng đã nhập</button>
+        <button type="button" class="btn-open-cart" onclick="openCartDrawer()">Xem giỏ &amp; Gửi đơn →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Backdrop & Drawer Giỏ Hàng Sỉ -->
+<div class="backdrop" id="backdrop" onclick="closeOverlays()"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Giỏ hàng sỉ và liên hệ">
+  <div class="drawer-head">
+    <h2>🛒 Giỏ Hàng Sỉ &amp; Liên Hệ</h2>
+    <button type="button" class="close-x" onclick="closeOverlays()" aria-label="Đóng">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div id="moqDrawerBox" class="moq-drawer-box"></div>
+    <div id="cartListWrap"></div>
+
+    <div class="summary-card" id="cartSummaryCard">
+      <div class="sum-line">
+        <span>Tổng giá gốc niêm yết</span>
+        <span class="num" id="sumListPrice">0 đ</span>
+      </div>
+      <div class="sum-line is-save">
+        <span>Chiết khấu sỉ (tiết kiệm)</span>
+        <span class="num" id="sumDiscount">-0 đ</span>
+      </div>
+      <div class="sum-line is-note hidden" id="sumContactLine">
+        <span>Đĩa Giá liên hệ (báo riêng qua Zalo)</span>
+        <span class="num" id="sumContactQty">0 đĩa</span>
+      </div>
+      <div class="sum-line is-total">
+        <span>Tổng thanh toán sỉ</span>
+        <span class="num" id="sumWholesale">0 đ</span>
+      </div>
+    </div>
+
+    <div class="form-box">
+      <h3>Thông tin đối tác nhận hàng (Tự lưu cho lần đặt sau)</h3>
+      <input type="text" id="partnerName" class="field" placeholder="Tên shop / Đơn vị / Người nhận *">
+      <input type="tel" id="partnerPhone" class="field" placeholder="Số điện thoại / Zalo *">
+      <input type="text" id="partnerAddress" class="field" placeholder="Địa chỉ nhận hàng / Nhà xe *">
+      <textarea id="partnerNote" class="field" rows="2" placeholder="Ghi chú đơn sỉ (vd: đóng thùng riêng, giao giờ hành chính...)"></textarea>
+
+      <div class="cta-grid">
+        <button type="button" class="btn-cta btn-zalo" id="btnSendZalo" onclick="sendOrderZalo()">💬 Gửi qua Zalo</button>
+        <button type="button" class="btn-cta btn-wa" id="btnSendWa" onclick="sendOrderWhatsApp()">💬 WhatsApp</button>
+      </div>
+      <div class="sub-actions">
+        <button type="button" class="text-act" onclick="copyOrderText()">📋 Sao chép đơn dạng chữ</button>
+        <button type="button" class="text-act" onclick="printWholesaleQuote()">📄 Xuất Báo Giá Sỉ PDF</button>
+      </div>
+      <p class="quote-hint">
+        * <strong>Lưu ý:</strong> Đơn sỉ áp dụng tối thiểu <strong>5 đĩa</strong> (có thể gộp Đĩa than &amp; Đĩa CD). Giá trên <strong>chưa bao gồm thuế VAT 10%</strong>. Khi xuất Báo Giá PDF, cột Tên hàng hóa hiển thị chung là <strong>“Đĩa than”</strong> / <strong>“Đĩa CD”</strong>; chi tiết nghệ sĩ, tên album, hãng và mã SKU nằm tại cột <strong>Ghi chú (Không xuất hiện trên hóa đơn)</strong>.
+      </p>
+    </div>
+  </div>
+</aside>
+
+<!-- Modal xem nhanh ảnh bìa -->
+<div class="cover-modal" id="coverModal" role="dialog" aria-modal="true" aria-label="Xem nhanh bìa đĩa">
+  <img id="coverModalImg" src="" alt="">
+  <div class="cover-modal-title" id="coverModalTitle"></div>
+  <div class="cover-modal-sub" id="coverModalSub"></div>
+  <button type="button" class="btn-ghost" style="width:100%; margin-top:10px;" onclick="closeOverlays()">Đóng</button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Khung In Báo Giá PDF Sỉ -->
+<section id="quote-print-sheet" aria-hidden="true">
+  <div class="q-head">
+    <div class="q-brand">
+      <h1>HUE SOUND EXPRESS</h1>
+      <p>Kênh Phân Phối Sỉ Đĩa Than &amp; Đĩa CD • Đóng gói chuyên dụng toàn quốc</p>
+      <p>Hotline / Zalo: 09323.13918 • Website: huesoundexpress.github.io</p>
+    </div>
+    <div class="q-meta">
+      <div><strong>Số báo giá sỉ:</strong> <span id="qCode"></span></div>
+      <div><strong>Ngày lập:</strong> <span id="qDate"></span></div>
+      <div><strong>Hiệu lực:</strong> 03 ngày kể từ ngày lập</div>
+    </div>
+  </div>
+  <div class="q-title">BẢNG BÁO GIÁ ĐẶT HÀNG SỈ</div>
+  <div class="q-cust" id="qCustBox"></div>
+  <table class="q-table">
+    <thead>
+      <tr>
+        <th style="width:30px;">STT</th>
+        <th style="width:80px;">Tên hàng hóa</th>
+        <th class="num" style="width:36px;">SL</th>
+        <th class="num" style="width:86px;">Giá gốc</th>
+        <th class="num" style="width:68px;">Chiết khấu</th>
+        <th class="num" style="width:86px;">Đơn giá sỉ</th>
+        <th class="num" style="width:94px;">Thành tiền</th>
+        <th>Ghi chú (Không xuất hiện trên hóa đơn)</th>
+      </tr>
+    </thead>
+    <tbody id="qBody"></tbody>
+  </table>
+  <table class="q-summary">
+    <tr><td>Tổng giá gốc niêm yết:</td><td class="num" id="qSumList"></td></tr>
+    <tr><td>Tổng chiết khấu sỉ:</td><td class="num" id="qSumDisc"></td></tr>
+    <tr class="total"><td>Tổng thanh toán sỉ:</td><td class="num" id="qSumTotal"></td></tr>
+  </table>
+  <div class="q-notes">
+    1. Đơn giá trên là giá sỉ tham khảo dành riêng cho đối tác (MOQ tối thiểu 5 đĩa) và <strong>chưa bao gồm thuế VAT 10%</strong>.<br>
+    2. Toàn bộ đĩa được phân loại minh bạch theo chuẩn Goldmine Grading Standard và đóng gói chống rách mép chuyên dụng.<br>
+    3. Xác nhận tồn kho thực tế và giá các tựa “Giá liên hệ” qua Zalo: <strong>09323.13918</strong>.
+  </div>
+</section>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     CẤU HÌNH TRANG SỈ HUE SOUND EXPRESS
+     - Link riêng gửi đối tác: https://huesoundexpress.github.io/si/?k=partner
+     - Giảm trực tiếp trên p_orig (giá gốc):
+       * Vinyl (LP): <= 1.600.000 đ giảm -200k | > 1.600.000 đ giảm -250k
+       * CD        : <= 300.000 đ giảm -50k    | > 300.000 đ giảm -60k
+     - MOQ: Tối thiểu 5 đĩa / đơn (có thể gộp LP + CD)
+     ========================================================= */
+  const WHOLESALE_ACCESS_KEYS = ['partner'];
+  const PRICE_BASE = 'p_orig';
+  const MIN_ORDER_QTY = 5;
+
+  const VINYL_THRESHOLD = 1600000;
+  const VINYL_DISC_LOW = 200000;
+  const VINYL_DISC_HIGH = 250000;
+
+  const CD_THRESHOLD = 300000;
+  const CD_DISC_LOW = 50000;
+  const CD_DISC_HIGH = 60000;
+
+  const CONTACT_PRICE_SKUS = new Set([
+    'VN-MY-TAM-TAM-9-LP-NEW-VIE',
+    'VN-NHIEU-LOICUTAV-13',
+    'VN-NHIEU-NGUYENAN-15',
+    'VN-QUYNH-EM-OI-LP-NEW-BK'
+  ]);
+
+  const WEBHOOK_URL = '';
+  const ZALO_PHONE = '0932313918';
+  const WHATSAPP_PHONE = '84932313918';
+
+  const ACCESS_STORAGE_KEY = 'hse_ws_access_v2';
+  const CART_STORAGE_KEY = 'hse_wholesale_cart_v1';
+  const PARTNER_STORAGE_KEY = 'hse_wholesale_partner_v1';
+
+  const GOLDMINE_MAP = {
+    mint_sealed: 'M (New seal)',
+    near_mint: 'NM',
+    very_good_plus: 'VG+',
+    very_good: 'VG',
+    good_plus: 'G+',
+    good: 'G',
+    fair: 'F',
+    poor: 'P'
+  };
+
+  let allInStock = []; // gồm cả vinyl và cd còn hàng
+  let activeCategory = 'vinyl'; // vinyl | cd
+  let activeRegion = 'ALL';     // ALL | VN | INTL | PICKED
+  let activeLabel = 'ALL';
+  let searchQuery = '';
+  let collapsedGroups = new Set();
+  let allCollapsed = false;
+
+  // cart: { [sku]: qty }
+  let cart = loadJson(CART_STORAGE_KEY, {});
+  let draftInputs = {};
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveCart() {
+    try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (_) {}
+  }
+
+  function formatVnd(n) {
+    const val = Number(n || 0);
+    if (val <= 0) return 'Giá liên hệ';
+    return val.toLocaleString('vi-VN') + ' đ';
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function removeDiacritics(str) {
+    return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  }
+
+  function resolveMediaUrl(u) {
+    const s = String(u || '').trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return s;
+    return '../' + s.replace(/^\/+/, '');
+  }
+
+  function getMusicOrigin(item) {
+    if (/^NN-/i.test(item.sku)) return 'INTL';
+    if (/^(VN-|CD-VN-|CD-GDA-|CD-SSR-|CD-SSS-)/i.test(item.sku)) return 'VN';
+    if (['love_songs_1954_1975', 'bolero_golden_oldies', 'vietnamese_pop_modern', 'vietnamese_folk_patriotic'].includes(item.g)) return 'VN';
+    const cleaned = `${item.a} ${item.t}`.replace(/nhiều nghệ sĩ|nhiều ca sĩ|nhạc phim/gi, '');
+    if (/[ăâđơưĂÂĐƠƯấầẩẫậắằẳẵặếềểễệốồổỗộớờởỡợứừửữựảãạẻẽẹỉĩịỏõọủũụỷỹỵ]/.test(cleaned) || /(viollage|saigon)/i.test(item.a)) return 'VN';
+    return 'INTL';
+  }
+
+  function normalizeLabel(raw) {
+    let lbl = String(raw || '').trim();
+    if (!lbl || /^other$/i.test(lbl)) return 'Hãng khác / Độc lập';
+    if (/^(hãng đĩa\s+)?thời đại$/i.test(lbl)) return 'Thời Đại';
+    if (/^stockfish$/i.test(lbl)) return 'Stockfisch Records';
+    if (/^bk production$/i.test(lbl)) return 'BK Production';
+    if (/^viết tân (audio|studio)$/i.test(lbl)) return 'Viết Tân Studio';
+    if (/^music on vinyl$/i.test(lbl)) return 'Music On Vinyl';
+    if (/^pink floy(d)? record(s)?$/i.test(lbl)) return 'Pink Floyd Records';
+    return lbl;
+  }
+
+  function calcPricing(item) {
+    if (item.price_contact) {
+      return { listPrice: 0, discount: 0, wsPrice: 0, isHighDisc: false };
+    }
+    const base = (PRICE_BASE === 'p_orig' && item.p_orig > 0) ? item.p_orig : item.p;
+    if (base <= 0) {
+      return { listPrice: 0, discount: 0, wsPrice: 0, isHighDisc: false };
+    }
+    if (item.category === 'cd') {
+      const isHigh = base > CD_THRESHOLD;
+      const discount = isHigh ? CD_DISC_HIGH : CD_DISC_LOW;
+      return { listPrice: base, discount, wsPrice: Math.max(0, base - discount), isHighDisc: isHigh };
+    }
+    const isHigh = base > VINYL_THRESHOLD;
+    const discount = isHigh ? VINYL_DISC_HIGH : VINYL_DISC_LOW;
+    return { listPrice: base, discount, wsPrice: Math.max(0, base - discount), isHighDisc: isHigh };
+  }
+
+  function normalizeItem(raw) {
+    const cat = raw.category || 'vinyl';
+    const sku = String(raw.sku || '');
+    const isContactPrice = Boolean(raw.price_contact) || CONTACT_PRICE_SKUS.has(sku);
+    const p = isContactPrice ? 0 : Number(raw.p || raw.list_price || 0);
+    const pOrig = isContactPrice ? 0 : Number(raw.p_orig || p || 0);
+    const rawStatus = String(raw.s || raw.status || '').trim();
+    let status = 'in_stock';
+    if (/(pre[-_ ]?order|đặt trước)/i.test(rawStatus)) status = 'pre-order';
+    else if (/(out_of_stock|hết hàng|sắp có)/i.test(rawStatus)) status = 'out_of_stock';
+    else if (!isContactPrice && p <= 0 && pOrig <= 0) status = 'out_of_stock';
+
+    const rawCond = String(raw.cond || raw.c || '').trim();
+    let cond = 'mint_sealed';
+    if (GOLDMINE_MAP[rawCond]) cond = rawCond;
+    else if (/\b(nm|mint)\b/i.test(rawCond) && !/new\s*seal/i.test(rawCond)) cond = 'near_mint';
+
+    let artist = String(raw.a || '').trim();
+    if (/^nhiều ca sĩ$/i.test(artist)) artist = 'Nhiều nghệ sĩ';
+
+    const label = normalizeLabel(raw.l);
+    const item = {
+      id: raw.id,
+      sku,
+      category: cat,
+      g: String(raw.g || ''),
+      a: artist,
+      t: String(raw.t || ''),
+      l: label,
+      f: String(raw.f || (cat === 'cd' ? 'CD' : 'LP')),
+      w: String(raw.w || ''),
+      vc: String(raw.vc || ''),
+      cond,
+      condLabel: GOLDMINE_MAP[cond] || 'M (New seal)',
+      isSign: /bản chữ ký|sign/i.test(`${raw.t} ${raw.c}`),
+      price_contact: isContactPrice,
+      p,
+      p_orig: pOrig,
+      s: status,
+      img: resolveMediaUrl(raw.img)
+    };
+    item.origin = getMusicOrigin(item);
+    const pr = calcPricing(item);
+    item.listPrice = pr.listPrice;
+    item.discount = pr.discount;
+    item.wsPrice = pr.wsPrice;
+    item.isHighDisc = pr.isHighDisc;
+    item.searchBlob = removeDiacritics(`${item.t} ${item.a} ${item.l} ${item.sku} ${item.f}`);
+    return item;
+  }
+
+  /* ===== KIỂM TRA LINK RIÊNG (?k=partner) ===== */
+  function isValidKey(k) {
+    const clean = String(k || '').trim().toLowerCase();
+    return WHOLESALE_ACCESS_KEYS.some(valid => valid.toLowerCase() === clean);
+  }
+
+  function checkAccess() {
+    const sp = new URLSearchParams(window.location.search);
+    const urlKey = sp.get('k') || sp.get('key') || sp.get('ma');
+    if (urlKey && isValidKey(urlKey)) {
+      try { sessionStorage.setItem(ACCESS_STORAGE_KEY, urlKey.trim()); } catch (_) {}
+      return true;
+    }
+    try {
+      const saved = sessionStorage.getItem(ACCESS_STORAGE_KEY);
+      if (saved && isValidKey(saved)) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function unlockApp() {
+    document.getElementById('accessGate').classList.add('hidden');
+    document.getElementById('wholesaleApp').classList.remove('hidden');
+    restorePartnerInfo();
+    loadCatalog();
+  }
+
+  document.getElementById('gateForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const input = document.getElementById('gateCodeInput');
+    const err = document.getElementById('gateErr');
+    const code = input.value.trim();
+    if (isValidKey(code)) {
+      try { sessionStorage.setItem(ACCESS_STORAGE_KEY, code); } catch (_) {}
+      err.textContent = '';
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set('k', code);
+      try { window.history.replaceState({}, '', nextUrl.toString()); } catch (_) {}
+      unlockApp();
+    } else {
+      err.textContent = 'Mã đối tác chưa đúng. Vui lòng kiểm tra lại link riêng hoặc liên hệ Zalo 09323.13918.';
+      input.focus();
+      input.select();
+    }
+  });
+
+  /* ===== TẢI DỮ LIỆU KHO ===== */
+  function loadCatalog() {
+    const container = document.getElementById('catalogContainer');
+    if (window.location.protocol === 'file:') {
+      container.innerHTML = `<div class="state-box">
+        Trình duyệt chặn tải file JSON khi mở trực tiếp bằng <code>file://</code>.<br><br>
+        Vui lòng chạy máy chủ xem trước bằng PowerShell: <strong><code>powershell -ExecutionPolicy Bypass -File .\\xem-truoc.ps1</code></strong><br>
+        sau đó mở <strong><code>http://localhost:8080/si/?k=partner</code></strong>.
+      </div>`;
+      return;
+    }
+
+    fetch('../data/catalog_all.json?v=20261229')
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .catch(() => fetch('../catalog.json').then(r => r.json()))
+      .then(raw => {
+        const normalized = raw.map(normalizeItem);
+        allInStock = normalized.filter(x => (x.category === 'vinyl' || x.category === 'cd') && x.s === 'in_stock');
+
+        const validSkuSet = new Set(allInStock.map(x => x.sku));
+        Object.keys(cart).forEach(sku => {
+          if (!validSkuSet.has(sku) || Number(cart[sku]) <= 0) delete cart[sku];
+        });
+        saveCart();
+
+        updatePolicyStrip();
+        populateLabelFilter();
+        updateCounters();
+        renderCatalog();
+        updateSummaryBar();
+      })
+      .catch(() => {
+        container.innerHTML = `<div class="state-box">Không tải được dữ liệu kho đĩa. Vui lòng tải lại trang hoặc liên hệ Zalo <strong>09323.13918</strong>.</div>`;
+      });
+  }
+
+  function getActivePool() {
+    if (activeRegion === 'PICKED') return allInStock;
+    return allInStock.filter(x => x.category === activeCategory);
+  }
+
+  function updatePolicyStrip() {
+    const titleEl = document.getElementById('policyTitle');
+    const pillsEl = document.getElementById('policyPills');
+    const catCount = allInStock.filter(x => x.category === activeCategory).length;
+    if (activeCategory === 'cd') {
+      titleEl.textContent = '📀 Bảng Đặt Sỉ Đĩa CD — Giảm trên Giá Gốc';
+      pillsEl.innerHTML = `
+        <span class="p-chip">CD ≤ 300k: <strong>-50k / đĩa</strong></span>
+        <span class="p-chip">CD &gt; 300k: <strong>-60k / đĩa</strong></span>
+        <span class="p-chip is-moq">MOQ: <strong>Tối thiểu ${MIN_ORDER_QTY} đĩa</strong> (gộp LP + CD)</span>
+        <span class="p-chip is-sage">Sẵn kho: ${catCount} tựa CD</span>
+      `;
+    } else {
+      titleEl.textContent = '📦 Bảng Đặt Sỉ Đĩa Than (LP) — Giảm trên Giá Gốc';
+      pillsEl.innerHTML = `
+        <span class="p-chip">LP ≤ 1.600k: <strong>-200k / đĩa</strong></span>
+        <span class="p-chip">LP &gt; 1.600k: <strong>-250k / đĩa</strong></span>
+        <span class="p-chip is-moq">MOQ: <strong>Tối thiểu ${MIN_ORDER_QTY} đĩa</strong> (gộp LP + CD)</span>
+        <span class="p-chip is-sage">Sẵn kho: ${catCount} tựa LP</span>
+      `;
+    }
+  }
+
+  function populateLabelFilter() {
+    const sel = document.getElementById('labelFilter');
+    const prev = sel.value || 'ALL';
+    const base = getActivePool().filter(x => {
+      if (activeRegion === 'VN') return x.origin === 'VN';
+      if (activeRegion === 'INTL') return x.origin === 'INTL';
+      if (activeRegion === 'PICKED') return (cart[x.sku] || 0) > 0;
+      return true;
+    });
+
+    const vnCounts = new Map();
+    const intlCounts = new Map();
+    base.forEach(item => {
+      const m = item.origin === 'VN' ? vnCounts : intlCounts;
+      m.set(item.l, (m.get(item.l) || 0) + 1);
+    });
+
+    const sortEntries = (map) => Array.from(map.entries()).sort((a, b) => {
+      if (a[0].startsWith('Hãng khác')) return 1;
+      if (b[0].startsWith('Hãng khác')) return -1;
+      return b[1] - a[1] || a[0].localeCompare(b[0], 'vi');
+    });
+
+    let html = `<option value="ALL">Tất cả Hãng (${base.length} tựa)</option>`;
+    if (vnCounts.size > 0) {
+      html += `<optgroup label="🇻🇳 Việt Nam">`;
+      sortEntries(vnCounts).forEach(([lbl, cnt]) => {
+        html += `<option value="VN::${escHtml(lbl)}">${escHtml(lbl)} (${cnt})</option>`;
+      });
+      html += `</optgroup>`;
+    }
+    if (intlCounts.size > 0) {
+      html += `<optgroup label="🌍 Quốc Tế">`;
+      sortEntries(intlCounts).forEach(([lbl, cnt]) => {
+        html += `<option value="INTL::${escHtml(lbl)}">${escHtml(lbl)} (${cnt})</option>`;
+      });
+      html += `</optgroup>`;
+    }
+    sel.innerHTML = html;
+    if (Array.from(sel.options).some(o => o.value === prev)) {
+      sel.value = prev;
+      activeLabel = prev;
+    } else {
+      sel.value = 'ALL';
+      activeLabel = 'ALL';
+    }
+  }
+
+  function getFilteredItems() {
+    const q = removeDiacritics(searchQuery.trim());
+    return getActivePool().filter(item => {
+      if (activeRegion === 'VN' && item.origin !== 'VN') return false;
+      if (activeRegion === 'INTL' && item.origin !== 'INTL') return false;
+      if (activeRegion === 'PICKED' && !(cart[item.sku] > 0)) return false;
+      if (activeLabel !== 'ALL') {
+        const [reg, lbl] = activeLabel.split('::');
+        if (item.origin !== reg || item.l !== lbl) return false;
+      }
+      if (q && !item.searchBlob.includes(q)) return false;
+      return true;
+    });
+  }
+
+  function groupByLabel(items) {
+    const map = new Map();
+    items.forEach(item => {
+      if (!map.has(item.l)) map.set(item.l, []);
+      map.get(item.l).push(item);
+    });
+    return Array.from(map.entries()).sort((a, b) => {
+      if (a[0].startsWith('Hãng khác')) return 1;
+      if (b[0].startsWith('Hãng khác')) return -1;
+      return b[1].length - a[1].length || a[0].localeCompare(b[0], 'vi');
+    }).map(([label, list]) => {
+      list.sort((x, y) => x.a.localeCompare(y.a, 'vi') || x.t.localeCompare(y.t, 'vi'));
+      return { label, list };
+    });
+  }
+
+  function renderRowHtml(item) {
+    const skuEsc = escHtml(item.sku);
+    const inCartQty = Number(cart[item.sku] || 0);
+    const draftQty = draftInputs[item.sku];
+    const inputVal = (draftQty !== undefined) ? draftQty : 1;
+    const isDraft = draftQty !== undefined && Number(draftQty) > 0;
+    const isContact = item.price_contact || item.listPrice <= 0;
+    const discTag = item.discount > 0 ? `-${Math.round(item.discount / 1000)}k` : '';
+    const discCls = item.isHighDisc ? 'disc-pill is-high' : 'disc-pill';
+    const rowCls = `order-row${inCartQty > 0 ? ' in-cart' : ''}${isDraft ? ' has-draft' : ''}`;
+
+    const btnText = inCartQty > 0 ? `+ Thêm (${inCartQty})` : '+Giỏ/ Liên hệ';
+    const btnCls = `btn-add-row${inCartQty > 0 ? ' is-added' : ''}`;
+
+    return `<div class="${rowCls}" data-sku="${skuEsc}">
+      <div class="prod-cell">
+        <button type="button" class="thumb-btn" onclick="openCoverPreview('${skuEsc}')" title="Xem nhanh ảnh bìa" aria-label="Xem bìa ${escHtml(item.t)}">
+          ${item.img ? `<img src="${escHtml(item.img)}" alt="" loading="lazy">` : ''}
+        </button>
+        <div class="prod-info">
+          <div class="prod-title-line">
+            <span class="prod-title">${escHtml(item.t)}</span>
+            <span class="prod-artist">— ${escHtml(item.a)}</span>
+          </div>
+          <div class="prod-sub">
+            <span class="tag-mini${item.category === 'cd' ? ' is-cd' : ''}">${escHtml(item.f)}</span>
+            <span class="tag-mini">${escHtml(item.condLabel)}</span>
+            ${item.isSign ? `<span class="tag-mini is-sign">Chữ ký</span>` : ''}
+            <span class="tag-sku">${skuEsc}</span>
+            ${inCartQty > 0 ? `<span class="in-cart-chip num">✓ Trong giỏ: ${inCartQty}</span>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div class="price-list-cell num${isContact ? ' is-contact' : ''}">${isContact ? '—' : formatVnd(item.listPrice)}</div>
+
+      <div class="price-ws-cell">
+        <span class="price-ws-val num${isContact ? ' is-contact' : ''}">${isContact ? 'Giá liên hệ' : formatVnd(item.wsPrice)}</span>
+        ${(!isContact && item.discount > 0) ? `<span class="${discCls}">${discTag}</span>` : ''}
+      </div>
+
+      <div class="mobile-price-row">
+        <div class="mob-price-col">
+          ${isContact
+            ? `<span class="mob-ws" style="color:var(--copper);">Giá liên hệ</span>`
+            : `<span class="mob-old num">Giá gốc: ${formatVnd(item.listPrice)}</span>
+               <div class="mob-ws-line">
+                 <span class="mob-ws num">${formatVnd(item.wsPrice)}</span>
+                 ${item.discount > 0 ? `<span class="${discCls}">${discTag}</span>` : ''}
+               </div>`}
+        </div>
+        <div class="row-actions-mobile">
+          <div class="qty-wrap">
+            <button type="button" class="qty-btn" onclick="stepRowQty('${skuEsc}', -1)" aria-label="Giảm số lượng">−</button>
+            <input type="number" class="qty-input num" min="1" max="999" inputmode="numeric" value="${inputVal}"
+              data-qty-sku="${skuEsc}"
+              oninput="onQtyInput('${skuEsc}', this.value)"
+              onkeydown="onQtyKeydown(event, '${skuEsc}')"
+              aria-label="Số lượng mua sỉ">
+            <button type="button" class="qty-btn" onclick="stepRowQty('${skuEsc}', 1)" aria-label="Tăng số lượng">+</button>
+          </div>
+          <button type="button" class="${btnCls}" onclick="addRowToCart('${skuEsc}')">${btnText}</button>
+        </div>
+      </div>
+
+      <div class="desktop-qty-col">
+        <div class="qty-wrap">
+          <button type="button" class="qty-btn" onclick="stepRowQty('${skuEsc}', -1)" aria-label="Giảm số lượng">−</button>
+          <input type="number" class="qty-input num" min="1" max="999" inputmode="numeric" value="${inputVal}"
+            data-qty-sku="${skuEsc}"
+            oninput="onQtyInput('${skuEsc}', this.value)"
+            onkeydown="onQtyKeydown(event, '${skuEsc}')"
+            aria-label="Số lượng mua sỉ">
+          <button type="button" class="qty-btn" onclick="stepRowQty('${skuEsc}', 1)" aria-label="Tăng số lượng">+</button>
+        </div>
+      </div>
+
+      <div class="desktop-btn-col">
+        <button type="button" class="${btnCls}" onclick="addRowToCart('${skuEsc}')">${btnText}</button>
+      </div>
+    </div>`;
+  }
+
+  function renderRegionSection(regionCode, title, items) {
+    if (items.length === 0) return '';
+    const groups = groupByLabel(items);
+    const groupsHtml = groups.map(grp => {
+      const groupId = `${activeCategory}::${regionCode}::${grp.label}`;
+      const isCol = collapsedGroups.has(groupId);
+      const pickedQty = grp.list.reduce((sum, x) => sum + Number(cart[x.sku] || 0), 0);
+      return `<div class="label-group${isCol ? ' collapsed' : ''}" data-group-id="${escHtml(groupId)}">
+        <button type="button" class="label-head" onclick="toggleGroup('${escHtml(groupId)}')" aria-expanded="${!isCol}">
+          <span class="label-head-left">
+            <span class="label-chev" aria-hidden="true">▾</span>
+            <span class="label-title">${escHtml(grp.label)}</span>
+          </span>
+          <span class="label-meta">
+            ${pickedQty > 0 ? `<span class="label-badge has-picked num">Đã chọn: ${pickedQty} đĩa</span>` : ''}
+            <span class="label-badge num">${grp.list.length} tựa</span>
+          </span>
+        </button>
+        <div class="label-body">
+          <div class="sheet-head" aria-hidden="true">
+            <span>Sản phẩm / Định dạng / Goldmine</span>
+            <span class="col-r">Giá gốc</span>
+            <span class="col-r">Giá sỉ</span>
+            <span class="col-c">Số lượng</span>
+            <span class="col-c">Thao tác</span>
+          </div>
+          ${grp.list.map(renderRowHtml).join('')}
+        </div>
+      </div>`;
+    }).join('');
+
+    return `<section class="region-block" aria-label="${escHtml(title)}">
+      <div class="region-header">
+        <h2>${escHtml(title)}</h2>
+        <span class="region-count num">${items.length} tựa • ${groups.length} hãng</span>
+      </div>
+      ${groupsHtml}
+    </section>`;
+  }
+
+  function renderCatalog() {
+    const container = document.getElementById('catalogContainer');
+    const items = getFilteredItems();
+    const vnItems = items.filter(x => x.origin === 'VN');
+    const intlItems = items.filter(x => x.origin === 'INTL');
+    const catLbl = activeRegion === 'PICKED' ? 'Đĩa đã chọn' : (activeCategory === 'cd' ? 'Đĩa CD' : 'Đĩa Than');
+
+    document.getElementById('resultMeta').textContent =
+      `Hiển thị ${items.length} tựa còn hàng (VN: ${vnItems.length} • Quốc tế: ${intlItems.length})`;
+
+    if (items.length === 0) {
+      const msg = activeRegion === 'PICKED'
+        ? 'Chưa có đĩa nào trong giỏ sỉ. Hãy chọn tab <strong>Tất cả</strong> để bắt đầu lên đơn.'
+        : 'Không tìm thấy đĩa còn hàng nào khớp từ khóa lọc. Hãy thử từ khóa ngắn hơn hoặc bỏ lọc Hãng.';
+      container.innerHTML = `<div class="state-box">${msg}</div>`;
+      return;
+    }
+
+    let html = '';
+    html += renderRegionSection('VN', `🇻🇳 ${catLbl} Việt Nam (Theo Hãng)`, vnItems);
+    html += renderRegionSection('INTL', `🌍 ${catLbl} Quốc Tế (Theo Hãng)`, intlItems);
+    container.innerHTML = html;
+  }
+
+  function updateCounters() {
+    const vinylCount = allInStock.filter(x => x.category === 'vinyl').length;
+    const cdCount = allInStock.filter(x => x.category === 'cd').length;
+    document.getElementById('catCntVinyl').textContent = vinylCount;
+    document.getElementById('catCntCd').textContent = cdCount;
+
+    const catPool = allInStock.filter(x => x.category === activeCategory);
+    const vnTotal = catPool.filter(x => x.origin === 'VN').length;
+    const intlTotal = catPool.filter(x => x.origin === 'INTL').length;
+    const pickedTitles = Object.keys(cart).filter(sku => Number(cart[sku]) > 0).length;
+
+    document.getElementById('cntAll').textContent = `(${catPool.length})`;
+    document.getElementById('cntVN').textContent = `(${vnTotal})`;
+    document.getElementById('cntINTL').textContent = `(${intlTotal})`;
+    document.getElementById('cntPicked').textContent = `(${pickedTitles})`;
+  }
+
+  function getCartStats() {
+    let titles = 0, qty = 0, listTotal = 0, wsTotal = 0, discTotal = 0, contactQty = 0;
+    const items = [];
+    const bySku = new Map(allInStock.map(x => [x.sku, x]));
+    Object.entries(cart).forEach(([sku, q]) => {
+      const n = Number(q || 0);
+      const item = bySku.get(sku);
+      if (!item || n <= 0) return;
+      titles += 1;
+      qty += n;
+      if (item.price_contact || item.listPrice <= 0) {
+        contactQty += n;
+      } else {
+        listTotal += item.listPrice * n;
+        wsTotal += item.wsPrice * n;
+        discTotal += item.discount * n;
+      }
+      items.push({ ...item, qty: n });
+    });
+    items.sort((a, b) => {
+      if (a.category !== b.category) return a.category === 'vinyl' ? -1 : 1;
+      if (a.origin !== b.origin) return a.origin === 'VN' ? -1 : 1;
+      return a.l.localeCompare(b.l, 'vi') || a.a.localeCompare(b.a, 'vi') || a.t.localeCompare(b.t, 'vi');
+    });
+    const moqMet = qty >= MIN_ORDER_QTY;
+    const moqLeft = Math.max(0, MIN_ORDER_QTY - qty);
+    return { titles, qty, listTotal, wsTotal, discTotal, contactQty, items, moqMet, moqLeft };
+  }
+
+  function updateSummaryBar() {
+    const st = getCartStats();
+    document.getElementById('topCartCount').textContent = st.qty;
+    document.getElementById('barCount').textContent = `${st.titles} tựa • ${st.qty} đĩa`;
+    document.getElementById('barSave').textContent = `Tiết kiệm: -${st.discTotal > 0 ? formatVnd(st.discTotal) : '0 đ'}`;
+    const totalStr = st.wsTotal > 0
+      ? (st.contactQty > 0 ? `${formatVnd(st.wsTotal)} (+${st.contactQty} Giá liên hệ)` : formatVnd(st.wsTotal))
+      : (st.contactQty > 0 ? `${st.contactQty} đĩa Giá liên hệ` : '0 đ');
+    document.getElementById('barTotal').textContent = `Tổng sỉ: ${totalStr}`;
+
+    const pct = Math.min(100, Math.round((st.qty / MIN_ORDER_QTY) * 100));
+    const fill = document.getElementById('barMoqFill');
+    const moqTxt = document.getElementById('barMoqText');
+    fill.style.width = `${pct}%`;
+    fill.classList.toggle('ok', st.moqMet);
+    moqTxt.classList.toggle('ok', st.moqMet);
+    moqTxt.textContent = st.moqMet
+      ? `✓ Đạt MOQ (${st.qty}/${MIN_ORDER_QTY} đĩa) — Sẵn sàng gửi đơn sỉ`
+      : `Cần thêm ${st.moqLeft} đĩa nữa để đạt MOQ tối thiểu ${MIN_ORDER_QTY} đĩa (${st.qty}/${MIN_ORDER_QTY})`;
+
+    const draftCount = Object.keys(draftInputs).filter(k => Number(draftInputs[k]) > 0).length;
+    const bulkBtn = document.getElementById('btnBulkAdd');
+    if (draftCount > 0) {
+      bulkBtn.textContent = `+ Thêm ${draftCount} dòng đã nhập`;
+      bulkBtn.classList.remove('hidden');
+    } else {
+      bulkBtn.classList.add('hidden');
+    }
+
+    const bar = document.getElementById('bottomBar');
+    if (st.qty > 0 || draftCount > 0) bar.classList.add('show');
+    else bar.classList.remove('show');
+  }
+
+  function syncRowInputs(sku, val) {
+    document.querySelectorAll(`input[data-qty-sku="${CSS.escape(sku)}"]`).forEach(inp => {
+      inp.value = val;
+    });
+  }
+
+  function refreshSingleRow(sku) {
+    const item = allInStock.find(x => x.sku === sku);
+    if (!item) return;
+    const row = document.querySelector(`.order-row[data-sku="${CSS.escape(sku)}"]`);
+    if (row) {
+      const temp = document.createElement('div');
+      temp.innerHTML = renderRowHtml(item);
+      row.replaceWith(temp.firstElementChild);
+    }
+    const groupId = `${activeCategory}::${item.origin}::${item.l}`;
+    const grpEl = document.querySelector(`.label-group[data-group-id="${CSS.escape(groupId)}"]`);
+    if (grpEl) {
+      const pool = getActivePool();
+      const grpItems = pool.filter(x => x.origin === item.origin && x.l === item.l);
+      const pickedQty = grpItems.reduce((s, x) => s + Number(cart[x.sku] || 0), 0);
+      const meta = grpEl.querySelector('.label-meta');
+      if (meta) {
+        const exist = meta.querySelector('.has-picked');
+        if (pickedQty > 0) {
+          if (exist) exist.textContent = `Đã chọn: ${pickedQty} đĩa`;
+          else meta.insertAdjacentHTML('afterbegin', `<span class="label-badge has-picked num">Đã chọn: ${pickedQty} đĩa</span>`);
+        } else if (exist) {
+          exist.remove();
+        }
+      }
+    }
+  }
+
+  /* ===== INTERACTION HANDLERS ===== */
+  window.setCategory = function(cat) {
+    if (activeCategory === cat && activeRegion !== 'PICKED') return;
+    activeCategory = cat;
+    if (activeRegion === 'PICKED') activeRegion = 'ALL';
+    activeLabel = 'ALL';
+    document.getElementById('catBtnVinyl').classList.toggle('active', cat === 'vinyl');
+    document.getElementById('catBtnCd').classList.toggle('active', cat === 'cd');
+    document.querySelectorAll('.seg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.region === activeRegion);
+    });
+    updatePolicyStrip();
+    populateLabelFilter();
+    updateCounters();
+    renderCatalog();
+  };
+
+  window.setRegion = function(reg) {
+    activeRegion = reg;
+    document.querySelectorAll('.seg-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.region === reg);
+    });
+    populateLabelFilter();
+    renderCatalog();
+  };
+
+  window.toggleGroup = function(groupId) {
+    if (collapsedGroups.has(groupId)) collapsedGroups.delete(groupId);
+    else collapsedGroups.add(groupId);
+    const el = document.querySelector(`.label-group[data-group-id="${CSS.escape(groupId)}"]`);
+    if (el) {
+      const isCol = collapsedGroups.has(groupId);
+      el.classList.toggle('collapsed', isCol);
+      const btn = el.querySelector('.label-head');
+      if (btn) btn.setAttribute('aria-expanded', String(!isCol));
+    }
+  };
+
+  window.toggleAllGroups = function() {
+    allCollapsed = !allCollapsed;
+    const btn = document.getElementById('toggleCollapseBtn');
+    btn.textContent = allCollapsed ? 'Mở tất cả Hãng' : 'Thu gọn Hãng';
+    collapsedGroups.clear();
+    if (allCollapsed) {
+      document.querySelectorAll('.label-group').forEach(el => {
+        const id = el.dataset.groupId;
+        if (id) collapsedGroups.add(id);
+        el.classList.add('collapsed');
+      });
+    } else {
+      document.querySelectorAll('.label-group').forEach(el => el.classList.remove('collapsed'));
+    }
+  };
+
+  window.stepRowQty = function(sku, delta) {
+    const cur = Number(draftInputs[sku] !== undefined ? draftInputs[sku] : 1);
+    const next = Math.max(1, Math.min(999, cur + delta));
+    draftInputs[sku] = next;
+    syncRowInputs(sku, next);
+    const row = document.querySelector(`.order-row[data-sku="${CSS.escape(sku)}"]`);
+    if (row) row.classList.add('has-draft');
+    updateSummaryBar();
+  };
+
+  window.onQtyInput = function(sku, rawVal) {
+    const n = parseInt(rawVal, 10);
+    if (!isNaN(n) && n > 0) {
+      draftInputs[sku] = Math.min(999, n);
+      syncRowInputs(sku, draftInputs[sku]);
+      const row = document.querySelector(`.order-row[data-sku="${CSS.escape(sku)}"]`);
+      if (row) row.classList.add('has-draft');
+    } else {
+      delete draftInputs[sku];
+    }
+    updateSummaryBar();
+  };
+
+  window.onQtyKeydown = function(ev, sku) {
+    if (ev.key === 'Enter') {
+      ev.preventDefault();
+      window.addRowToCart(sku);
+    }
+  };
+
+  window.addRowToCart = function(sku) {
+    const inputs = document.querySelectorAll(`input[data-qty-sku="${CSS.escape(sku)}"]`);
+    let qty = Number(draftInputs[sku] || 0);
+    if (!qty && inputs.length > 0) {
+      for (const inp of inputs) {
+        if (inp.offsetParent !== null) { qty = parseInt(inp.value, 10) || 1; break; }
+      }
+    }
+    if (!qty || qty < 1) qty = 1;
+    cart[sku] = Number(cart[sku] || 0) + qty;
+    delete draftInputs[sku];
+    saveCart();
+    updateCounters();
+    refreshSingleRow(sku);
+    updateSummaryBar();
+
+    const item = allInStock.find(x => x.sku === sku);
+    showToast(`✓ Đã thêm ${qty} × "${item ? item.t : sku}" (Trong giỏ: ${cart[sku]})`);
+  };
+
+  window.addAllDraftsToCart = function() {
+    const entries = Object.entries(draftInputs).filter(([, q]) => Number(q) > 0);
+    if (entries.length === 0) return;
+    let totalAdded = 0;
+    entries.forEach(([sku, q]) => {
+      const n = Number(q);
+      cart[sku] = Number(cart[sku] || 0) + n;
+      totalAdded += n;
+      delete draftInputs[sku];
+    });
+    saveCart();
+    updateCounters();
+    renderCatalog();
+    updateSummaryBar();
+    showToast(`✓ Đã thêm ${entries.length} tựa (${totalAdded} đĩa) vào giỏ sỉ!`);
+  };
+
+  /* ===== CART DRAWER ===== */
+  function renderCartDrawer() {
+    const st = getCartStats();
+    const wrap = document.getElementById('cartListWrap');
+    const moqBox = document.getElementById('moqDrawerBox');
+
+    if (st.moqMet) {
+      moqBox.className = 'moq-drawer-box ok';
+      moqBox.innerHTML = `✓ Đã đạt điều kiện đơn sỉ tối thiểu (<strong>${st.qty}/${MIN_ORDER_QTY} đĩa</strong>). Bạn có thể gửi đơn qua Zalo/WhatsApp hoặc xuất Báo Giá PDF ngay!`;
+    } else {
+      moqBox.className = 'moq-drawer-box';
+      moqBox.innerHTML = `⚠️ Đơn sỉ yêu cầu <strong>tối thiểu ${MIN_ORDER_QTY} đĩa</strong> (có thể gộp Đĩa Than &amp; Đĩa CD). Hiện có <strong>${st.qty}/${MIN_ORDER_QTY} đĩa</strong> — vui lòng thêm <strong>${st.moqLeft} đĩa</strong> nữa.`;
+    }
+
+    document.getElementById('btnSendZalo').classList.toggle('is-locked', !st.moqMet);
+    document.getElementById('btnSendWa').classList.toggle('is-locked', !st.moqMet);
+
+    if (st.items.length === 0) {
+      wrap.innerHTML = `<div class="state-box" style="padding:24px 14px;">Giỏ sỉ đang trống. Hãy điền số lượng và bấm <strong>+Giỏ/ Liên hệ</strong> trên danh sách đĩa.</div>`;
+    } else {
+      const rows = st.items.map(it => {
+        const skuEsc = escHtml(it.sku);
+        const isContact = it.price_contact || it.listPrice <= 0;
+        const sub = isContact ? 0 : (it.wsPrice * it.qty);
+        const catTag = it.category === 'cd' ? 'CD' : 'LP';
+        return `<div class="cart-item">
+          <div class="cart-item-main">
+            <div class="cart-item-title">[${catTag}] ${escHtml(it.a)} — ${escHtml(it.t)}</div>
+            <div class="cart-item-sub">${escHtml(it.l)} • ${escHtml(it.f)} • ${escHtml(it.condLabel)} • ${skuEsc}</div>
+            <div class="cart-item-prices num">
+              ${isContact
+                ? `<span class="ws">Giá liên hệ</span>`
+                : `<span class="old">${formatVnd(it.listPrice)}</span><span class="ws">${formatVnd(it.wsPrice)}/đĩa</span>`}
+            </div>
+          </div>
+          <div class="cart-item-ctrl">
+            <div class="cart-mini-step">
+              <button type="button" onclick="updateCartItemQty('${skuEsc}', ${it.qty - 1})" aria-label="Giảm">−</button>
+              <input type="number" class="num" min="0" max="999" value="${it.qty}" onchange="updateCartItemQty('${skuEsc}', parseInt(this.value, 10) || 0)" aria-label="Số lượng">
+              <button type="button" onclick="updateCartItemQty('${skuEsc}', ${it.qty + 1})" aria-label="Tăng">+</button>
+            </div>
+            <div class="cart-sub-val num">${isContact ? 'Giá liên hệ' : formatVnd(sub)}</div>
+          </div>
+        </div>`;
+      }).join('');
+
+      wrap.innerHTML = `
+        <div class="cart-list-head">
+          <span>${st.titles} tựa đĩa • Tổng ${st.qty} đĩa</span>
+          <button type="button" class="btn-clear-all" onclick="clearWholeCart()">Xóa hết giỏ</button>
+        </div>
+        ${rows}
+      `;
+    }
+
+    document.getElementById('sumListPrice').textContent = st.listTotal > 0 ? formatVnd(st.listTotal) : '0 đ';
+    document.getElementById('sumDiscount').textContent = st.discTotal > 0 ? `-${formatVnd(st.discTotal)}` : '0 đ';
+    const contactLine = document.getElementById('sumContactLine');
+    if (st.contactQty > 0) {
+      contactLine.classList.remove('hidden');
+      document.getElementById('sumContactQty').textContent = `${st.contactQty} đĩa`;
+    } else {
+      contactLine.classList.add('hidden');
+    }
+    document.getElementById('sumWholesale').textContent = st.wsTotal > 0
+      ? (st.contactQty > 0 ? `${formatVnd(st.wsTotal)} (+${st.contactQty} Giá liên hệ)` : formatVnd(st.wsTotal))
+      : (st.contactQty > 0 ? 'Giá liên hệ' : '0 đ');
+  }
+
+  window.updateCartItemQty = function(sku, nextQty) {
+    if (nextQty <= 0) delete cart[sku];
+    else cart[sku] = Math.min(999, nextQty);
+    saveCart();
+    updateCounters();
+    renderCartDrawer();
+    if (activeRegion === 'PICKED') renderCatalog();
+    else refreshSingleRow(sku);
+    updateSummaryBar();
+  };
+
+  window.clearWholeCart = function() {
+    if (!confirm('Xóa toàn bộ đĩa khỏi giỏ hàng sỉ?')) return;
+    cart = {};
+    saveCart();
+    updateCounters();
+    renderCartDrawer();
+    renderCatalog();
+    updateSummaryBar();
+    showToast('Đã làm trống giỏ hàng sỉ.');
+  };
+
+  window.openCartDrawer = function() {
+    renderCartDrawer();
+    document.getElementById('backdrop').classList.add('open');
+    document.getElementById('cartDrawer').classList.add('open');
+  };
+
+  window.openCoverPreview = function(sku) {
+    const item = allInStock.find(x => x.sku === sku);
+    if (!item || !item.img) return;
+    document.getElementById('coverModalImg').src = item.img;
+    document.getElementById('coverModalTitle').textContent = `${item.t} — ${item.a}`;
+    const priceText = (item.price_contact || item.listPrice <= 0) ? 'Giá liên hệ' : `Giá sỉ: ${formatVnd(item.wsPrice)}`;
+    document.getElementById('coverModalSub').textContent = `${item.l} • ${item.f} • ${item.condLabel} • ${priceText}`;
+    document.getElementById('backdrop').classList.add('open');
+    document.getElementById('coverModal').classList.add('open');
+  };
+
+  window.closeOverlays = function() {
+    document.getElementById('backdrop').classList.remove('open');
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('coverModal').classList.remove('open');
+  };
+
+  /* ===== PARTNER INFO AUTO-SAVE ===== */
+  function restorePartnerInfo() {
+    const saved = loadJson(PARTNER_STORAGE_KEY, {});
+    if (saved.name) document.getElementById('partnerName').value = saved.name;
+    if (saved.phone) document.getElementById('partnerPhone').value = saved.phone;
+    if (saved.address) document.getElementById('partnerAddress').value = saved.address;
+  }
+
+  function savePartnerInfo(info) {
+    try { localStorage.setItem(PARTNER_STORAGE_KEY, JSON.stringify(info)); } catch (_) {}
+  }
+
+  function getPartnerInfo(requireAll) {
+    const nameEl = document.getElementById('partnerName');
+    const phoneEl = document.getElementById('partnerPhone');
+    const addrEl = document.getElementById('partnerAddress');
+    const noteEl = document.getElementById('partnerNote');
+    const info = {
+      name: nameEl.value.trim(),
+      phone: phoneEl.value.trim(),
+      address: addrEl.value.trim(),
+      note: noteEl.value.trim()
+    };
+    if (info.name || info.phone || info.address) {
+      savePartnerInfo({ name: info.name, phone: info.phone, address: info.address });
+    }
+    if (requireAll && (!info.name || !info.phone || !info.address)) {
+      showToast('Vui lòng điền Tên đơn vị/người nhận, SĐT/Zalo và Địa chỉ nhận hàng.');
+      if (!info.name) nameEl.focus();
+      else if (!info.phone) phoneEl.focus();
+      else addrEl.focus();
+      return null;
+    }
+    return info;
+  }
+
+  function ensureMoq(st) {
+    if (st.items.length === 0) {
+      showToast('Giỏ sỉ đang trống.');
+      return false;
+    }
+    if (!st.moqMet) {
+      showToast(`Đơn sỉ yêu cầu tối thiểu ${MIN_ORDER_QTY} đĩa (hiện tại ${st.qty}/${MIN_ORDER_QTY}). Vui lòng thêm ${st.moqLeft} đĩa nữa!`);
+      return false;
+    }
+    return true;
+  }
+
+  function buildWholesaleText(orderCode, info) {
+    const st = getCartStats();
+    const lines = st.items.map((it, idx) => {
+      const catTag = it.category === 'cd' ? 'CD' : 'LP';
+      const pricePart = (it.price_contact || it.listPrice <= 0)
+        ? 'Giá liên hệ'
+        : `Sỉ: ${formatVnd(it.wsPrice)} (Giá gốc: ${formatVnd(it.listPrice)})`;
+      return `${idx + 1}. [${catTag}] ${it.a} - ${it.t} [${it.l} | ${it.sku}] x${it.qty} — ${pricePart}`;
+    });
+    const totalLine = st.wsTotal > 0
+      ? (st.contactQty > 0 ? `${formatVnd(st.wsTotal)} (+ ${st.contactQty} đĩa Giá liên hệ)` : formatVnd(st.wsTotal))
+      : 'Giá liên hệ';
+    return [
+      `[ĐƠN HÀNG SỈ HUE SOUND EXPRESS • ${orderCode}]`,
+      `Tổng: ${st.titles} tựa / ${st.qty} đĩa`,
+      ...lines,
+      `---`,
+      `Tổng giá gốc: ${st.listTotal > 0 ? formatVnd(st.listTotal) : '0 đ'}`,
+      `Chiết khấu sỉ: -${st.discTotal > 0 ? formatVnd(st.discTotal) : '0 đ'}`,
+      `TỔNG THANH TOÁN SỈ (Chưa VAT 10%): ${totalLine}`,
+      info.name ? `Đối tác: ${info.name}` : '',
+      info.phone ? `SĐT/Zalo: ${info.phone}` : '',
+      info.address ? `Địa chỉ: ${info.address}` : '',
+      info.note ? `Ghi chú: ${info.note}` : ''
+    ].filter(Boolean).join('\n');
+  }
+
+  function sendWebhookIfConfigured(mode, orderCode, info, st) {
+    if (!WEBHOOK_URL) return;
+    const itemsText = st.items.map(it => {
+      const pTxt = (it.price_contact || it.listPrice <= 0) ? 'Giá liên hệ' : formatVnd(it.wsPrice);
+      return `- [SỈ-${it.category.toUpperCase()}] ${it.a} - ${it.t} (${it.sku}) x${it.qty} @ ${pTxt}`;
+    }).join('\n');
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        type: 'order',
+        mode,
+        orderCode,
+        name: info.name,
+        phone: info.phone,
+        address: info.address,
+        note: `[ĐƠN SỈ - Tiết kiệm ${formatVnd(st.discTotal)}] ${info.note}`,
+        giftWrap: false,
+        itemsText,
+        total: st.wsTotal
+      })
+    }).catch(() => {});
+  }
+
+  window.sendOrderZalo = function() {
+    const st = getCartStats();
+    if (!ensureMoq(st)) return;
+    const info = getPartnerInfo(true);
+    if (!info) return;
+    const orderCode = 'HSE-SI-' + Date.now().toString().slice(-6);
+    sendWebhookIfConfigured('wholesale_zalo', orderCode, info, st);
+    const txt = buildWholesaleText(orderCode, info);
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    showToast('✓ Đã sao chép đơn sỉ & đang mở Zalo Hue Sound Express!');
+    window.open(`https://zalo.me/${ZALO_PHONE}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+  };
+
+  window.sendOrderWhatsApp = function() {
+    const st = getCartStats();
+    if (!ensureMoq(st)) return;
+    const info = getPartnerInfo(true);
+    if (!info) return;
+    const orderCode = 'HSE-SI-' + Date.now().toString().slice(-6);
+    sendWebhookIfConfigured('wholesale_whatsapp', orderCode, info, st);
+    const txt = buildWholesaleText(orderCode, info);
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+    showToast('✓ Đã sao chép đơn sỉ & đang mở WhatsApp!');
+    window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+  };
+
+  window.copyOrderText = function() {
+    const st = getCartStats();
+    if (!ensureMoq(st)) return;
+    const info = getPartnerInfo(false);
+    const orderCode = 'HSE-SI-' + Date.now().toString().slice(-6);
+    const txt = buildWholesaleText(orderCode, info);
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt)
+        .then(() => showToast('✓ Đã sao chép bảng kê đơn sỉ vào bộ nhớ tạm!'))
+        .catch(() => showToast('Không tự sao chép được, hãy thử gửi qua Zalo.'));
+    }
+  };
+
+  window.printWholesaleQuote = function() {
+    const st = getCartStats();
+    if (!ensureMoq(st)) return;
+    const info = getPartnerInfo(false);
+    const code = 'BG-SI-' + Date.now().toString().slice(-6);
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('vi-VN');
+
+    document.getElementById('qCode').textContent = code;
+    document.getElementById('qDate').textContent = dateStr;
+    document.getElementById('qCustBox').innerHTML = `
+      <strong>Đơn vị / Đối tác:</strong> ${escHtml(info.name || 'Khách hàng mua sỉ')} &nbsp;|&nbsp;
+      <strong>SĐT/Zalo:</strong> ${escHtml(info.phone || '—')}<br>
+      <strong>Địa chỉ giao hàng:</strong> ${escHtml(info.address || '—')}
+      ${info.note ? `<br><strong>Ghi chú:</strong> ${escHtml(info.note)}` : ''}
+    `;
+
+    document.getElementById('qBody').innerHTML = st.items.map((it, idx) => {
+      const genericName = it.category === 'cd' ? 'Đĩa CD' : 'Đĩa than';
+      const isContact = it.price_contact || it.listPrice <= 0;
+      const detail = `${it.a} – ${it.t} (${it.f}, ${it.l} • SKU: ${it.sku} • ${it.condLabel})`;
+      return `<tr>
+        <td>${idx + 1}</td>
+        <td><strong>${genericName}</strong></td>
+        <td class="num">${it.qty}</td>
+        <td class="num">${isContact ? '—' : formatVnd(it.listPrice)}</td>
+        <td class="num">${isContact ? '—' : ('-' + formatVnd(it.discount))}</td>
+        <td class="num"><strong>${isContact ? 'Giá liên hệ' : formatVnd(it.wsPrice)}</strong></td>
+        <td class="num"><strong>${isContact ? 'Giá liên hệ' : formatVnd(it.wsPrice * it.qty)}</strong></td>
+        <td>${escHtml(detail)}</td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('qSumList').textContent = st.listTotal > 0 ? formatVnd(st.listTotal) : '0 đ';
+    document.getElementById('qSumDisc').textContent = st.discTotal > 0 ? ('-' + formatVnd(st.discTotal)) : '0 đ';
+    document.getElementById('qSumTotal').textContent = st.wsTotal > 0
+      ? (st.contactQty > 0 ? `${formatVnd(st.wsTotal)} (+${st.contactQty} đĩa Giá liên hệ)` : formatVnd(st.wsTotal))
+      : 'Giá liên hệ';
+    window.print();
+  };
+
+  /* ===== SEARCH, FILTER & KEYBOARD SHORTCUTS ===== */
+  const searchEl = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('searchClearBtn');
+  let searchTimer = null;
+
+  searchEl.addEventListener('input', () => {
+    searchQuery = searchEl.value;
+    clearBtn.classList.toggle('show', searchQuery.length > 0);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderCatalog, 90);
+  });
+
+  clearBtn.addEventListener('click', () => {
+    searchEl.value = '';
+    searchQuery = '';
+    clearBtn.classList.remove('show');
+    renderCatalog();
+    searchEl.focus();
+  });
+
+  document.getElementById('labelFilter').addEventListener('change', e => {
+    activeLabel = e.target.value;
+    renderCatalog();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeOverlays();
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      searchEl.focus();
+    }
+  });
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  /* ===== KHỞI CHẠY ===== */
+  if (checkAccess()) {
+    unlockApp();
+  } else {
+    document.getElementById('accessGate').classList.remove('hidden');
+  }
+})();
+</script>
+</body>
+</html>

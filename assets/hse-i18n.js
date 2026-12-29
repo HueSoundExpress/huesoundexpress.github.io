@@ -588,7 +588,7 @@
         const primary = ctaRow.querySelector('.btn-copper');
         if (primary) {
           if (d.s === 'out_of_stock') primary.textContent = '🔔 Notify';
-          else primary.textContent = '+ Cart / Quote';
+          else primary.textContent = '+Cart/ Contact';
         }
         const shareSpan = ctaRow.querySelector('.btn-share span');
         if (shareSpan) shareSpan.textContent = 'Share';
@@ -727,7 +727,7 @@
       if (lead) lead.innerHTML = `${info.desc} Showing <strong>${c.count}</strong> curated releases (auto-updated with new arrivals).`;
       document.querySelectorAll('.cta-bar a.btn, .hero .cta a.btn').forEach(b => {
         const txt = b.textContent || '';
-        if (txt.includes('Full Combo')) b.textContent = `+ Add Full ${c.count}-LP Set (-${c.disc}%) to Cart / Quote`;
+        if (txt.includes('Full Combo')) b.textContent = `+ Add Full ${c.count}-LP Set (-${c.disc}%) to Cart / Contact`;
         else if (txt.includes('Zalo')) b.textContent = `💬 Order Collection (-${c.disc}%) via Zalo (09323.13918)`;
         else if (txt.includes('WhatsApp')) b.textContent = '💬 Order via WhatsApp';
       });

@@ -273,7 +273,7 @@ function Write-CollectionPage {
         $comboTitleTxt = if ($isEn) { "🎁 Quynh Anh – BK Production Full Set Offer (8% OFF)" } else { "🎁 Ưu đãi Bộ sưu tập Quỳnh Anh – BK Production (Giảm 8%)" }
         $comboSubTxt   = if ($isEn) { "Save <strong>8%</strong> on all $($ShownItems.Count) vinyl LPs • List total <span style='text-decoration:line-through;'>$($sumOrig.ToString('N0')) đ</span> (Save <strong>-$($comboSave.ToString('N0')) đ</strong>)" } else { "Ưu đãi giảm ngay <strong>8%</strong> khi mua cùng trọn bộ $($ShownItems.Count) đĩa than Quỳnh Anh • Tổng niêm yết <span style='text-decoration:line-through;'>$($sumOrig.ToString('N0')) đ</span> (Tiết kiệm <strong>-$($comboSave.ToString('N0')) đ</strong>)" }
         $comboBannerHtml = "<div style='margin:0 0 14px;padding:14px 16px;border-radius:12px;background:rgba(181,84,31,.11);border:1px solid rgba(181,84,31,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;'><div><div style='font-size:12px;font-weight:800;color:#8C3A12;text-transform:uppercase;letter-spacing:.04em;'>$comboTitleTxt</div><div style='font-size:12.5px;color:#6F5139;margin-top:2px;'>$comboSubTxt</div></div><div style='font-size:22px;font-weight:800;color:#B5541F;'>$($comboFinal.ToString('N0')) đ</div></div>"
-        $addLbl = if ($isEn) { "+ Add Full $($ShownItems.Count)-LP Set (-8%) to Cart / Quote" } else { "+ Thêm Full Combo $($ShownItems.Count) đĩa (-8%) vào Giỏ / Báo giá" }
+        $addLbl = if ($isEn) { "+ Add Full $($ShownItems.Count)-LP Set (-8%) to Cart / Contact" } else { "+ Thêm Full Combo $($ShownItems.Count) đĩa (-8%) vào Giỏ / Liên hệ" }
         $zaloLbl = if ($isEn) { "💬 Order Set (-8%) via Zalo" } else { "💬 Đặt Bộ Sưu Tập (-8%) qua Zalo" }
         $waLbl = if ($isEn) { "💬 Order via WhatsApp" } else { "💬 Đặt qua WhatsApp" }
         $colCtaHtml = "<a class='btn' href='$homeHref?combo=$([Uri]::EscapeDataString($comboSkus))'>$addLbl</a><a class='btn btn-zalo' href='https://zalo.me/0932313918' target='_blank' rel='noopener noreferrer'>$zaloLbl</a><a class='btn btn-wa' href='$comboWaUrl' target='_blank' rel='noopener noreferrer'>$waLbl</a>"
@@ -971,5 +971,6 @@ if (Test-Path $rootIdxPath) {
     $enHtml = $enHtml.Replace("window.HSE_FORCE_LANG = 'vi';", "window.HSE_FORCE_LANG = 'en';")
     $enHtml = $enHtml.Replace("window.HSE_BASE_PREFIX = '';", "window.HSE_BASE_PREFIX = '../';")
 
+    if (-not $utf8NoBom) { $utf8NoBom = New-Object System.Text.UTF8Encoding($false) }
     [System.IO.File]::WriteAllText((Join-Path $enRootDir "index.html"), $enHtml, $utf8NoBom)
 }
